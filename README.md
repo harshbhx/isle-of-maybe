@@ -1,76 +1,33 @@
 <p align="center">
-  <img src="brand/logo/lockup/isle-of-maybe-lockup-horizontal-on-light.svg" width="440" alt="Isle of Maybe">
+  <img src="brand/logo/lockup/isle-of-maybe-lockup-horizontal-on-light.svg" width="420" alt="Isle of Maybe">
 </p>
 
 <h3 align="center">Bury it. Chart it. Trust a stranger's map.</h3>
 
 <p align="center">
-  A daily 3D treasure-map game that lives inside a Reddit post.
+  A daily 3D treasure-map game that lives inside a Reddit post.<br>
+  Built for Reddit's Game of the Day Hackathon 2026.
 </p>
 
 <p align="center">
   <a href="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml"><img src="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/github/last-commit/harshbhx/isle-of-maybe?style=flat-square&color=0A6468&labelColor=2B1D12" alt="Last commit">
-  <img src="https://img.shields.io/badge/license-BSD--3--Clause-0A6468?style=flat-square&labelColor=2B1D12" alt="Licence">
-  <img src="https://img.shields.io/github/issues/harshbhx/isle-of-maybe?style=flat-square&color=FFB21E&labelColor=2B1D12" alt="Open issues">
-  <img src="https://img.shields.io/badge/hackathon-Game%20of%20the%20Day%202026-B8233F?style=flat-square&labelColor=2B1D12" alt="Reddit's Game of the Day Hackathon 2026">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Devvit%20Web-0.15-FF4500?style=flat-square&labelColor=2B1D12" alt="Devvit Web 0.15">
-  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&labelColor=2B1D12" alt="TypeScript strict">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&labelColor=2B1D12" alt="React 19">
-  <img src="https://img.shields.io/badge/three.js-3D%20island-111111?style=flat-square&labelColor=2B1D12" alt="three.js">
-  <img src="https://img.shields.io/badge/Hono-server-E36002?style=flat-square&labelColor=2B1D12" alt="Hono">
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&labelColor=2B1D12" alt="Vite">
-  <img src="https://img.shields.io/badge/Tailwind-4-38BDF8?style=flat-square&labelColor=2B1D12" alt="Tailwind 4">
-  <img src="https://img.shields.io/badge/Node-24-5FA04E?style=flat-square&labelColor=2B1D12" alt="Node 24">
-  <img src="https://img.shields.io/badge/Playwright-QA-2EAD33?style=flat-square&labelColor=2B1D12" alt="Playwright QA">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/unit%20tests-182%20passing-2EA44F?style=flat-square&labelColor=2B1D12" alt="182 unit tests passing">
-  <img src="https://img.shields.io/badge/automated%20QA-21%2F21-2EA44F?style=flat-square&labelColor=2B1D12" alt="21 of 21 automated QA checks">
-  <img src="https://img.shields.io/badge/numbered%20requirements-195-0A6468?style=flat-square&labelColor=2B1D12" alt="195 numbered requirements">
-  <img src="https://img.shields.io/badge/accessibility-axe%200%20violations-0A6468?style=flat-square&labelColor=2B1D12" alt="axe-core: 0 violations">
-  <img src="https://img.shields.io/badge/trackers-none-0A6468?style=flat-square&labelColor=2B1D12" alt="No trackers">
-  <img src="https://img.shields.io/badge/ads-none-0A6468?style=flat-square&labelColor=2B1D12" alt="No ads">
-  <img src="https://img.shields.io/badge/free%20text-none-0A6468?style=flat-square&labelColor=2B1D12" alt="No free text">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/one%20island-a%20day-FFB21E?style=flat-square&labelColor=2B1D12" alt="One island a day">
-  <img src="https://img.shields.io/badge/six-biomes-FFB21E?style=flat-square&labelColor=2B1D12" alt="Six biomes">
-  <img src="https://img.shields.io/badge/150%20s-tide-FFB21E?style=flat-square&labelColor=2B1D12" alt="150 second tide">
-  <img src="https://img.shields.io/badge/3-shovels-FFB21E?style=flat-square&labelColor=2B1D12" alt="3 shovels">
-  <img src="https://img.shields.io/badge/phone%20%2B%20desktop-ready-FFB21E?style=flat-square&labelColor=2B1D12" alt="Phone and desktop">
-  <img src="https://img.shields.io/badge/2D%20fallback-no%20WebGL%20needed-FFB21E?style=flat-square&labelColor=2B1D12" alt="2D fallback without WebGL">
+  <img src="https://img.shields.io/badge/license-BSD--3--Clause-0A6468?labelColor=2B1D12" alt="Licence: BSD-3-Clause">
+  <img src="https://img.shields.io/badge/Devvit%20Web-0.15-FF4500?labelColor=2B1D12" alt="Devvit Web 0.15">
 </p>
 
 <p align="center">
   <a href="https://www.reddit.com/r/IsleOfMaybe/"><b>Play on r/IsleOfMaybe</b></a> ·
   <a href="https://isle-of-maybe.pages.dev">Website</a> ·
   <a href="#how-to-play">How to play</a> ·
-  <a href="#the-loop">The loop</a> ·
   <a href="#under-the-hood">Under the hood</a> ·
   <a href="brand/README.md">Press kit</a>
 </p>
 
 <p align="center">
-  <img src="brand/keyart/isle-of-maybe-featuring-1920x1080.png" width="860" alt="Isle of Maybe key art: the explorer finds a chest and it bursts open">
-</p>
-
-Every day there's a new 3D island, the same for everyone. You follow a map another player drew **from memory** to find their buried chest before the tide comes in. Then you bury your own and draw a map for the next sailor. Tomorrow, you find out how many sailors your map led to gold.
-
-<p align="center">
   <img src="brand/gifs/isle-of-maybe-find-the-chest.gif" width="720" alt="The explorer cheers as a found chest bursts open, coins flying, the burier's name on its plaque">
 </p>
 
-> Built for Reddit's Game of the Day Hackathon (Nov–Dec 2026) on Reddit's Developer Platform (Devvit Web).
-
-## Contents
-
-[At a glance](#at-a-glance) · [The loop](#the-loop) · [See it in motion](#see-it-in-motion) · [Screens](#screens) · [How to play](#how-to-play) · [Why it works on Reddit](#why-it-works-on-reddit) · [Under the hood](#under-the-hood) · [For moderators](#for-moderators) · [Safety and privacy](#safety-and-privacy) · [FAQ](#faq) · [Support](#support) · [Development](#development) · [Credits](#credits)
+Every day there's a new 3D island, the same for everyone. You follow a map another player drew **from memory** to find their buried chest before the tide comes in. Then you bury your own and draw a map for the next sailor. Tomorrow, you find out how many sailors your map led to gold.
 
 ## At a glance
 
@@ -102,29 +59,20 @@ Trust is the game. A chart is only as good as its author's memory and honesty, s
 
 <table align="center">
   <tr>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-onboarding.gif" width="240" alt="Practice Cove coaching a first-time player: walk, read the chart, meet the tide, then dig"><br><sub><b>Learn it in 60 seconds</b><br>Practice Cove coaches you step by step</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-tide-timelapse.gif" width="240" alt="A time-lapse of one hunt: the water rises up the dock as the clock counts down"><br><sub><b>The tide is coming in</b><br>A whole hunt in a few seconds</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-biomes-tour.gif" width="240" alt="A tour of the six daily biomes"><br><sub><b>Six biomes</b><br>Every day looks a little different</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-onboarding.gif" width="330" alt="Practice Cove coaching a first-time player: walk, read the chart, meet the tide, then dig"><br><sub><b>Learn it in 60 seconds</b><br>Practice Cove coaches you step by step</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-tide-timelapse.gif" width="330" alt="A time-lapse of one hunt: the water rises up the dock as the clock counts down"><br><sub><b>The tide is coming in</b><br>A whole hunt in a few seconds</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-hunt.gif" width="240" alt="Walking and running a 3D island with a stranger's map"><br><sub><b>The hunt</b><br>Walk, run, dig</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-draw-a-chart.gif" width="240" alt="Stamping landmarks, drawing a dotted path and marking the X"><br><sub><b>Draw a chart</b><br>Stamps, a path and one X</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-find-the-chest.gif" width="240" alt="A found chest bursts open with coins and the burier's name"><br><sub><b>Find the chest</b><br>Engraved with who buried it</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-draw-a-chart.gif" width="330" alt="Stamping landmarks, drawing a dotted path and marking the X"><br><sub><b>Draw a chart</b><br>Stamps, a path and one X</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-biomes-tour.gif" width="330" alt="A tour of the six daily biomes"><br><sub><b>Six biomes</b><br>Every day looks a little different</sub></td>
   </tr>
 </table>
 
-## Screens
-
 <p align="center">
-  <img src="docs/img/screens/01-splash.png" width="150" alt="The splash in the Reddit feed">
-  <img src="docs/img/screens/04-pick.png" width="150" alt="Pick a chart drawn by a stranger">
-  <img src="docs/img/screens/05-hunt.png" width="150" alt="Walk the 3D island as the explorer, before the tide comes in, and dig">
-  <img src="docs/img/screens/06-reveal.png" width="150" alt="See the chart's X against the real chest">
-  <img src="docs/img/screens/07-bury.png" width="150" alt="Bury your own chest on a spot you walked near">
-  <img src="docs/img/screens/08-chart.png" width="150" alt="Draw your own chart from memory">
-</p>
-<p align="center">
-  <img src="docs/img/screens/12-hunt-wide.png" width="720" alt="On wide screens the chart sits beside the island at full size">
+  <img src="docs/img/screens/04-pick.png" width="170" alt="Pick a chart drawn by a stranger">
+  <img src="docs/img/screens/05-hunt.png" width="170" alt="Walk the 3D island as the explorer, before the tide comes in, and dig">
+  <img src="docs/img/screens/06-reveal.png" width="170" alt="See the chart's X against the real chest">
+  <img src="docs/img/screens/08-chart.png" width="170" alt="Draw your own chart from memory">
 </p>
 
 ## How to play
@@ -140,11 +88,13 @@ Trust is the game. A chart is only as good as its author's memory and honesty, s
 
 You can hunt up to 3 charts a day and bury one chest. Streaks, gold boards, the **Hall of Charts** and Cartographer tiers (Deckhand to Legend of the Isles) reward coming back and drawing honest maps.
 
-**Every island is a little different.** Each day's island is one of six biomes: Tropical, Volcanic (black sand, a smoking peak), Autumn, Mangrove, Frost or Coral (a reef offshore).
+### Six biomes
+
+Each day's island is one of six biomes: Tropical, Volcanic (black sand, a smoking peak), Autumn, Mangrove, Frost or Coral (a reef offshore).
 
 <p align="center"><img src="brand/biomes/isle-of-maybe-six-biomes.webp" width="720" alt="The six biomes: tropical, volcanic, autumn, mangrove, frost and coral islands"></p>
 
-The weekday sets the weather:
+### Weekday weather
 
 | Day | Modifier      | What changes                            |
 | --- | ------------- | --------------------------------------- |
@@ -157,7 +107,7 @@ The weekday sets the weather:
 
 When the community finds enough chests in a day (the **crew goal**), tomorrow becomes Lantern night as a reward. The top reply under each day's sticky comment **names tomorrow's island**.
 
-## Why it works on Reddit
+## Made for Reddit
 
 The game is built around strangers, not around you.
 
@@ -193,12 +143,13 @@ flowchart TB
 
 | Piece        | What it is                                                                                                                                                           |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Platform** | Devvit Web: an inline splash that opens an expanded game, a Hono server, Redis, scheduler and mod menu                                                               |
+| **Stack**    | Devvit Web 0.15, TypeScript (strict), React 19, three.js, Hono, Vite 8, Tailwind 4, Node 24                                                                          |
+| **Platform** | An inline splash that opens an expanded game, a Hono server, Redis, a scheduler and a mod menu                                                                       |
 | **Island**   | A seeded generator in `src/shared`. The same seed gives the same island on the server and on every device, and a posted day is never regenerated                     |
 | **Renderer** | three.js for the 3D island, loaded only in the game, with a Canvas 2D fallback where there is no WebGL. Adaptive quality steps the world down on slow GPUs           |
 | **Trust**    | The server decides everything. The chest's position never reaches a device before the hunt ends, and every step, dig and bury is replayed on the server              |
 | **Charts**   | Fixed stamps, a snapped path and one X. No free text, no freehand drawing                                                                                            |
-| **Tests**    | 182 unit tests named by requirement ID, 21 automated QA checks (a headless-Chrome playthrough, break tests and both renderers), and an axe-core scan of every screen |
+| **Quality**  | 182 unit tests named by requirement ID, 21 automated QA checks (a headless-Chrome playthrough, break tests and both renderers), and an axe-core scan of every screen |
 | **Specs**    | 195 numbered requirements in `specs/`. Every change is a spec, then an issue, then a pull request that names its requirement IDs                                     |
 
 <details>
@@ -225,31 +176,21 @@ flowchart TB
 
 </details>
 
-## FAQ
+<details>
+<summary><b>FAQ</b></summary>
 
-<details>
-<summary>Do I have to type anything?</summary>
-No. Charts are made only of stamps, a snapped path and one X, plus an optional margin note picked from a fixed list. Nothing in the game takes free text.
-</details>
-<details>
-<summary>Can I cheat by looking at the network for the chest?</summary>
-No. The server decides everything and never sends the chest's position to your device before your hunt ends. It replays every step and dig before it accepts them.
-</details>
-<details>
-<summary>What if my phone has no WebGL?</summary>
-The 2D island takes over: the same game, tile by tile, with the timer, flooded tiles and quicksand drawn too.
-</details>
-<details>
-<summary>Does the game post anything as me?</summary>
-Never on its own. Sharing a chart as a comment, challenging a friend and joining the crew all ask first.
-</details>
-<details>
-<summary>How long do charts last?</summary>
-All player content expires after 30 days. You can delete your own chart at any time.
-</details>
-<details>
-<summary>How often can I play?</summary>
-Up to 3 hunts a day and one buried chest. A new island arrives at 00:00 UTC.
+**Do I have to type anything?** No. Charts are made only of stamps, a snapped path and one X, plus an optional margin note picked from a fixed list. Nothing in the game takes free text.
+
+**Can I cheat by looking at the network for the chest?** No. The server never sends the chest's position to your device before your hunt ends, and it replays every step and dig before it accepts them.
+
+**What if my phone has no WebGL?** The 2D island takes over: the same game, tile by tile, with the timer, flooded tiles and quicksand drawn too.
+
+**Does the game post anything as me?** Never on its own. Sharing a chart as a comment, challenging a friend and joining the crew all ask first.
+
+**How long do charts last?** All player content expires after 30 days. You can delete your own chart at any time.
+
+**How often can I play?** Up to 3 hunts a day and one buried chest. A new island arrives at 00:00 UTC.
+
 </details>
 
 ## Support
@@ -279,8 +220,7 @@ npm run deploy     # type check + lint + upload
 | `site/`  | The website, plain files served by Cloudflare ([how to deploy](docs/SITE.md))                                            |
 | `tools/` | Preview server and QA, asset, brand and site generators                                                                  |
 
-- How we work: [`AGENTS.md`](AGENTS.md) and [`specs/README.md`](specs/README.md) (spec → issue → PR → merge).
-- Product, design, architecture, QA: [`docs/`](docs/README.md).
+How we work: [`AGENTS.md`](AGENTS.md) and [`specs/README.md`](specs/README.md) (spec → issue → PR → merge). Product, design, architecture and QA: [`docs/`](docs/README.md).
 
 ## Credits
 
