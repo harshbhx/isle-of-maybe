@@ -54,7 +54,7 @@ import {
   toWorld,
 } from '../../../shared/relief.ts';
 import type { Scene } from '../draw.ts';
-import { createFlora, type Wind } from './world/flora.ts';
+import { createFlora, type Cutaway, type Wind } from './world/flora.ts';
 import { SEA_LEVELS, buildHeights, type Heights } from './world/heights.ts';
 import { createBirds } from './world/life.ts';
 import { createMist, type Mist } from './world/mist.ts';
@@ -558,6 +558,12 @@ export const createIsland3D = (
   scene.add(sun);
   scene.add(sun.target);
   const wind: Wind = { value: 0 };
+  // ADV-3.6: trees and rocks between the follow camera and the explorer shrink out of the way.
+  const cut: Cutaway = {
+    focus: { value: new Vector2() },
+    dir: { value: new Vector2(0, 1) },
+    on: { value: 0 },
+  };
   const sunDir = new Vector3(-0.55, 0.72, 0.42).normalize();
   let sea: Sea | null = null;
   let tide = 0;
@@ -810,7 +816,8 @@ export const createIsland3D = (
       h,
       wind,
       quality === 'high' ? 1 : 0.45,
-      biome
+      biome,
+      cut
     );
     for (const m of flora.meshes) world.add(m);
     floraMeshes = flora.meshes;
@@ -1277,6 +1284,9 @@ export const createIsland3D = (
         done();
       }
     }
+    cut.focus.value.set(target.x, target.z);
+    cut.dir.value.set(Math.sin(yaw), Math.cos(yaw));
+    cut.on.value = drv !== null && cin === null && zoomNow > 0 ? 1 : 0;
     camera.position.set(
       target.x + distance * Math.cos(tilt) * Math.sin(yaw),
       target.y + distance * Math.sin(tilt),
