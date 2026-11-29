@@ -2,7 +2,14 @@
 
 The website is plain files in `site/`: Home, How to play, Press, Privacy, Terms and a 404 page. Cloudflare serves them as they are, with no build step (D35). Nothing on it loads from anywhere else: the fonts, images and clips are all in the folder, and `site/_headers` tells browsers to refuse anything else.
 
-## Connect it to Cloudflare (about 5 minutes, works on a phone)
+## Where it lives
+
+- **Address:** https://isle-of-maybe.dualmindlab.tech, a subdomain of the DualMind Labs domain, like the other projects.
+- **Cloudflare Pages project:** `isle-of-maybe` in the DualMind Labs account. Its fallback address is `isle-of-maybe.pages.dev`.
+- **Deploying a change:** run `npm run site`, merge the change, then `npx wrangler pages deploy site --project-name isle-of-maybe --branch main` (this project was published with a direct upload, so a merge does not redeploy it by itself).
+- The default address is `SITE_URL` in `tools/site/build.mjs`.
+
+## Connect it to Cloudflare from Git instead (about 5 minutes, works on a phone)
 
 1. Open **dash.cloudflare.com**, sign in, and go to **Workers & Pages**.
 2. Tap **Create** (or **Create application**), then the **Pages** tab, then **Connect to Git** (on some screens it says **Import an existing Git repository**).

@@ -21,7 +21,7 @@ const SITE = join(ROOT, 'site');
 const PAGES = join(ROOT, 'tools', 'site', 'pages');
 // The address Cloudflare gives the project; links in cards and the canonical tag use it.
 export const SITE_URL =
-  process.env.SITE_URL ?? 'https://isle-of-maybe.pages.dev';
+  process.env.SITE_URL ?? 'https://isle-of-maybe.dualmindlab.tech';
 
 const BIOMES = [
   ['tropical', 'Tropical', 'Palms and warm shallows.'],

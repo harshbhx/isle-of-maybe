@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://www.reddit.com/r/IsleOfMaybe/"><b>Play on r/IsleOfMaybe</b></a> ·
-  <a href="https://isle-of-maybe.pages.dev">Website</a> ·
+  <a href="https://isle-of-maybe.dualmindlab.tech">Website</a> ·
   <a href="#how-to-play">How to play</a> ·
   <a href="#under-the-hood">Under the hood</a> ·
   <a href="brand/README.md">Press kit</a>
