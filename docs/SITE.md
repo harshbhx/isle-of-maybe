@@ -5,9 +5,11 @@ The website is plain files in `site/`: Home, How to play, Press, Privacy, Terms 
 ## Where it lives
 
 - **Address:** https://isle-of-maybe.dualmindlab.tech, a subdomain of the DualMind Labs domain, like the other projects.
-- **Cloudflare Pages project:** `isle-of-maybe` in the DualMind Labs account. Its fallback address is `isle-of-maybe.pages.dev`.
-- **Deploying a change:** run `npm run site`, merge the change, then `npx wrangler pages deploy site --project-name isle-of-maybe --branch main` (this project was published with a direct upload, so a merge does not redeploy it by itself).
+- **How it runs:** a Cloudflare Worker named `isle-of-maybe` that serves the plain files in `site/` as static assets (`wrangler.jsonc`). Cloudflare no longer lets new classic Pages projects be created through the API, so this uses the Workers route. The `_headers` file and clean URLs (`/how-to-play`) work the same.
+- **Deploying a change:** `npm run site`, merge the change, then `npx wrangler deploy`. Deploys are manual: a merge does not redeploy the site by itself.
+- **Fallback address:** `isle-of-maybe.<account>.workers.dev`, if enabled for the account.
 - The default address is `SITE_URL` in `tools/site/build.mjs`.
+- **Known console noise:** the `dualmindlab.tech` zone injects Cloudflare Zaraz (Google Analytics) and bot-detection scripts into every subdomain. The site's Content Security Policy blocks their requests, so nothing is sent, but the browser console shows the blocked calls. Turning Zaraz off for this hostname is a zone setting in the Cloudflare dashboard.
 
 ## Connect it to Cloudflare from Git instead (about 5 minutes, works on a phone)
 
