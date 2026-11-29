@@ -21,8 +21,9 @@ PORT = os.environ.get("PORT", "5191")
 BASE = f"http://localhost:{PORT}"
 OUT = os.path.join(ROOT, "brand", "gifs")
 TMP = tempfile.mkdtemp(prefix="iom-gifs-")
-# "onboarding" is available by name but not in the default set until the first-run camera shows the explorer
-# (issue #232); a GIF of it today would show the explorer hidden in foliage.
+# "onboarding" is available by name but not in the default set: the explorer is visible now (ADV-3.6), but the
+# scripted keys don't steer him around Practice Cove's rocks, so the coach never gets past step 2 and the frames
+# are muddy. It needs a route (like tools/assets/captain-route.ts) before it is worth publishing.
 WANT = [a for a in sys.argv[1:] if not a.startswith("--")] or ["tide", "biomes"]
 DAY = os.environ.get("PREVIEW_DAY", "2026-12-10")  # judging day 2: a real day number and a Tropical island
 
