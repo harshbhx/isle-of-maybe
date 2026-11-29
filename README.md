@@ -11,6 +11,23 @@
   <a href="brand/README.md">Press kit</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml"><img src="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/license-BSD--3--Clause-0A6468" alt="License: BSD-3-Clause">
+  <img src="https://img.shields.io/badge/built%20with-Devvit%20Web-FFB21E" alt="Built with Devvit Web">
+</p>
+
+<p align="center">
+  <sub>
+    <a href="#see-it-in-motion">See it in motion</a> ·
+    <a href="#how-to-play">How to play</a> ·
+    <a href="#for-moderators">For moderators</a> ·
+    <a href="#safety-and-privacy">Safety and privacy</a> ·
+    <a href="#development">Development</a> ·
+    <a href="#credits">Credits</a>
+  </sub>
+</p>
+
 A daily treasure-map game that runs inside Reddit posts. Every day there's a new 3D island, the same for everyone. You follow a map another player drew from memory to find their buried chest before the tide comes in. Then you bury your own and draw a map for the next sailor. Tomorrow, you find out how many sailors your map led to gold.
 
 <p align="center">
@@ -25,6 +42,24 @@ A daily treasure-map game that runs inside Reddit posts. Every day there's a new
 </p>
 
 > Built for Reddit's Game of the Day Hackathon (Nov–Dec 2026) on Reddit's Developer Platform (Devvit Web).
+
+## At a glance
+| | |
+|---|---|
+| **One island a day** | The same 3D island for everyone, in one of six biomes, posted at 00:00 UTC |
+| **150 seconds** | Beat the tide before the sea floods the beach in three waves |
+| **3 shovels** | Dig where you think a stranger's X means |
+| **1 chest a day** | Bury yours, draw the map from memory, and see tomorrow how many sailors it led to gold |
+| **No typing** | Charts are fixed stamps, a snapped path and one X. No free text, no ads, no trackers |
+
+## See it in motion
+<table align="center">
+  <tr>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-onboarding.gif" width="290" alt="Practice Cove coaching a first-time player: walk, read the chart, meet the tide, then dig"><br><sub><b>Learn it in 60 seconds</b><br>Practice Cove coaches you step by step</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-tide-timelapse.gif" width="290" alt="A time-lapse of one hunt: the water rises up the dock as the clock counts down"><br><sub><b>The tide is coming in</b><br>A whole hunt in a few seconds</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-biomes-tour.gif" width="290" alt="A tour of the six daily biomes"><br><sub><b>Six biomes</b><br>Every day looks a little different</sub></td>
+  </tr>
+</table>
 
 ## How to play
 1. Tap **Set sail** on today's island post. First time? **Practice Cove** coaches you in five quick steps (you can skip it).
