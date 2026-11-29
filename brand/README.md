@@ -6,7 +6,7 @@ Every graphic for Isle of Maybe lives here. Each file is named `isle-of-maybe-<w
 pip install fonttools brotli pillow playwright
 python3 tools/assets/biomes.py   # optional: fresh biome shots from the renderer
 python3 tools/brand/build.py     # rebuilds everything below
-npm run build && python3 tools/brand/gifs.py   # optional: the tide time-lapse and the biomes tour GIFs
+npm run build && python3 tools/brand/gifs.py   # optional: the onboarding, tide and biomes GIFs
 ```
 
 ## The mark
@@ -48,7 +48,7 @@ The PNGs in each `png/` folder are transparent, at 64 to 1024 px for the mark an
 | `keyart` | Key art (the chest bursting open) and the 1920×1080 featuring image |
 | `banners` | Subreddit banners (desktop and mobile) and the Devpost cover |
 | `social` | Open Graph card (1200×630), square (1080) and wide (1120×512) tiles |
-| `gifs` | Find the chest, a hunt, drawing a chart, the rising tide (a time-lapse of one hunt) and a tour of the six biomes, captured from the real game. 900×600, each under 5 MB |
+| `gifs` | Find the chest, a hunt, drawing a chart, the onboarding walkthrough (Practice Cove's coach), the rising tide (a time-lapse of one hunt) and a tour of the six biomes, captured from the real game. 900×600, each under 5 MB |
 | `screens` | Five annotated screens: the loop, the chart editor, tomorrow, desktop, fair play |
 | `biomes` | The six daily biomes (Tropical, Volcanic, Autumn, Mangrove, Frost, Coral) and a six-up sheet |
 | `video` | The 1500×1000 trailer (MP4) |
