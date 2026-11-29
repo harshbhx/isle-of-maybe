@@ -4,7 +4,7 @@
 
 ## 1. Checklist (all required unless marked)
 - [ ] App uploaded with the final version (`npm run deploy`)
-- [ ] App listing link: `https://developers.reddit.com/apps/<app-name>`
+- [x] App listing link: `https://developers.reddit.com/apps/isle-of-maybe` (the app is registered and uploaded, not published; an earlier upload with the typo `sle-of-maybe` was renamed to `sle-of-maybe-old` and is unused)
 - [ ] Demo post link: today's island post in the test subreddit
 - [ ] Subreddit is **public** and has **fewer than 200 members** (check the count on 8 Dec)
 - [ ] Demo post opens and plays **logged out** in a private window, on phone and desktop
