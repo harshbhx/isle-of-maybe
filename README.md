@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml"><img src="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/github/last-commit/harshbhx/isle-of-maybe?style=flat-square&color=0A6468&labelColor=2B1D12" alt="Last commit">
-  <img src="https://img.shields.io/github/license/harshbhx/isle-of-maybe?style=flat-square&color=0A6468&labelColor=2B1D12" alt="Licence">
+  <img src="https://img.shields.io/badge/license-BSD--3--Clause-0A6468?style=flat-square&labelColor=2B1D12" alt="Licence">
   <img src="https://img.shields.io/github/issues/harshbhx/isle-of-maybe?style=flat-square&color=FFB21E&labelColor=2B1D12" alt="Open issues">
   <img src="https://img.shields.io/badge/hackathon-Game%20of%20the%20Day%202026-B8233F?style=flat-square&labelColor=2B1D12" alt="Reddit's Game of the Day Hackathon 2026">
 </p>
