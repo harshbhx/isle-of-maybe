@@ -14,10 +14,12 @@ import {
   MeshLambertMaterial,
   Object3D,
   SphereGeometry,
+  Vector2,
   Vector3,
   type Material,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { CUTAWAY } from '../../../../shared/cutaway.ts';
 import { hazardsFor } from '../../../../shared/hazards.ts';
 import { hash32 } from '../../../../shared/rng.ts';
 import { tileKind, toWorld } from '../../../../shared/relief.ts';
@@ -35,6 +37,48 @@ import type { BiomeLook } from './biome.ts';
 import type { Heights } from './heights.ts';
 
 export type Wind = { value: number };
+
+/** Shared with the shader (ADV-3.6): where the explorer is, which way the camera sits, and whether to cut. */
+export type Cutaway = {
+  focus: { value: Vector2 };
+  dir: { value: Vector2 };
+  on: { value: number };
+};
+
+/** Shrinks instances between the camera and the explorer toward the ground. Mirrors `cutAway` in shared/cutaway.ts. */
+const withCutaway = <T extends Material>(m: T, cut: Cutaway): T => {
+  const prev = m.onBeforeCompile.bind(m);
+  m.onBeforeCompile = (shader, renderer) => {
+    prev(shader, renderer);
+    shader.uniforms.uCutFocus = cut.focus;
+    shader.uniforms.uCutDir = cut.dir;
+    shader.uniforms.uCutOn = cut.on;
+    const [ai0, ai1] = CUTAWAY.alongIn;
+    const [ao0, ao1] = CUTAWAY.alongOut;
+    const [ac0, ac1] = CUTAWAY.across;
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform vec2 uCutFocus;\nuniform vec2 uCutDir;\nuniform float uCutOn;'
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          vec2 cutD = vec2(instanceMatrix[3][0], instanceMatrix[3][2]) - uCutFocus;
+          float cutAlong = dot(cutD, uCutDir);
+          float cutAcross = abs(cutD.x * uCutDir.y - cutD.y * uCutDir.x);
+          float cutAmount = smoothstep(${ai0.toFixed(2)}, ${ai1.toFixed(2)}, cutAlong)
+            * (1.0 - smoothstep(${ao0.toFixed(2)}, ${ao1.toFixed(2)}, cutAlong))
+            * (1.0 - smoothstep(${ac0.toFixed(2)}, ${ac1.toFixed(2)}, cutAcross))
+            * uCutOn;
+          transformed.y *= 1.0 + (${CUTAWAY.floor.toFixed(2)} - 1.0) * cutAmount;
+          transformed.xz *= 1.0 - 0.3 * cutAmount;
+        #endif`
+      );
+  };
+  return m;
+};
 
 /** Lambert with vertex colours, bent by the wind: higher vertices move more (palm tops, leaves). */
 export const swayMaterial = (
@@ -293,7 +337,8 @@ export const createFlora = (
   heights: Heights,
   wind: Wind,
   density: number,
-  look: BiomeLook
+  look: BiomeLook,
+  cut: Cutaway
 ): Flora => {
   const coast = coastDistance(island);
   const hz = hazardsFor(island);
@@ -441,13 +486,16 @@ export const createFlora = (
     geo: BufferGeometry,
     list: Matrix4[],
     stiffness: number,
-    shadow: boolean
+    shadow: boolean,
+    cutaway = true
   ): void => {
     if (list.length === 0) return;
-    const mat =
+    const base =
       stiffness > 0
         ? swayMaterial(wind, stiffness)
         : new MeshLambertMaterial({ vertexColors: true });
+    // Grass tufts and the reef stay low, so only the tall things get the cut-away (ADV-3.6).
+    const mat = cutaway ? withCutaway(base, cut) : base;
     materials.push(mat);
     const mesh = new InstancedMesh(geo, mat, list.length);
     list.forEach((m, i) => mesh.setMatrixAt(i, m));
@@ -458,9 +506,9 @@ export const createFlora = (
   };
   make(palmGeometry(look), palms, 1, true);
   make(treeGeometry(look), trees, look.tree === 'pine' ? 4 : 2.5, true);
-  make(tuftGeometry(look), tufts, 0.35, false);
+  make(tuftGeometry(look), tufts, 0.35, false, false);
   make(shrubGeometry(look), shrubs, 3, true);
   make(cliffGeometry(look), cliffs, 0, true);
-  make(coralGeometry(), reef, 0, false);
+  make(coralGeometry(), reef, 0, false, false);
   return { meshes, materials };
 };
