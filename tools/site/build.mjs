@@ -84,6 +84,7 @@ export const markdown = (md) => {
           .split('|')
           .map((c) => c.trim());
       const [head, , ...body] = rows;
+      const heads = cells(head ?? '');
       out.push(
         '<div class="table"><table><thead><tr>' +
           cells(head ?? '')
@@ -95,7 +96,10 @@ export const markdown = (md) => {
               (r) =>
                 '<tr>' +
                 cells(r)
-                  .map((c) => `<td>${inline(c)}</td>`)
+                  .map(
+                    (c, k) =>
+                      `<td data-label="${esc(heads[k] ?? '')}">${inline(c)}</td>`
+                  )
                   .join('') +
                 '</tr>'
             )
@@ -138,6 +142,84 @@ const frontMatter = (src) => {
     })
   );
   return { meta, body: src.slice(m[0].length) };
+};
+
+const slug = (s) =>
+  s
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[#a-z0-9]+;/gi, ' ')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+/**
+ * A policy page (SHIP-9.3): a hero with the effective date, the App/Developer/Contact lines as a facts card,
+ * a contents list, and each section anchored. The words come from the Markdown untouched.
+ */
+const docPage = (description, html) => {
+  const [h1 = '', ...rest] = html.split('\n');
+  const facts = [];
+  let date = '';
+  const body = [];
+  for (const b of rest) {
+    if (facts.length === 0 && b.startsWith('<p><b>Effective date:</b>')) {
+      for (const part of b.slice(3, -4).split('<br>')) {
+        const m = /^<b>([^<]+):<\/b>\s*(.*)$/.exec(part);
+        if (!m) continue;
+        if (m[1] === 'Effective date') date = m[2] ?? '';
+        else facts.push([m[1], m[2]]);
+      }
+      continue;
+    }
+    body.push(b);
+  }
+  const intro = [];
+  const sections = [];
+  for (const b of body) {
+    const h = /^<h2>(.*)<\/h2>$/.exec(b);
+    if (h) sections.push({ title: h[1] ?? '', blocks: [] });
+    else (sections.at(-1)?.blocks ?? intro).push(b);
+  }
+  const words = html
+    .replace(/<[^>]+>/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  const toc = sections
+    .map(
+      (x) =>
+        `<li><a href="#${slug(x.title)}">${x.title.replace(/<[^>]+>/g, '')}</a></li>`
+    )
+    .join('');
+  const sec = (x) => {
+    const kind = /short version/i.test(x.title)
+      ? ' class="tldr"'
+      : /contact/i.test(x.title)
+        ? ' class="contact"'
+        : '';
+    return `<section${kind} id="${slug(x.title)}">\n<h2>${x.title}</h2>\n${x.blocks.join('\n')}\n</section>`;
+  };
+  return [
+    '<header class="doc-hero"><div class="wrap">',
+    '<p class="eyebrow">Legal</p>',
+    h1,
+    `<p class="doc-lede">${esc(description)}</p>`,
+    `<ul class="chips"><li>Effective ${date}</li><li>${minutes} min read</li><li>An independent app, not made or endorsed by Reddit</li></ul>`,
+    '</div></header>',
+    '<div class="paper doc legal"><div class="doc-grid">',
+    `<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>${toc}</ol></nav>`,
+    '<article class="doc-body">',
+    facts.length
+      ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+      : '',
+    ...intro,
+    ...sections.map(sec),
+    '<p class="to-top"><a href="#main">Back to top</a></p>',
+    '</article>',
+    '</div></div>',
+  ]
+    .filter(Boolean)
+    .join('\n');
 };
 
 const layout = (meta, body) => {
@@ -184,7 +266,7 @@ export const renderPages = () => {
     const { title, html } = markdown(readText(join(ROOT, md)));
     pages[file] = layout(
       { path, title, description },
-      `<div class="paper doc"><article class="wrap">\n${html}\n</article></div>`
+      docPage(description, html)
     );
   }
   return pages;

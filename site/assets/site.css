@@ -687,3 +687,311 @@ p {
 .after-find {
   margin-top: clamp(4rem, 9vw, 7rem);
 }
+
+/* Privacy and Terms (SHIP-9.3): a hero, a facts card, a contents list and anchored sections. */
+.doc-hero {
+  background: var(--lagoon);
+  color: var(--foam);
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem);
+}
+
+.eyebrow {
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sun);
+  margin-bottom: 0.9rem;
+}
+.doc-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  max-width: 22ch;
+}
+.doc-lede {
+  margin-top: 1rem;
+  max-width: 40rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--seafoam);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  background: rgba(255, 247, 232, 0.14);
+  border: 1px solid rgba(255, 247, 232, 0.28);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.doc.legal {
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+.doc-grid {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+  display: grid;
+  gap: 1.5rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.doc-body {
+  max-width: 46rem;
+  min-width: 0;
+}
+.doc-body > section {
+  scroll-margin-top: 1.5rem;
+}
+.doc.legal h2 {
+  margin-top: 0;
+}
+.doc-body > section + section {
+  margin-top: 2.6rem;
+}
+.doc-body > section:first-of-type {
+  margin-top: 2.2rem;
+}
+.doc-body > section > h2 + * {
+  margin-top: 0.9rem;
+}
+
+/* On this page: chips on a phone, a sticky list beside the text on a wide screen. */
+.toc-title {
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.4rem;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+}
+.toc li {
+  flex: none;
+}
+.toc a {
+  white-space: nowrap;
+}
+.toc a {
+  display: block;
+  border: 1.5px solid var(--paper-2);
+  background: var(--foam);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.toc a:hover {
+  border-color: var(--lagoon);
+  color: var(--lagoon);
+}
+@media (min-width: 62rem) {
+  .doc-grid {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 1.5rem;
+  }
+  .toc ol {
+    display: block;
+    overflow: visible;
+    padding: 0;
+    border-left: 2px solid var(--paper-2);
+  }
+  .toc li {
+    margin: 0;
+  }
+  .toc a {
+    white-space: normal;
+    border: 0;
+    background: none;
+    border-radius: 0;
+    padding: 0.35rem 0 0.35rem 0.9rem;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .toc a:hover {
+    border-left-color: var(--lagoon);
+    color: var(--lagoon);
+  }
+}
+
+/* The App, Developer and Contact lines as a facts card. */
+.facts {
+  display: grid;
+  gap: 0.9rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--foam);
+  border: 1.5px solid var(--paper-2);
+  border-left: 5px solid var(--lagoon);
+  border-radius: 10px;
+}
+.facts dt {
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+/* The short version: the part most people read, so it stands out. */
+.doc-body > section.tldr {
+  background: #e4f3ee;
+  border: 2px solid var(--lagoon);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem 0.9rem;
+}
+.doc-body > section.tldr h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: var(--lagoon-3);
+}
+.doc.legal .tldr ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+.doc.legal .tldr li {
+  position: relative;
+  padding-left: 1.9rem;
+  margin-bottom: 0.7rem;
+}
+.doc.legal .tldr li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0.02em;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--palm);
+  color: var(--foam);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.3rem;
+  text-align: center;
+}
+
+/* Contact: a card at the end. */
+.doc-body > section.contact {
+  background: var(--sand);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem 0.6rem;
+}
+.doc-body > section.contact h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+.to-top {
+  margin-top: 2.5rem;
+  font-weight: 600;
+}
+
+/* Wide tables become labelled cards on a phone, so nothing has to scroll sideways. */
+@media (max-width: 40rem) {
+  .doc.legal .table {
+    border: 0;
+    overflow: visible;
+  }
+  .doc.legal table,
+  .doc.legal tbody,
+  .doc.legal tr,
+  .doc.legal td {
+    display: block;
+  }
+  .doc.legal thead {
+    position: absolute;
+    left: -9999px;
+  }
+  .doc.legal tr {
+    margin-bottom: 0.9rem;
+    border: 1.5px solid var(--paper-2);
+    border-radius: 10px;
+    background: var(--foam);
+    overflow: hidden;
+  }
+  .doc.legal td {
+    border-bottom: 1px solid var(--paper-2);
+    padding: 0.55rem 0.9rem;
+  }
+  .doc.legal td:last-child {
+    border-bottom: 0;
+  }
+  .doc.legal td:first-child {
+    background: var(--paper-2);
+    font-weight: 800;
+  }
+  .doc.legal td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.15rem;
+  }
+  .doc.legal td:first-child::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  .top,
+  .foot,
+  .toc,
+  .skip,
+  .to-top {
+    display: none;
+  }
+  .doc-hero {
+    background: none;
+    color: var(--ink);
+    padding-block: 0 1rem;
+  }
+  .doc-hero .eyebrow,
+  .doc-lede {
+    color: var(--ink-soft);
+  }
+  .chips li {
+    background: none;
+    border-color: var(--ink-soft);
+  }
+  .doc-body > section.tldr,
+  .doc-body > section.contact {
+    background: none;
+    border: 1.5px solid var(--ink-soft);
+  }
+  .doc-grid {
+    display: block;
+  }
+}
