@@ -19,3 +19,4 @@
 - [x] T107 (#205) Two-way ghost toggle and first-hunt notice — ADV-6.8
 - [x] T109 (#212) Daily biomes — ADV-10.1 – ADV-10.3
 - [x] T112 (#222) Feel: easing, turning, frame-rate-free camera, footfalls — ADV-11.1 – ADV-11.3
+- [ ] T113 (#232) Keep the explorer visible: cut-away of canopies and rocks on the follow camera — ADV-3.6
