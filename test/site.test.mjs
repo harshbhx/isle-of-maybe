@@ -58,3 +58,42 @@ test('SHIP-9.2 pages and styles load only the site’s own files', () => {
   assert.doesNotMatch(css, /url\(['"]?(https?:)?\/\//);
   assert.match(readText(join(SITE, '_headers')), /default-src 'self'/);
 });
+
+test('SHIP-9.5 the policy pages have a header, facts card, contents list and summary', () => {
+  for (const file of ['privacy.html', 'terms.html']) {
+    const html = readText(join(SITE, file));
+    assert.match(html, /class="doc-hero"/, `${file}: header`);
+    assert.match(
+      html,
+      /Effective \d{1,2} \w+ \d{4}/,
+      `${file}: effective date`
+    );
+    assert.match(html, /\d+ min read/, `${file}: reading time`);
+    assert.match(html, /<dl class="facts">/, `${file}: facts card`);
+    assert.match(
+      html,
+      /<nav class="toc" aria-label="On this page">/,
+      `${file}: contents`
+    );
+    const sections = [...html.matchAll(/<section[^>]* id="([^"]+)">/g)].map(
+      (m) => m[1]
+    );
+    assert.ok(sections.length >= 8, `${file}: sections`);
+    for (const id of sections)
+      assert.ok(
+        html.includes(`href="#${id}"`),
+        `${file}: contents links #${id}`
+      );
+  }
+  assert.match(
+    readText(join(SITE, 'privacy.html')),
+    /<section class="tldr" id="the-short-version">/
+  );
+});
+
+test('SHIP-9.5 every table cell carries its column name for the phone layout', () => {
+  const html = readText(join(SITE, 'privacy.html'));
+  const cells = html.match(/<td\b[^>]*>/g) ?? [];
+  assert.ok(cells.length > 20);
+  for (const c of cells) assert.match(c, /data-label="[^"]+"/, c);
+});
