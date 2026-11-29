@@ -4,6 +4,7 @@
 
 Starts the local preview itself (logged in, then logged out), drives Chrome headlessly and hits the
 API directly. Prints a PASS/FAIL table; anything that needs a real phone or Reddit is listed as manual.
+Set PORT (for example PORT=5190) to keep QA off the port of a preview someone is playing on.
 """
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
@@ -12,7 +13,7 @@ import json, os, re, subprocess, sys, time, glob, urllib.request
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASE = "http://localhost:5180"
+BASE = "http://localhost:" + os.environ.get("PORT", "5180")  # the preview server reads the same PORT
 rows = []
 
 def check(rid, name, fn):
