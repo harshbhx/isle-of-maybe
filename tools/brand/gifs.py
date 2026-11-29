@@ -2,7 +2,7 @@
 
     npm run build && python tools/brand/gifs.py [onboarding] [tide] [biomes]
 
-With no argument it makes the tide time-lapse and the biomes tour, in brand/gifs/. It starts its own preview on PORT (default 5191, so it
+With no argument it makes the onboarding walkthrough, the tide time-lapse and the biomes tour, in brand/gifs/. It starts its own preview on PORT (default 5191, so it
 never collides with a preview someone is playing on 5180), plays the shipped client in Chrome and lays the
 frames out as 900 x 600 GIFs: the caption on the lagoon and the phone playing beside it, like the other
 brand GIFs. The biomes GIF is built from the stills in brand/biomes. Nothing is mocked except the
@@ -21,10 +21,7 @@ PORT = os.environ.get("PORT", "5191")
 BASE = f"http://localhost:{PORT}"
 OUT = os.path.join(ROOT, "brand", "gifs")
 TMP = tempfile.mkdtemp(prefix="iom-gifs-")
-# "onboarding" is available by name but not in the default set: the explorer is visible now (ADV-3.6), but the
-# scripted keys don't steer him around Practice Cove's rocks, so the coach never gets past step 2 and the frames
-# are muddy. It needs a route (like tools/assets/captain-route.ts) before it is worth publishing.
-WANT = [a for a in sys.argv[1:] if not a.startswith("--")] or ["tide", "biomes"]
+WANT = [a for a in sys.argv[1:] if not a.startswith("--")] or ["onboarding", "tide", "biomes"]
 DAY = os.environ.get("PREVIEW_DAY", "2026-12-10")  # judging day 2: a real day number and a Tropical island
 
 
@@ -108,9 +105,10 @@ def grab(pg, shots):
 
 
 def onboarding(browser):
-    """Practice Cove from the offer to the dig hint: walk, run, read the chart, meet the tide."""
+    """Practice Cove from the offer to the last coach step, steered by taps (which pathfind around the rocks)."""
     pg = phone_page(browser)
     shots = []
+    W, H = 390, 844
     btn = lambda n, exact=False: pg.get_by_role("button", name=n, exact=exact)
     pg.goto(BASE + "/game.html"); pg.wait_for_timeout(1200)
     grab(pg, shots)
@@ -120,39 +118,39 @@ def onboarding(browser):
     pg.wait_for_timeout(1500)
     for _ in range(3):
         grab(pg, shots); pg.wait_for_timeout(250)
-    # 1: walk with the keys
-    pg.keyboard.down("ArrowUp")
-    for _ in range(3):
-        pg.wait_for_timeout(250); grab(pg, shots)
-    pg.keyboard.up("ArrowUp")
-    # 2: run (Shift held), along the beach so the explorer stays in view
-    pg.keyboard.down("Shift"); pg.keyboard.down("ArrowRight")
-    for _ in range(5):
-        pg.wait_for_timeout(250); grab(pg, shots)
-    pg.keyboard.up("ArrowRight"); pg.keyboard.up("Shift")
-    for _ in range(2):
-        pg.wait_for_timeout(250); grab(pg, shots)
-    # 3: read the chart (tap the thumbnail, look, close)
-    thumb = pg.get_by_role("button", name="Chart", exact=False)
-    if thumb.count():
-        thumb.first.click()
-        for _ in range(5):
+    chart_seen = False
+    for turn in range(26):
+        body = pg.inner_text("body")
+        # 3: read the chart (tap the thumbnail, look, close)
+        if "look closer" in body and not chart_seen:
+            chart_seen = True
+            pg.get_by_role("button", name="Chart", exact=False).first.click()
+            for _ in range(5):
+                pg.wait_for_timeout(300); grab(pg, shots)
+            if btn("Close").count():
+                btn("Close").first.click()
+            pg.wait_for_timeout(400)
+            continue
+        # 4: the tide step has a button to move on
+        for n in ["Got it", "Next", "OK"]:
+            if btn(n, True).count():
+                grab(pg, shots); btn(n, True).first.click(); pg.wait_for_timeout(300); break
+        if "tap Dig" in body:
+            # The last coach step points at Dig; end the loop on it. (The red X also appears on the chart overlay,
+            # so steering to it from the pixels is unreliable.)
+            for _ in range(8):
+                pg.wait_for_timeout(300); grab(pg, shots)
+            break
+        wander = [(W / 2, H * 0.3), (W * 0.3, H * 0.42), (W * 0.7, H * 0.42), (W / 2, H * 0.55)]
+        pg.mouse.click(*wander[turn % len(wander)])
+        for _ in range(4):
             pg.wait_for_timeout(300); grab(pg, shots)
-        if btn("Close").count():
-            btn("Close").first.click()
-    for _ in range(3):
-        pg.wait_for_timeout(300); grab(pg, shots)
-    # 4: the tide step has a Next button; then the last step points at Dig
-    for n in ["Next", "Got it", "OK"]:
-        if btn(n).count():
-            btn(n).first.click(); break
-    for _ in range(6):
-        pg.wait_for_timeout(300); grab(pg, shots)
     if pg.logs:
         raise RuntimeError(f"console messages during capture: {pg.logs[:3]}")
     pg.close()
+    print("onboarding: chart seen", chart_seen, "frames", len(shots))
     base = backdrop(browser, "onboarding", "Learn it in 60 seconds",
-                    "Practice Cove walks you through it one line at a time: walk, run, read the chart, beat the tide and dig on the X. Skip it any time.")
+                    "Practice Cove walks you through it one line at a time: walk, read the chart, meet the tide, then dig on the X. Skip it any time.")
     save_gif("onboarding", with_phone(base, shots), 170)
 
 
