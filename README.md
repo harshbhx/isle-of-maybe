@@ -102,14 +102,14 @@ Trust is the game. A chart is only as good as its author's memory and honesty, s
 
 <table align="center">
   <tr>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-onboarding.gif" width="290" alt="Practice Cove coaching a first-time player: walk, read the chart, meet the tide, then dig"><br><sub><b>Learn it in 60 seconds</b><br>Practice Cove coaches you step by step</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-tide-timelapse.gif" width="290" alt="A time-lapse of one hunt: the water rises up the dock as the clock counts down"><br><sub><b>The tide is coming in</b><br>A whole hunt in a few seconds</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-biomes-tour.gif" width="290" alt="A tour of the six daily biomes"><br><sub><b>Six biomes</b><br>Every day looks a little different</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-onboarding.gif" width="240" alt="Practice Cove coaching a first-time player: walk, read the chart, meet the tide, then dig"><br><sub><b>Learn it in 60 seconds</b><br>Practice Cove coaches you step by step</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-tide-timelapse.gif" width="240" alt="A time-lapse of one hunt: the water rises up the dock as the clock counts down"><br><sub><b>The tide is coming in</b><br>A whole hunt in a few seconds</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-biomes-tour.gif" width="240" alt="A tour of the six daily biomes"><br><sub><b>Six biomes</b><br>Every day looks a little different</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-hunt.gif" width="290" alt="Walking and running a 3D island with a stranger's map"><br><sub><b>The hunt</b><br>Walk, run, dig</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-draw-a-chart.gif" width="290" alt="Stamping landmarks, drawing a dotted path and marking the X"><br><sub><b>Draw a chart</b><br>Stamps, a path and one X</sub></td>
-    <td align="center"><img src="brand/gifs/isle-of-maybe-find-the-chest.gif" width="290" alt="A found chest bursts open with coins and the burier's name"><br><sub><b>Find the chest</b><br>Engraved with who buried it</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-hunt.gif" width="240" alt="Walking and running a 3D island with a stranger's map"><br><sub><b>The hunt</b><br>Walk, run, dig</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-draw-a-chart.gif" width="240" alt="Stamping landmarks, drawing a dotted path and marking the X"><br><sub><b>Draw a chart</b><br>Stamps, a path and one X</sub></td>
+    <td align="center"><img src="brand/gifs/isle-of-maybe-find-the-chest.gif" width="240" alt="A found chest bursts open with coins and the burier's name"><br><sub><b>Find the chest</b><br>Engraved with who buried it</sub></td>
   </tr>
 </table>
 
