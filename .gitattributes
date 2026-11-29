@@ -1,0 +1,2 @@
+# One line ending everywhere, so Windows checkouts match CI and the site freshness test (SHIP-9.3).
+* text=auto eol=lf

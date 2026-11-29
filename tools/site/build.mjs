@@ -13,6 +13,9 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// A Windows checkout may hold CRLF files; the parsers below expect LF, so every source is read through this.
+const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = join(ROOT, 'site');
 const PAGES = join(ROOT, 'tools', 'site', 'pages');
@@ -138,7 +141,7 @@ const frontMatter = (src) => {
 };
 
 const layout = (meta, body) => {
-  const tpl = readFileSync(join(PAGES, '_layout.html'), 'utf8');
+  const tpl = readText(join(PAGES, '_layout.html'));
   return tpl
     .replace(/\{\{nav:([^}]+)\}\}/g, (_, p) =>
       p === meta.path ? ' aria-current="page"' : ''
@@ -161,7 +164,7 @@ export const renderPages = () => {
   const pages = {};
   for (const f of readdirSync(PAGES)) {
     if (f.startsWith('_') || !f.endsWith('.html')) continue;
-    const { meta, body } = frontMatter(readFileSync(join(PAGES, f), 'utf8'));
+    const { meta, body } = frontMatter(readText(join(PAGES, f)));
     pages[f] = layout(meta, body.replace('{{biomes}}', biomeFigures()));
   }
   for (const [md, path, file, description] of [
@@ -178,7 +181,7 @@ export const renderPages = () => {
       'The terms for playing Isle of Maybe and installing it in a community.',
     ],
   ]) {
-    const { title, html } = markdown(readFileSync(join(ROOT, md), 'utf8'));
+    const { title, html } = markdown(readText(join(ROOT, md)));
     pages[file] = layout(
       { path, title, description },
       `<div class="paper doc"><article class="wrap">\n${html}\n</article></div>`
