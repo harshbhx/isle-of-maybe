@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { renderPages } from '../tools/site/build.mjs';
+import { STATS } from '../tools/site/doc.mjs';
 
 // fileURLToPath, not URL.pathname: on Windows the latter gives "/C:/..." and breaks every read.
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
@@ -96,4 +97,45 @@ test('SHIP-9.5 every table cell carries its column name for the phone layout', (
   const cells = html.match(/<td\b[^>]*>/g) ?? [];
   assert.ok(cells.length > 20);
   for (const c of cells) assert.match(c, /data-label="[^"]+"/, c);
+});
+
+test('SHIP-9.5 every policy section has an icon, and the short version is tiles', () => {
+  for (const file of ['privacy.html', 'terms.html']) {
+    const html = readText(join(SITE, file));
+    const sections = html.split('<section').length - 1;
+    assert.ok(sections >= 8, file);
+    assert.equal(
+      html.split('class="h-icon"').length - 1,
+      sections,
+      `${file}: an icon per section`
+    );
+    assert.ok(html.includes('class="stats"'), `${file}: at-a-glance strip`);
+  }
+  const privacy = readText(join(SITE, 'privacy.html'));
+  assert.ok(
+    privacy.split('class="tile-icon"').length - 1 >= 4,
+    'short version tiles'
+  );
+  assert.ok(privacy.includes('class="pill k-short"'), 'a retention pill');
+});
+
+test('SHIP-9.5 the at-a-glance numbers are stated in the policy text itself', () => {
+  const privacy = readText(join(SITE, '..', 'PRIVACY.md')).toLowerCase();
+  for (const needle of [
+    '30 days',
+    '2 days',
+    'no analytics, ads, trackers',
+    'not stored',
+  ])
+    assert.ok(privacy.includes(needle), `PRIVACY.md says: ${needle}`);
+  const terms = readText(join(SITE, '..', 'TERMS.md')).toLowerCase();
+  for (const needle of [
+    'is free',
+    '13 or older',
+    'one account per player',
+    'win',
+  ])
+    assert.ok(terms.includes(needle), `TERMS.md says: ${needle}`);
+  assert.equal(STATS.privacy.length, 4);
+  assert.equal(STATS.terms.length, 4);
 });
