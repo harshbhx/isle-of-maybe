@@ -120,7 +120,7 @@ with sync_playwright() as pw:
             # In 3D each dig plays a 1.1 s animation first (ADV-5.1).
             for _ in range(3): btn(pg, "Dig", True).click(); pg.wait_for_timeout(2200)
             pg.wait_for_timeout(3200)  # the ending plays on the island before the result (ADV-5.3)
-            t = pg.inner_text("main"); ok = ("paces" in t or "found" in t) and "+0 gold" not in t; pg.close()
+            t = pg.inner_text("main"); ok = (re.search(r"\bpaces?\b", t) is not None or "found" in t) and "+0 gold" not in t; pg.close()
             return ok, "three digs end the hunt with a reveal line"
         check("Q5", "Miss all three shovels → reveal with distance", q5)
 
@@ -275,6 +275,14 @@ with sync_playwright() as pw:
         def j10():
             pg = page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
+            # Make every frame take about 45 ms (about 20 fps), so the check doesn't depend on how fast this machine renders.
+            pg.add_init_script("""
+                const raf = window.requestAnimationFrame.bind(window);
+                window.requestAnimationFrame = (cb) => raf((t) => {
+                  const s = performance.now(); while (performance.now() - s < 45);
+                  cb(t);
+                });
+            """)
             pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
             for n in ["Skip", "Today’s island →"]:
                 if pg.get_by_role("button", name=n).count(): pg.get_by_role("button", name=n).first.click(); pg.wait_for_timeout(700)
