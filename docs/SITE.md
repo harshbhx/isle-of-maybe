@@ -2,7 +2,16 @@
 
 The website is plain files in `site/`: Home, How to play, Press, Privacy, Terms and a 404 page. Cloudflare serves them as they are, with no build step (D35). Nothing on it loads from anywhere else: the fonts, images and clips are all in the folder, and `site/_headers` tells browsers to refuse anything else.
 
-## Connect it to Cloudflare (about 5 minutes, works on a phone)
+## Where it lives
+
+- **Address:** https://isle-of-maybe.dualmindlab.tech, a subdomain of the DualMind Labs domain, like the other projects.
+- **How it runs:** a Cloudflare Worker named `isle-of-maybe` that serves the plain files in `site/` as static assets (`wrangler.jsonc`). Cloudflare no longer lets new classic Pages projects be created through the API, so this uses the Workers route. The `_headers` file and clean URLs (`/how-to-play`) work the same.
+- **Deploying a change:** `npm run site`, merge the change, then `npx wrangler deploy`. Deploys are manual: a merge does not redeploy the site by itself.
+- **Fallback address:** `isle-of-maybe.<account>.workers.dev`, if enabled for the account.
+- The default address is `SITE_URL` in `tools/site/build.mjs`.
+- **Known console noise:** the `dualmindlab.tech` zone injects Cloudflare Zaraz (Google Analytics) and bot-detection scripts into every subdomain. The site's Content Security Policy blocks their requests, so nothing is sent, but the browser console shows the blocked calls. Turning Zaraz off for this hostname is a zone setting in the Cloudflare dashboard.
+
+## Connect it to Cloudflare from Git instead (about 5 minutes, works on a phone)
 
 1. Open **dash.cloudflare.com**, sign in, and go to **Workers & Pages**.
 2. Tap **Create** (or **Create application**), then the **Pages** tab, then **Connect to Git** (on some screens it says **Import an existing Git repository**).

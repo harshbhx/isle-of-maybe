@@ -33,9 +33,9 @@ node --experimental-strip-types tools/assets/make-art.ts && python3 tools/assets
 | Tile tagline (≤ 20) | Bury it. Chart it. |
 | Category | Puzzle |
 | NSFW | No |
-| Website (once Cloudflare is connected, docs/SITE.md) | https://isle-of-maybe.pages.dev |
-| Terms and conditions | https://isle-of-maybe.pages.dev/terms (before the site is live: https://github.com/harshbhx/isle-of-maybe/blob/main/TERMS.md) |
-| Privacy policy | https://isle-of-maybe.pages.dev/privacy (before the site is live: https://github.com/harshbhx/isle-of-maybe/blob/main/PRIVACY.md) |
+| Website (once Cloudflare is connected, docs/SITE.md) | https://isle-of-maybe.dualmindlab.tech |
+| Terms and conditions | https://isle-of-maybe.dualmindlab.tech/terms (before the site is live: https://github.com/harshbhx/isle-of-maybe/blob/main/TERMS.md) |
+| Privacy policy | https://isle-of-maybe.dualmindlab.tech/privacy (before the site is live: https://github.com/harshbhx/isle-of-maybe/blob/main/PRIVACY.md) |
 
 ## Listing text
 - **Name:** Isle of Maybe

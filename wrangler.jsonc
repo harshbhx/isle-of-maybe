@@ -1,0 +1,14 @@
+{
+  // The website (SHIP-9): the plain files in site/, served by Cloudflare as static assets.
+  // Deploy with: npm run site && npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "isle-of-maybe",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "isle-of-maybe.dualmindlab.tech", "custom_domain": true }
+  ]
+}
