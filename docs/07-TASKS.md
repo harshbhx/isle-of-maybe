@@ -68,7 +68,7 @@ Owner: **H** = Harsh · **A** = coding agent. **P0** = ships or we don't submit 
 | T56 | Motion pass with reduced motion | A | P1 | 2 h | 06-client-shell | UI-5.1 | Reduced motion verified |
 | T57 | Generated sound effects, off by default | A | P2 | 1 h | 06-client-shell | UI-5.2 | No audio before a tap |
 | T58 | Weekday modifiers: Clear skies, Twins, Sea fog | A | P0 | 1 h | 04-daily-cycle | DAY-2.1, DAY-2.2 | Mon/Tue/Fri behave per PRD §6.2 |
-| T59 | Remaining modifiers: Low tide, Thick jungle, Lantern night, Storm | A | P2 | 2 h | 04-daily-cycle | DAY-2.1 | Per PRD |
+| T59 | Remaining modifiers: Low tide, Thick jungle, Lantern night (Storm dropped) | A | P2 | 2 h | 04-daily-cycle | DAY-2.1 | Per PRD |
 | T60 | Community names tomorrow's island from the top reply | A | P1 | 1.5 h | 04-daily-cycle | DAY-6.1, DAY-6.2 |  |
 | T61 | Tomorrow's coastline teaser with countdown | A | P1 | 1 h | 04-daily-cycle | DAY-7.1 |  |
 | T62 | Crew goal progress and Lantern night reward | A | P2 | 1.5 h | 04-daily-cycle | DAY-8.1, DAY-8.2 |  |

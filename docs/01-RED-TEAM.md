@@ -45,7 +45,7 @@ Severity: **S1** = would lose the hackathon or get the app rejected · **S2** = 
 | B3 | "Bury next to the skull rock" is the dominant strategy. | S2 | C6 depth multiplier (Shallow ×1, Buried ×2, Deep ×3). Deep chests are worth the risk only if you chart well. That tension is the skill. |
 | B4 | Mapmakers with total knowledge of the island. | S2 | C5: you can only bury on tiles you uncovered during your hunt; the island disappears while you chart. |
 | B5 | The delayed result is the hook, but what if nobody hunts my chart? | S2 | The map picker always reserves one slot for a **fresh** chart (fewest attempts), so every chart gets exposure. With low traffic, players can hunt up to 3 charts a day. |
-| B6 | One loop a day gets stale by day 4. | S3 | Weekday modifiers (fog, twins, storm), Cartographer tiers, weekly leaderboard, Hall of Charts. Enough for a hackathon; not a live-ops plan. |
+| B6 | One loop a day gets stale by day 4. | S3 | Weekday modifiers (fog, twins, lantern night), Cartographer tiers, weekly leaderboard, Hall of Charts. Enough for a hackathon; not a live-ops plan. |
 
 ### C. Reddit platform and rules
 

@@ -37,7 +37,6 @@ export const copy = {
     jungle: 'Thick jungle: more paths are blocked.',
     fog: 'Sea fog: you can see 2 tiles. Trust the map.',
     lanterns: 'Lantern night: landmarks glow through the fog.',
-    storm: 'Storm: one landmark gets knocked over at noon (UTC).',
   } satisfies Record<Modifier, string>,
   // Today's biome (ADV-10.3): a name for the title card, a line for the splash.
   biome: {

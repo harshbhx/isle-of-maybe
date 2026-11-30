@@ -24,7 +24,6 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | mod.jungle | Thick jungle: more paths are blocked. |
 | mod.fog | Sea fog: you can see 2 tiles. Trust the map. |
 | mod.lanterns | Lantern night: landmarks glow through the fog. |
-| mod.storm | Storm: one landmark gets knocked over at noon (UTC). |
 
 ## Biomes (ADV-10.3)
 | Key | Name (title card) | Line (splash) |

@@ -153,7 +153,7 @@ Next day → Dispatch: how your chart did
 | Thu | Thick jungle | Blocked tiles 20% | P1 |
 | Fri | Sea fog | Reveal radius 2 | P0 |
 | Sat | Lantern night | Landmarks glow through fog within 6 tiles | P2 |
-| Sun | Storm | One landmark is "knocked over" (moved) after noon UTC. Charts made before noon may be wrong. | P2 |
+| Sun | Clear skies | A plain day, like Monday. (The Storm idea was dropped: it would move a landmark mid-day and break charts drawn that morning.) | P0 |
 
 Modifiers not built yet fall back to "Clear skies" with no label.
 
