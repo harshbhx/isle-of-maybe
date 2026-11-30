@@ -11,7 +11,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 - **DAY-1.6** THE server SHALL freeze a day's seed once its post exists and never regenerate it.
 
 ## DAY-2 Modifiers
-- **DAY-2.1** THE engine SHALL map UTC weekdays to modifiers: Mon Clear skies, Tue Twins, Wed Low tide, Thu Thick jungle, Fri Sea fog, Sat Lantern night, Sun Storm.
+- **DAY-2.1** THE engine SHALL map UTC weekdays to modifiers: Mon Clear skies, Tue Twins, Wed Low tide, Thu Thick jungle, Fri Sea fog, Sat Lantern night, Sun Clear skies. (The Sunday Storm idea, one landmark moved at noon, was dropped: it would change the true island mid-day and break charts drawn that morning. Issue #117.)
 - **DAY-2.2** WHERE a modifier isn't implemented yet, THE engine SHALL treat it as Clear skies and THE client SHALL show no label for it.
 
 ## DAY-3 Splash

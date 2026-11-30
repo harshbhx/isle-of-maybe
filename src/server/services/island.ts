@@ -27,7 +27,6 @@ const MODIFIERS: readonly Modifier[] = [
   'jungle',
   'fog',
   'lanterns',
-  'storm',
 ];
 export const asModifier = (v: string | undefined): Modifier =>
   MODIFIERS.find((m) => m === v) ?? 'clear';

@@ -2,7 +2,7 @@
 // Callers pass timestamps in; nothing here reads the clock.
 
 export type Modifier =
-  'clear' | 'twins' | 'lowtide' | 'jungle' | 'fog' | 'lanterns' | 'storm';
+  'clear' | 'twins' | 'lowtide' | 'jungle' | 'fog' | 'lanterns';
 
 /** Day 1 of Isle of Maybe (first island in the demo subreddit). */
 export const LAUNCH_DAY = '2026-12-05';
@@ -32,7 +32,7 @@ export const dayNumber = (day: string): number =>
 export const msUntilNextDay = (ms: number): number => DAY_MS - (ms % DAY_MS);
 
 const BY_WEEKDAY: readonly Modifier[] = [
-  'storm',
+  'clear', // Sunday
   'clear',
   'twins',
   'lowtide',
@@ -41,7 +41,7 @@ const BY_WEEKDAY: readonly Modifier[] = [
   'lanterns',
 ];
 
-/** The modifier the calendar asks for (Sun storm, Mon clear, Tue twins, …). */
+/** The modifier the calendar asks for (Sun clear, Mon clear, Tue twins, …). */
 export const scheduledModifier = (day: string): Modifier => {
   const m = BY_WEEKDAY[new Date(parseDay(day)).getUTCDay()];
   if (m === undefined) throw new Error('weekday out of range');

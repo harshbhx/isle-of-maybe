@@ -57,7 +57,7 @@ Making free movement fair on a server that decides everything: the explorer move
 (fill)
 
 **What's next**
-Messages in a bottle that wash up on tomorrow's island, storm days that move a landmark at noon (so morning maps go wrong), seasonal islands, and letting subreddits run their own archipelago.
+Messages in a bottle that wash up on tomorrow's island, seasonal islands, and letting subreddits run their own archipelago.
 
 **Built with:** devvit, devvit-web, react, typescript, three.js, webgl, hono, redis, canvas, svg, vite, tailwindcss, cloudflare-workers
 
