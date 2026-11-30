@@ -57,6 +57,8 @@ const playDay = async (kv: FakeKv): Promise<void> => {
   await dig(kv, alice, 'h2', island.dock, NOW);
   await giveUp(kv, alice, 'h2', NOW);
   await rateChart(kv, alice, chartId, 'cursed');
+  await startHunt(kv, carol, DAY, chartId, 'h3');
+  await giveUp(kv, carol, 'h3', NOW);
   await reportChart(kv, carol, chartId, NOW);
   await postShare(kv, bob, DAY, {
     upload: async () => 'https://i.redd.it/x.png',

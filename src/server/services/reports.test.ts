@@ -14,7 +14,7 @@ import {
   carol,
   postDay,
 } from '../testing/fixtures.ts';
-import { pickCharts } from './charts.ts';
+import { pickCharts, usedField } from './charts.ts';
 import {
   applyReview,
   deleteOwnChart,
@@ -41,8 +41,23 @@ const reportBy = async (
   kv: FakeKv,
   who: readonly (typeof alice)[]
 ): Promise<void> => {
-  for (const a of who) await reportChart(kv, a, 'bobs', NOW);
+  for (const a of who) {
+    // Reporters have played the chart (COM-1.2).
+    await kv.hSet(K.userDay(a.id, DAY), { [usedField('bobs')]: '1' });
+    await reportChart(kv, a, 'bobs', NOW);
+  }
 };
+
+test('COM-1.2 only players who played the chart can report it', async () => {
+  const kv = await setup();
+  for (const who of [alice, carol, dave]) {
+    await assert.rejects(reportChart(kv, who, 'bobs', NOW), code('forbidden'));
+  }
+  assert.equal(await kv.hGet(K.chart('bobs'), 'hidden'), '0');
+  await kv.hSet(K.userHunted(alice.id), { bobs: 'missed' });
+  await reportChart(kv, alice, 'bobs', NOW);
+  assert.equal(await kv.hGet(K.chartStats('bobs'), 'reports'), '1');
+});
 
 test('COM-1.2 one report per player per chart', async () => {
   const kv = await setup();

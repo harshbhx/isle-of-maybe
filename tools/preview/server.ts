@@ -2,6 +2,7 @@
 // For screenshots and quick checks without Reddit. Never deployed.
 //   npm run build && npm run preview:local   →   http://localhost:5180/game.html
 //   PREVIEW_DAY=2026-12-09 npm run preview:local   →   the same, as if it were that UTC day (screenshots)
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
@@ -167,13 +168,35 @@ const anon = process.env.PREVIEW_ANON === '1';
 const you = actorFrom(
   anon ? { loid: 'preview' } : { userId: 't2_you', username: 'you' }
 );
+// Several players at once: /__as/<name> sets a cookie and every request in that browser then acts
+// as u/<name>. With no cookie the player is u/you (or logged out with PREVIEW_ANON=1).
+const who = new AsyncLocalStorage<string>();
+const asName = (raw: string): string =>
+  raw.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20);
+const actorOf = () => {
+  const name = who.getStore();
+  return name === undefined || name === ''
+    ? you
+    : actorFrom({ userId: `t2_${name}`, username: name });
+};
 let n = 0;
 const app = new Hono();
+app.get('/__as/:name', (c) => {
+  const name = asName(c.req.param('name'));
+  c.header('Set-Cookie', `iom_user=${name}; Path=/; SameSite=Lax`);
+  return c.redirect('/game.html');
+});
+app.use('*', async (c, next) => {
+  const m = /(?:^|;\s*)iom_user=([A-Za-z0-9_-]+)/.exec(
+    c.req.header('cookie') ?? ''
+  );
+  await who.run(m?.[1] ?? '', next);
+});
 app.route(
   '/api',
   createApi({
     kv,
-    actor: () => you,
+    actor: actorOf,
     postDay: async () => day,
     now: clock,
     newId: () => `p${++n}`,
