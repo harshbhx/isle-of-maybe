@@ -254,6 +254,7 @@ export const copy = {
     empty: 'Nobody here yet. Be the first.',
     you: 'You',
     cursed: 'Cursed Map of the Day',
+    golden: 'Golden Map of the Day',
     back: 'Back',
   },
   crew: {

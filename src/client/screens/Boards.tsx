@@ -8,6 +8,7 @@ import type {
   HallDay,
   HallResponse,
 } from '../../shared/api.ts';
+import { goldenOf } from '../../shared/hall.ts';
 import { generateIsland } from '../../shared/island.ts';
 import { useApp } from '../app-context.ts';
 import { ChartView } from '../components/ChartView.tsx';
@@ -88,6 +89,7 @@ const HallDayCard = ({ day }: { day: HallDay }) => {
     () => generateIsland(day.seed, day.modifier),
     [day.seed, day.modifier]
   );
+  const gold = goldenOf(day.top);
   return (
     <section className="parchment p-3">
       <h2 className="font-display mb-2 text-[20px]">
@@ -95,7 +97,13 @@ const HallDayCard = ({ day }: { day: HallDay }) => {
       </h2>
       <div className="grid grid-cols-3 gap-2">
         {day.top.map((c) => (
-          <figure key={c.id} className="flex flex-col gap-1">
+          <figure
+            key={c.id}
+            className={`flex flex-col gap-1 ${gold?.id === c.id ? 'golden-map' : ''}`}
+          >
+            {gold?.id === c.id && (
+              <span className="golden-ribbon">{copy.boards.golden}</span>
+            )}
             <ChartView
               island={island}
               pieces={c.pieces}

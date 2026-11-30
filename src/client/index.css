@@ -375,3 +375,30 @@
     animation: isle-title-still 2.8s step-end both;
   }
 }
+
+/* Golden Map of the Day (COM-4.5): a gold frame and a ribbon on the Hall's proven top chart. */
+.golden-map {
+  position: relative;
+  padding: 4px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffe58a, var(--color-mango) 55%, #e0951a);
+  box-shadow: 0 2px 8px rgb(224 149 26 / 45%);
+}
+.golden-ribbon {
+  align-self: center;
+  margin-top: -14px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-sun);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  max-width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+}
+.golden-map figcaption {
+  color: var(--color-ink);
+}
