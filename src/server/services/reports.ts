@@ -5,7 +5,7 @@ import { ApiError } from '../store/errors.ts';
 import { K } from '../store/keys.ts';
 import { TTL, hIncrTtl, hSetOnce, hSetTtl, type Kv } from '../store/kv.ts';
 import type { Actor } from './actor.ts';
-import { readChart, readStats } from './charts.ts';
+import { readChart, readStats, usedField } from './charts.ts';
 
 export const REPORTS_TO_HIDE = 3;
 export const REVIEW_PAGE = 20;
@@ -24,6 +24,12 @@ export const reportChart = async (
   if (chart.captain || chart.authorId === actor.id) {
     throw new ApiError('forbidden', 'you cannot report this chart');
   }
+  // Only players who played the chart can report it, so throwaway accounts can't hide maps (COM-1.2).
+  const played =
+    (await kv.hGet(K.userDay(actor.id, chart.day), usedField(chartId))) !==
+      undefined ||
+    (await kv.hGet(K.userHunted(actor.id), chartId)) !== undefined;
+  if (!played) throw new ApiError('forbidden', 'play this chart to report it');
   const first = await hSetOnce(
     kv,
     K.chartReporters(chartId),

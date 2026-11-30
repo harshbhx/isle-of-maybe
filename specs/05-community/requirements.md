@@ -4,7 +4,7 @@ Scope: safety, moderation, boards, sharing, live activity and flair. Source: PRD
 
 ## COM-1 Reports and moderation
 - **COM-1.1** THE client SHALL show "Charted by u/{name}" on every player chart and a Report button wherever a chart is shown.
-- **COM-1.2** WHEN a player reports a chart, THE server SHALL record one report per player per chart; WHEN a chart reaches 3 reports, THE server SHALL hide it and add it to the review queue.
+- **COM-1.2** WHEN a player reports a chart, THE server SHALL accept it only from a logged-in player who has started a hunt on that chart, and record one report per player per chart; WHEN a chart reaches 3 reports, THE server SHALL hide it and add it to the review queue.
 - **COM-1.3** WHERE a moderator opens "Review reported charts", THE moderator tools SHALL list hidden charts (author, day, report count) and let the moderator restore or delete each.
 - **COM-1.4** WHEN a day's post is deleted, THE server SHALL delete that day's charts, stats and indexes.
 - **COM-1.5** THE server SHALL expire all player-created data within 30 days.
