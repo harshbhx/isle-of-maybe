@@ -44,6 +44,7 @@ import { decodeWear } from '../../shared/wear.ts';
 import { GHOST_EVERY_MS, ghostChannel } from '../../shared/ghost.ts';
 import { emptyMask, reveal } from '../lib/fog.ts';
 import { markHintSeen } from '../lib/hints.ts';
+import { missWords } from '../lib/miss-copy.ts';
 import { listenGhosts, toast } from '../lib/platform.ts';
 import { play } from '../lib/sound.ts';
 
@@ -341,7 +342,7 @@ export const Hunt = ({ start, chart }: Props) => {
         ? fmt(chart.captain ? copy.reveal.foundCaptain : copy.reveal.found, {
             name: chart.author,
           })
-        : fmt(copy.reveal.missed, { d: rev.distance ?? 0 })
+        : missWords(rev, finalHoles).headline
     );
     void app.refresh();
     app.go({
