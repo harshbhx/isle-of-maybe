@@ -99,6 +99,7 @@ This only works on Reddit:
 - Your explorer's hat shows your flair rank.
 - The top reply under each day's sticky names tomorrow's island, and the dock sign carries that name.
 - A daily crew goal turns tomorrow into Lantern night when the community finds enough chests.
+- Sharing your chart is a comment from you under the day's sticky. Its first line is your result ("Day 4 · found 2 of 3 chests · Ink: Sharp"), so the thread reads as a scoreboard as well as a gallery of maps, and nothing in it gives a chest away.
 
 Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost and Coral), and each weekday has a twist: Twins, Low tide, Thick jungle, Sea fog and Lantern night. The feed never shows the same island twice in a row.
 
