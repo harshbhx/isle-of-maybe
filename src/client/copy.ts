@@ -25,6 +25,8 @@ export const copy = {
     yourChart: 'Your chart from Day {n}: {finds} found',
     first: 'Be the first to bury a chest today.',
     cta: 'Set sail',
+    again: 'Hunt another chart ({n} left)',
+    seeDay: 'See your day',
     oldDay: 'This is Day {n}. Today’s island is Day {today} →',
     streak: '{n}-day streak',
     gold: '{n} gold',

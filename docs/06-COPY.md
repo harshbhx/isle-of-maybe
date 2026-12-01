@@ -13,6 +13,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | splash.yourChart | Your chart from Day {n}: {finds} found |
 | splash.first | Be the first to bury a chest today. |
 | splash.cta | Set sail |
+| splash.again / splash.seeDay | Hunt another chart ({n} left) / See your day (DAY-3.7: a player who has hunted today) |
 | splash.oldDay | This is Day {n}. Today's island is Day {today} → |
 
 ## Modifiers

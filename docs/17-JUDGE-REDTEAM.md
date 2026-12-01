@@ -148,3 +148,28 @@ Red team played the preview build cold as: a first-time phone Redditor (390 × 8
 | J30 | Phone | Delete my chart sat in the middle of the results; Challenge a friend wrapped onto two lines; tomorrow's island was a brown blob | Delete moves to the end of the card; the button fits; the teaser is inked like an unmapped chart with a "?" | DAY-7.1, COM-1.6 |
 
 Checked and fine: the find (Trusted on 6 Dec) plays through to "You found u/brine_owl's chest! +260 gold" with your path on the reveal; with the hunt API down, a dig shows "Lost at sea. Try again." and keeps all three shovels; Practice Cove's coach advances by walking 3 tiles, then running 8; the hunt opens with no blank frame. Landscape phones work but the hint and minimap cover much of a short view; left as is because the Reddit app plays these posts in portrait.
+
+## Pass 6: edge cases and the words after a miss (1 Dec, night)
+
+Red team pushed the edges: a 20-character username, 360 px everywhere, a lost connection between dig and reveal, a slow first hunt, and what a miss actually tells you. Blue team fixed what they found in #277–#280.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J31 | A miss said "Missed by 28 paces" and nothing about why, so a bad map and a bad walk read the same | The reveal tells the miss story (close, missed by, tide, gave up) and separately how far the map's X was from the chest | HUNT-4.7 (new) |
+| J32 | The first hunt waited on the 3D chunk on a slow connection | The game entry starts fetching the 3D island 1.2 s after it opens | UI-7.1 |
+| J33 | "+270 salvage" on the Dispatch meant nothing to a new player | "+270 gold from sailors who found it" | DAY-5.1 |
+
+Checked and fine: a 20-character username wraps; nothing overflows at 360 px; with the hunt API down a dig keeps its shovels.
+
+## Pass 7: the feed splash, measured (1 Dec, night)
+
+The splash is the only thing most Redditors ever see. Red team screenshotted it at 390 × 512 and 600 × 512 on six biome days and measured every line of text against the brightest pixel behind it (axe can't see through a background image). Blue team fixed it in the ux-pass7 PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J34 | The biome key arts were close-ups of the find, and showed a sign name from the render harness that didn't match the day's island | One wide still per biome of the whole island, sign text too small to read | DAY-3.6 |
+| J35 | White, sun and sand text over bright meadow and snow measured about 2:1 (the wash faded to 25% on the right, where the stats sit) | An even 92% wash of the deeper lagoon: worst line 4.77:1 on the frost day. `tools/qa/splash_contrast.py` checks it | DAY-3.6, ADV-9.6 |
+| J36 | A player who had hunted today still saw "Set sail", even when the game was about to open on their result | The button says "Hunt another chart (2 left)" or "See your day" | DAY-3.7 (new) |
+| J37 | ESLint warned on every run: a component file also exported `preload3D` | It moved to its own module | — |
+
+Checked and left alone: the Dispatch shows once per day per browser, so a second device shows it again. Each key art is under 40 KB, and only today's is loaded.
