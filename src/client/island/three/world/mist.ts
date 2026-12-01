@@ -69,10 +69,12 @@ export const createMist = (island: Island, layers: number): Mist => {
           float mask = texture2D(uMask, clamp(uv, 0.0, 1.0)).r;
           vec2 p = vWorld.xz * (0.32 + uLayer * 0.2) + vec2(uTime * 0.05, uTime * 0.03) * (1.0 + uLayer);
           float puff = vnoise(p) * 0.6 + vnoise(p * 2.3 + 7.0) * 0.4;
-          float a = smoothstep(0.08, 0.75, mask) * (0.55 + 0.45 * puff);
-          a *= mix(1.0, 0.85, uLayer);
+          // Noise moves the edge instead of fading it, so the fog reads as billowing cloud with
+          // clear land inside your sight, not as an out-of-focus smear over everything.
+          float a = smoothstep(0.3, 0.55, mask + (puff - 0.5) * 0.35);
+          a *= mix(0.94, 0.5, uLayer) * (0.78 + 0.22 * puff);
           if (a < 0.01) discard;
-          vec3 col = mix(vec3(0.82, 0.89, 0.9), vec3(1.0, 1.0, 0.99), puff * 0.7 + uLayer * 0.3);
+          vec3 col = mix(vec3(0.76, 0.84, 0.87), vec3(1.0, 1.0, 0.99), smoothstep(0.25, 0.85, puff) * 0.85 + uLayer * 0.15);
           gl_FragColor = vec4(col, a);
           #include <colorspace_fragment>
         }`,
