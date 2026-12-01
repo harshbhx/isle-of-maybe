@@ -133,3 +133,18 @@ Notes:
 - In a headless browser the adaptive quality steps the 3D down to its lowest level (no shadows, half the plants, pixel ratio 1), which looks blurry. That is the slow software renderer, not the game; the audit now sets `iom:quality=fixed` so screenshots show what a real phone shows.
 - "Day -2" in preview screenshots is expected: days before the 5 Dec launch count down to 0 (`dayNumber`).
 - Checked and left alone: the Ink check stays a flat 2D map on purpose (your paper chart must line up tile for tile); sound stays off by default (UI-5.2).
+
+## Pass 5: UX red team by persona (1 Dec, later)
+
+Red team played the preview build cold as: a first-time phone Redditor (390 × 844 and 360 × 640, touch), a landscape phone (844 × 390), a desktop judge (1280 and 1440), a keyboard-only player, a player with reduced motion, a successful find under a virtual clock, a dropped network mid-hunt, and axe-core on all twelve screens. Blue team fixed what they found in #275. Tools: `tools/qa/walkthrough.py` (screenshots of the whole loop) and `tools/qa/a11y.py` (axe-core; now 0 violations on every screen).
+
+| # | Persona | Finding | Fix | Requirement |
+|---|---|---|---|---|
+| J25 | Keyboard | The sun focus outline vanished on gold buttons on parchment (Pick, Practice) | Ink outline with a sun halo: shows on parchment, gold and the lagoon | UI-6.1 |
+| J26 | Phone | "You have 3 shovels" stayed on screen with two or one left | The dig hint retires after the first dig | UI-4.4 |
+| J27 | Screen reader | Practice's minimap was an image with an empty name; Practice had no level-one heading | Unlabelled charts are hidden from the accessibility tree; Practice's title is an h1 | UI-6.2 |
+| J28 | Phone | The walk hint told touch players about WASD and Shift | One instruction per device: the stick on touch, the keys on keyboards | UI-4.3 |
+| J29 | Desktop | A red Report button was the loudest thing beside the chart | Report stays a button, quiet | COM-1.1 |
+| J30 | Phone | Delete my chart sat in the middle of the results; Challenge a friend wrapped onto two lines; tomorrow's island was a brown blob | Delete moves to the end of the card; the button fits; the teaser is inked like an unmapped chart with a "?" | DAY-7.1, COM-1.6 |
+
+Checked and fine: the find (Trusted on 6 Dec) plays through to "You found u/brine_owl's chest! +260 gold" with your path on the reveal; with the hunt API down, a dig shows "Lost at sea. Try again." and keeps all three shovels; Practice Cove's coach advances by walking 3 tiles, then running 8; the hunt opens with no blank frame. Landscape phones work but the hint and minimap cover much of a short view; left as is because the Reddit app plays these posts in portrait.
