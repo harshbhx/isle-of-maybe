@@ -68,7 +68,9 @@ export const copy = {
   hint: {
     pick: 'Strangers drew these from memory. Pick one.',
     hunt: 'Tap the island to walk. Open the chart any time.',
-    roam: 'Walk with the stick or WASD. Push far or hold Shift to run. The tide is coming in.',
+    roam: 'Walk with W A S D or the arrow keys. Hold Shift to run. The tide is coming in.',
+    roamTouch:
+      'Drag on the left to walk. Push to the edge to run. The tide is coming in.',
     dig: 'You have 3 shovels. Dig where the X says.',
     bury: 'You can only bury where you’ve been. Deeper pays more.',
     chart: 'Now draw the way. From memory.',

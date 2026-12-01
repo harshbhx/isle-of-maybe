@@ -12,6 +12,9 @@ export const Hint = ({
 }) => {
   const h = useHint(k);
   if (!h.show) return null;
+  // Phones get the stick, keyboards get the keys: one instruction, not both (UI-4.3).
+  const touch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  const text = k === 'roam' && touch ? copy.hint.roamTouch : copy.hint[k];
   return (
     <button
       type="button"
@@ -21,7 +24,7 @@ export const Hint = ({
       <span aria-hidden className="mr-2 font-display text-hibiscus">
         ✦
       </span>
-      {copy.hint[k]}
+      {text}
     </button>
   );
 };
