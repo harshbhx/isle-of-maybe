@@ -103,6 +103,9 @@ with sync_playwright() as p:
     tap('Submit chart', 4000); shot('ink'); note('ink', names())
     tap('Continue', 2000); shot('result'); note('result', names())
     pg.mouse.wheel(0, 600); pg.wait_for_timeout(600); shot('result-scrolled')
+    # The share confirm sheet: preview and exact text, then cancel (COM-2.1, COM-2.9).
+    if tap('Share my chart', 2500):
+        shot('share'); note('share', pg.locator('figcaption').all_inner_texts()); tap('Cancel', 600)
     tap('Leaderboards', 2000); shot('boards'); note('boards', names())
     open(f"{out}/log.txt", 'w').write('\n'.join(log))
     b.close()

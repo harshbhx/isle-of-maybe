@@ -60,7 +60,8 @@ export const ShareSheet = ({
             alt={preview.text}
             className="mx-auto w-full max-w-[280px] rounded-[4px] border border-paper-2"
           />
-          <figcaption className="text-center italic">
+          {/* The text has two lines: the day's result, then the map line (COM-2.9). */}
+          <figcaption className="whitespace-pre-line text-center italic">
             “{preview.text}”
           </figcaption>
         </figure>

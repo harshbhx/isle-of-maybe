@@ -1,6 +1,8 @@
 // "Share my chart" (COM-2.2, COM-2.7): the server draws the image and writes the text from the
 // stored chart, so the preview matches the post and a modified client can't post anything else.
 import type { SharePreview, ShareResponse } from '../../shared/api.ts';
+import { dayNumber } from '../../shared/day.ts';
+import type { Grade } from '../../shared/chart.ts';
 import { serverCopy } from '../copy.ts';
 import { chartImage } from '../render/chart-image.ts';
 import { pngDataUrl } from '../render/png.ts';
@@ -29,6 +31,27 @@ type Prepared = {
   stickyId: string;
 };
 
+const GRADES: readonly Grade[] = ['sharp', 'steady', 'wobbly', 'cursed'];
+
+const count = (v: string | undefined): number => {
+  const n = Number(v ?? '0');
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
+
+/** The sharer's result for the day, from the server's own records; never a position (COM-2.9). */
+const scoreLine = async (
+  kv: Kv,
+  userId: string,
+  day: string
+): Promise<string> => {
+  const ud = K.userDay(userId, day);
+  const hunts = count(await kv.hGet(ud, 'finished'));
+  const found = Math.min(count(await kv.hGet(ud, 'found')), hunts);
+  const stored = await kv.hGet(ud, 'grade');
+  const grade = GRADES.find((g) => g === stored) ?? null;
+  return serverCopy.shareScore(dayNumber(day), found, hunts, grade);
+};
+
 const prepare = async (
   kv: Kv,
   actor: Actor,
@@ -49,10 +72,10 @@ const prepare = async (
   return {
     chart,
     image: pngDataUrl(chartImage(island, chart.pieces, chart.depth)),
-    text: serverCopy.shareComment(
+    text: `${await scoreLine(kv, actor.id, day)}\n\n${serverCopy.shareComment(
       chart.depth,
       rec.name !== '' ? rec.name : island.name
-    ),
+    )}`,
     stickyId: rec.shareCommentId,
   };
 };

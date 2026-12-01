@@ -136,6 +136,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | share.title | Share your chart? |
 | share.body | This posts a comment from your account (u/{name}) under today's chart thread, with this image. |
 | share.comment | Hid a {depth} chest on {island}. Can you read my map? ({depth} = shallow / well-buried / deep; built on the server, COM-2.7) |
+| share.score | Day {n} · found {found} of {hunts} {hunts:chest\|chests} · Ink: {grade} (first line of the shared comment; the Ink part is left out before grading; COM-2.9) |
 | share.post | Post comment |
 | share.cancel | Cancel |
 | share.done | Posted. Sailors can find it under today's chart thread. |

@@ -49,7 +49,7 @@ test('COM-2.7 the preview gives the exact image and server-written text', async 
   const kv = await setup();
   const p = await sharePreview(kv, alice, DAY);
   assert.ok(p.image.startsWith('data:image/png;base64,'));
-  assert.match(p.text, /^Hid a deep chest on .+\. Can you read my map\?$/);
+  assert.match(p.text, /\n\nHid a deep chest on .+\. Can you read my map\?$/);
   assert.equal(p.shared, false);
   await assert.rejects(sharePreview(kv, anon, DAY), code('not_logged_in'));
   await assert.rejects(sharePreview(kv, bob, DAY), code('conflict'));
@@ -96,4 +96,32 @@ test('COM-2.2 hidden charts cannot be shared', async () => {
     postShare(kv, alice, DAY, recorder().port),
     code('not_found')
   );
+});
+
+test('COM-2.9 the shared comment opens with the day, finds out of hunts and Ink grade', async () => {
+  const kv = await setup();
+  await kv.hSet(K.userDay(alice.id, DAY), {
+    finished: '3',
+    found: '2',
+    grade: 'sharp',
+  });
+  const p = await sharePreview(kv, alice, DAY);
+  const first = p.text.split('\n')[0] ?? '';
+  assert.match(first, /^Day \d+ · found 2 of 3 chests · Ink: Sharp$/);
+  // Spoiler-free: no coordinates of the sharer's own chest.
+  assert.doesNotMatch(p.text, /\b20\b/);
+  const { port, posts } = recorder();
+  await postShare(kv, alice, DAY, port);
+  assert.equal(posts[0]?.text, p.text);
+});
+
+test('COM-2.9 the score line reads the server tally, never more finds than hunts', async () => {
+  const kv = await setup();
+  await kv.hSet(K.userDay(alice.id, DAY), {
+    finished: '1',
+    found: '7',
+    grade: 'bogus',
+  });
+  const first = (await sharePreview(kv, alice, DAY)).text.split('\n')[0] ?? '';
+  assert.match(first, /^Day \d+ · found 1 of 1 chest$/);
 });
