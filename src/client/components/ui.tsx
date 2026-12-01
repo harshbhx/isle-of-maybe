@@ -7,7 +7,7 @@ import { copy, fmt } from '../copy.ts';
 type ButtonProps = {
   children: ReactNode;
   onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
-  kind?: 'gold' | 'ink' | 'quiet' | 'danger';
+  kind?: 'gold' | 'ink' | 'light' | 'quiet' | 'danger';
   disabled?: boolean;
   className?: string;
   label?: string;
@@ -18,6 +18,8 @@ type ButtonProps = {
 const KIND: Record<NonNullable<ButtonProps['kind']>, string> = {
   gold: 'bg-mango text-ink font-bold shadow-[0_3px_0_#C98400] active:translate-y-[2px] active:shadow-[0_1px_0_#C98400]',
   ink: 'bg-transparent text-ink border-2 border-ink/70 hover:bg-ink/5',
+  // The quiet button on the lagoon, outside a card: ink there is too dark to read (UI-2.1).
+  light: 'bg-transparent text-foam border-2 border-seafoam/60 hover:bg-foam/10',
   quiet: 'bg-transparent text-current underline-offset-4 hover:underline',
   danger:
     'bg-transparent text-hibiscus border-2 border-hibiscus/70 hover:bg-hibiscus/5',
@@ -243,7 +245,9 @@ export const TopBar = ({
   right?: ReactNode;
 }) => (
   <header className="flex min-h-12 items-center gap-3 px-3 text-sm">
-    <span className="font-display truncate text-[16px] sm:text-[18px]">{dayLabel}</span>
+    <span className="font-display truncate text-[16px] sm:text-[18px]">
+      {dayLabel}
+    </span>
     <span
       role="img"
       className="ml-auto inline-flex items-center gap-1 tabular"

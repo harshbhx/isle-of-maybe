@@ -214,16 +214,16 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
         <Title className="text-foam">{copy.chart.title}</Title>
         <div className="ml-auto flex gap-1">
           <Button
-            kind="ink"
-            className="border-seafoam/50 px-3 text-foam"
+            kind="light"
+            className="px-3"
             onClick={() => dispatch({ k: 'undo' })}
             disabled={s.history.length === 0}
           >
             {copy.chart.undo}
           </Button>
           <Button
-            kind="ink"
-            className="border-seafoam/50 px-3 text-foam"
+            kind="light"
+            className="px-3"
             onClick={() => dispatch({ k: 'clear' })}
             disabled={s.pieces.length === 0}
           >
@@ -339,8 +339,8 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
       </div>
       <div className="flex items-center gap-2">
         <Button
-          kind="ink"
-          className={`border-seafoam/50 text-foam ${coachOn && coachStep === 1 ? 'coach-target' : ''}`}
+          kind="light"
+          className={coachOn && coachStep === 1 ? 'coach-target' : ''}
           pressed={tool.k === 'path'}
           onClick={() => setTool({ k: 'path' })}
           disabled={c.steps >= MAX_SEGMENTS && tool.k !== 'path'}
@@ -357,8 +357,8 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
           {copy.chart.path}
         </Button>
         <Button
-          kind="ink"
-          className={`border-seafoam/50 text-foam ${coachOn && coachStep === 2 ? 'coach-target' : ''}`}
+          kind="light"
+          className={coachOn && coachStep === 2 ? 'coach-target' : ''}
           pressed={tool.k === 'x'}
           onClick={() => setTool({ k: 'x' })}
         >
