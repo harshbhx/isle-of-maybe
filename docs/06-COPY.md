@@ -100,6 +100,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | bury.cta | Bury it here |
 | bury.login | Log in to bury a chest and see who finds it tomorrow. |
 | chart.title | Chart it |
+| chart.mapLabel | Your chart. Arrow keys move the selection, Enter places the tool, N picks the next piece. (screen readers) |
+| chart.keys | Keys: S stamp · P path · X mark · Enter place · arrows move · N next piece · Delete remove · U undo (fine pointer only) |
 | chart.budget | {s} of 6 stamps · {p} of 8 path steps |
 | chart.needX | Every chart needs an X. |
 | chart.submit | Submit chart |
