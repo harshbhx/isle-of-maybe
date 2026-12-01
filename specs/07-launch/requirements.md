@@ -47,6 +47,14 @@ Scope: everything needed to submit, be judged and be featurable. Source: Devpost
 - **SHIP-9.3** THE Privacy and Terms pages SHALL be generated from `PRIVACY.md` and `TERMS.md` by `tools/site/build.mjs`, and a test SHALL fail if they drift.
 - **SHIP-9.4** THE site SHALL deploy on Cloudflare with no build step: the output folder is `site/`. `docs/SITE.md` gives the steps to connect it from a phone.
 - **SHIP-9.5** THE Privacy and Terms pages SHALL show the effective date and reading time in a header, the App, Developer and Contact lines as a facts card, a contents list linking every section, and the short version as a highlighted summary. Tables SHALL become labelled cards at phone width so nothing scrolls sideways. None of this SHALL change the policy words, which still come from `PRIVACY.md` and `TERMS.md`.
+- **SHIP-9.6** THE site SHALL have an Atlas page listing every island from Day 1 to today, newest first: its coastline only (never landmarks, like the splash), day number, biome and weekday weather, computed in the browser from the shared generator, so it grows by itself every day.
+- **SHIP-9.7** THE site's Worker SHALL serve `/today.svg`, an inked card of today's island (coastline only, day number, biome, weather; fonts embedded so it renders as an image anywhere), and `/today.json` with the same facts, both cached for at most 10 minutes, so the README can show today's island live.
+- **SHIP-9.8** THE site SHALL describe the game to machines: schema.org `VideoGame` JSON-LD on the home page and an `/llms.txt` summary.
+
+## SHIP-10 Open island (GitHub)
+
+- **SHIP-10.1** THE repo SHALL hold `islands/`: one showcase island per biome, from seeds that can never be a day's seed (so nothing in it helps a hunt), each as a binary STL (GitHub shows it as a 3D model) and a GeoJSON map placed at Null Island with terrain colours and landmark markers (GitHub shows it as a map). `npm run islands` regenerates them, and a test SHALL fail if a showcase seed could be a day's seed.
+- **SHIP-10.2** THE repo SHALL have a description, homepage, topics, a `CITATION.cff` and a 1280 × 640 social preview image.
 
 ## SHIP-6 Optional extras
 
