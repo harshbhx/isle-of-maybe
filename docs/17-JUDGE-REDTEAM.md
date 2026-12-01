@@ -230,3 +230,34 @@ After the fixes, all checks are clean:
 - both walkthroughs (no console errors);
 - axe (0 violations on all twelve screens);
 - 203 unit tests.
+
+## Pass 11: third attack (1 Dec, afternoon)
+
+Red team went after the places that hadn't been attacked yet:
+- a chart deleted by its author mid-hunt;
+- a hunt tab left in the background until the tide;
+- the chart editor's limits, 100 undos, and keyboard-only charting;
+- challenge links to your own, missing, captain, doubled, junk and 5 000-character chart ids;
+- a 45 s walk, watching memory and page size.
+
+Blue team fixed what they found in the red-pass11 PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J49 | If the author deleted a chart (or a moderator removed it) while someone hunted it, that hunter's dig and give up failed with "chart expired", the tide couldn't end the hunt, and it vanished uncounted | The hunt keeps a snapshot of its chart from the start and ends normally against it; the removed chart's stats, ranking and salvage stay removed | HUNT-4.9 (new) |
+| J50 | In the chart editor Tab was bound to "select the next piece" on the whole window, so keyboard players could never reach the tools or Submit: a keyboard trap | Tab moves between controls; the map is its own focus stop (Enter places, arrows move), N picks the next piece, and a keys line shows on mouse and keyboard devices | UI-6.1, CHART-2.4 |
+
+Checked and fine:
+- **Background tab:** coming back after the tide shows "The tide got there first." with no errors.
+- **Editor limits:** 30 stamp taps stop at 6 of 6, and 40 path taps stop at 8 of 8. 100 undos never go below empty.
+- **Challenge links:** every odd link falls back to the normal Pick with no errors.
+- **Long walk:** the heap held at 19 MB and the page at 152 elements across a 45 s walk.
+
+Known limit: drawing a path by keyboard isn't supported (the arrows move the selected point rather than extend it). Paths are optional, so keyboard players can still stamp, mark the X and submit.
+
+After the fixes, all checks are clean:
+- the server battery (58 of 58);
+- the client attacks from passes 9 and 10;
+- both walkthroughs (no console errors);
+- axe (0 violations on all twelve screens);
+- 204 unit tests.
