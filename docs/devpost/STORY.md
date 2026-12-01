@@ -1,0 +1,128 @@
+# Devpost story: Isle of Maybe
+
+Paste-ready text for the Devpost project page (project 1323868). It is written around the GIF series in [`docs/assets/devpost/`](../assets/devpost/), "the ship's log": an opener, seven entries and an end card. The README tells the same game for developers, with different art; keep the two apart.
+
+**How to use this file**
+
+1. **Gallery:** upload the nine files in [`docs/assets/devpost/`](../assets/devpost/) in their number order (00 to 08), with the captions below. Each GIF is 900 × 600 and under 5 MB.
+2. **Story:** paste everything under "Story" into the "About the project" field. Devpost reads Markdown; the GIFs load from the repo on GitHub, so the repo must be public and these files must be on `main`.
+3. **Tagline** and **Built with** go in their own fields.
+
+| #   | Gallery file      | Caption                                                                                                     |
+| --- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| 00  | `00-open.gif`     | A new island every day, the same for everyone, in one of six biomes.                                        |
+| 01  | `01-pick.gif`     | Entry I: pick one of three maps drawn by strangers from memory.                                             |
+| 02  | `02-follow.gif`   | Entry II: follow it into the mist on the real 3D island.                                                    |
+| 03  | `03-tide.gif`     | Entry III: beat the tide. Every hunt has 150 seconds.                                                       |
+| 04  | `04-dig.gif`      | Entry IV: three shovels. Find it, and the chest bursts out in gold, engraved with who buried it.            |
+| 05  | `05-chart.gif`    | Entry V: bury your chest where you've been, then draw the way from memory. The Ink check grades it at once. |
+| 06  | `06-tomorrow.gif` | Entry VI: tomorrow's Dispatch says how many sailors your map led to gold.                                   |
+| 07  | `07-living.gif`   | Entry VII: other redditors hunt beside you as lantern-lit ghosts.                                           |
+| 08  | `08-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                               |
+
+**Tagline (200 characters max):** A new 3D island every day. Follow a map a stranger drew from memory to their buried chest, then bury yours and chart it. Tomorrow, see how many sailors your map led to gold.
+
+**Built with:** devvit, devvit-web, react, typescript, three.js, webgl, hono, redis, canvas, svg, vite, tailwindcss
+
+Before submitting, fill **Accomplishments** with the real numbers from the mod menu's Stats (players, charts, finds, find rate), and check every link below still opens.
+
+---
+
+## Story
+
+![Isle of Maybe: a new island every day](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/00-open.gif)
+
+## Inspiration
+
+A treasure map is the oldest user-generated content there is: one person draws, another trusts. Most daily games are you against a puzzle. We wanted a daily game where you play _for_ strangers, where the map you draw today is somebody else's puzzle tomorrow. Reddit is the one place with enough strangers, every day, to make that work. Small map-drawing jam games like _Captain Peggles_ showed the loop is fun; we rebuilt it around one shared island a day and a whole community.
+
+## What it does
+
+Every day there's a new 3D island, the same for everyone. The map you follow and the map you draw are flat ink on paper, and the gap between the real island and a remembered map is the game. Here is one day, in seven entries from the ship's log.
+
+### I. Pick a stranger's map
+
+![Entry I: pick a stranger's map](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/01-pick.gif)
+
+Three charts, each drawn from memory by another player: a **Trusted** one other sailors rated well, a **Fresh** one nobody has tried yet, and the **Old Captain's**, so there's always something to follow even on a quiet day.
+
+### II. Follow it into the mist
+
+![Entry II: follow it into the mist](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/02-follow.gif)
+
+You're the explorer: walk and run freely, with a floating thumbstick on phones and WASD on a computer. A low mist lifts where you walk. The map in the corner is all you have.
+
+### III. Beat the tide
+
+![Entry III: beat the tide](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/03-tide.gif)
+
+Every hunt has 150 seconds. The sea climbs the beach in three waves and swallows the low sand. Quicksand traps the careless, thicket slows you down and cliffs block the way, so a stranger's map can send you the long way round.
+
+### IV. Three shovels. Dig.
+
+![Entry IV: three shovels, dig](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/04-dig.gif)
+
+Dig where you think their X means. Find it and the chest bursts out of the sand on a fountain of gold, with "Buried by u/name" engraved on the lid. Miss, and the reveal shows their X against the real chest, and whether the map or the walk was off. Then you rate the map **True** or **Cursed**.
+
+### V. Bury yours, chart it
+
+![Entry V: bury yours, chart it](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/05-chart.gif)
+
+Now it's your turn. You can only bury where you've been, and chests far from landmarks are buried deeper and pay three times as much, to you and to whoever finds them. So the best players hide boldly and chart carefully. You draw the map from memory with a small ink kit: landmark stamps, a dotted path and one X. An **Ink check** grades it on the spot.
+
+### VI. Tomorrow, find out
+
+![Entry VI: tomorrow, find out](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/06-tomorrow.gif)
+
+The next day, your **Dispatch** tells you how many sailors tried your map, how many found your chest, and the salvage gold they earned you. Good maps rise, and their makers climb Cartographer tiers from Deckhand to Legend of the Isles.
+
+### VII. An island full of people
+
+![Entry VII: an island full of people](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/07-living.gif)
+
+This only works on Reddit:
+
+- Other redditors hunting right now walk past as lantern-lit ghosts with their u/name.
+- Today's footsteps wear paths into the grass, so by evening you can see where the whole subreddit walked.
+- Your explorer's hat shows your flair rank.
+- The top reply under each day's sticky names tomorrow's island, and the dock sign carries that name.
+- A daily crew goal turns tomorrow into Lantern night when the community finds enough chests.
+
+Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost and Coral), and each weekday has a twist: Twins, Low tide, Thick jungle, Sea fog and Lantern night. The feed never shows the same island twice in a row.
+
+## How we built it
+
+- **Devvit Web:** a tiny inline splash in the feed opens the expanded game. The server is Hono, with Redis for everything (every key has a TTL). A scheduler posts the new island at 00:00 UTC with a sticky comment.
+- **One seed, two places:** the island is generated from the day's seed by shared TypeScript that runs on both the phone and the server.
+- **The server decides:** it re-walks every step on its own clock, enforcing how fast you could really have moved and whether the tide had already covered that sand. The chest's location never reaches your device until the hunt ends.
+- **A world built in code:** three.js, with no downloaded models. A sculpted height field, a wave shader that reads the real water depth for foam and colour, instanced swaying plants and an animated explorer. It loads only in the game, with a Canvas 2D fallback for phones without WebGL and quality that steps itself down below 40 fps.
+- **Charts are data, not drawings:** fixed stamps, a snapped path and one X. That keeps them safe to show strangers and lets the game grade them. There's no free text anywhere, and even the share image is drawn on the server.
+- **Spec-driven:** 227 numbered requirements, and every change went spec, then issue, then pull request.
+
+## Challenges we ran into
+
+- **Making free movement fair on a server that decides everything.** The explorer moves smoothly, but every move becomes four-way tile steps with minimum times, and the tide is checked at the earliest moment each step could have happened.
+- **Making 3D smooth inside the Reddit app:** no downloaded assets, one draw call per plant type, and quality that adapts to the phone.
+- **Breaking our own game, hard.** We ran eleven red-team passes against it: 58 attacks on the server (teleports, replays, parallel digs, oversized input, response scraping), plus mashing buttons, pulling the network, reloading mid-hunt, tiny phones and 200% text. They turned up 50 findings, and all are fixed. A few were sneaky:
+  - A phone that closed mid-hunt lost that hunt. Now you reopen straight back into it, clock still running.
+  - A double tap on Dig spent two shovels in one hole.
+  - A refused step used to freeze a player's hunt for good.
+
+## Accomplishments that we're proud of
+
+- A daily loop where every player makes content for every other player, with no text box anywhere.
+- A server nobody has talked into revealing a chest early: 58 of 58 attacks refused.
+- The whole loop plays by keyboard and passes an accessibility scan with 0 violations on every screen.
+- (Add the real numbers here before submitting: players, charts drawn, chests found, find rate.)
+
+## What we learned
+
+The gap between a real place and a remembered map is a better puzzle than anything we could design by hand. People draw confidently wrong maps, and following one is funny, tense and social all at once. We also learned that a game is only as fair as its server: everything a player can do has to be something the server can replay.
+
+## What's next
+
+- Messages in a bottle that wash up on tomorrow's island.
+- Seasonal islands.
+- Letting subreddits run their own archipelago.
+
+![Trust a stranger's map. Play today's island on r/IsleOfMaybe](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/08-outro.png)

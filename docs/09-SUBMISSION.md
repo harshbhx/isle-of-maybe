@@ -19,7 +19,11 @@
 - [ ] Note in the submission: built during the hackathon (new project)
 - [ ] Do **not** publish the app; keep it installed only in the test sub
 
-## 2. Devpost text (draft; Harsh edits the voice)
+## 2. Devpost text
+
+**Current story: [`docs/devpost/STORY.md`](devpost/STORY.md)**, paste-ready, written around the GIF series in [`docs/assets/devpost/`](assets/devpost/) (gallery order and captions are in that file). The draft below is the earlier version, kept for reference.
+
+### Earlier draft
 
 **Devpost draft:** project 1323868, https://devpost.com/software/isle-of-maybe (DRAFT, 28 Nov). Filled: name, elevator pitch, the story below, built-with tags, the repo link, the cover as thumbnail, and all 8 gallery images with captions. Still empty, because they need Reddit: **Reddit username**, **developers.reddit.com app page**, **link to test post**. The ported-game answer is "No" (with N/A for the original-game link), but this page only saves once the three required fields are filled. Then tick the terms and press **Submit project** (Harsh).
 
