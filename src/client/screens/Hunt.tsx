@@ -493,7 +493,9 @@ export const Hunt = ({ start, chart }: Props) => {
         )}
       </span>
       {!chart.captain && (
-        <Button kind="danger" onClick={() => void report()}>
+        // Still a button on every chart (COM-1.1), but quiet: in red it was the loudest thing
+        // beside the map a player is trying to read.
+        <Button kind="quiet" className="text-sm" onClick={() => void report()}>
           {copy.hunt.report}
         </Button>
       )}
