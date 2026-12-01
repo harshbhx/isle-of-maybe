@@ -12,13 +12,7 @@ import { goldenOf } from '../../shared/hall.ts';
 import { generateIsland } from '../../shared/island.ts';
 import { useApp } from '../app-context.ts';
 import { ChartView } from '../components/ChartView.tsx';
-import {
-  Button,
-  ErrorState,
-  Loading,
-  SrTitle,
-  Tabs,
-} from '../components/ui.tsx';
+import { Button, ErrorState, Loading, Tabs, Title } from '../components/ui.tsx';
 import { copy, fmt } from '../copy.ts';
 import { get } from '../lib/api.ts';
 
@@ -31,11 +25,26 @@ const TABS: readonly { key: Tab; label: string }[] = [
   { key: 'hall', label: copy.boards.hall },
 ];
 
+const PODIUM = [
+  'bg-mango',
+  'bg-paper-2 ring-1 ring-ink/30',
+  'bg-sand ring-1 ring-ink/20',
+];
+
 const Row = ({ r, me, unit }: { r: BoardRow; me: boolean; unit: string }) => (
   <li
     className={`grid grid-cols-[2.5rem_1fr_auto] items-center gap-2 px-3 py-2 ${me ? 'bg-mango/25 font-bold' : ''}`}
   >
-    <span className="tabular text-ink-soft">{r.rank}</span>
+    {r.rank <= 3 ? (
+      // The podium reads at a glance: gold, paper and sand discs for the top three.
+      <span
+        className={`tabular grid h-7 w-7 place-items-center rounded-full text-sm font-bold text-ink ${PODIUM[r.rank - 1] ?? ''}`}
+      >
+        {r.rank}
+      </span>
+    ) : (
+      <span className="tabular pl-2 text-ink-soft">{r.rank}</span>
+    )}
     <span className="truncate">
       u/{r.name}
       {me && ` · ${copy.boards.you}`}
@@ -161,8 +170,9 @@ export const Boards = () => {
   const [tab, setTab] = useState<Tab>('goldDay');
   return (
     <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3 p-3">
-      <SrTitle>{copy.result.boards}</SrTitle>
+      <Title className="text-foam">{copy.boards.title}</Title>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
+      <p className="text-sm text-seafoam">{copy.boards.about[tab]}</p>
       {tab === 'hall' ? <Hall /> : <Board key={tab} kind={tab} />}
       <Button
         kind="quiet"

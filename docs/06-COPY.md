@@ -191,6 +191,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | reveal.rated | Thanks for rating. |
 | reveal.buryCta / reveal.again / reveal.results | Bury your chest / Hunt another chart / See results |
 | reveal.chartX / reveal.chest | Chart's X / Chest (map legend) |
+| boards.title | Leaderboards |
+| boards.about.* | One line under the tabs saying what each board ranks (Gold found today; Gold found since Monday; Finds on your charts, all time; Today’s charts with 3 or more hunts, by trust; The best charts of past days) |
 | reveal.yourPath | Your path (map legend, HUNT-4.6) |
 | bury.loginCta / bury.browse / bury.pickTile | Log in / Just browse / Tap a tile you've walked near. |
 | chart.note / chart.noNote | Margin note / No note (phrases: `src/shared/notes.ts`, CHART-2.7) |

@@ -257,6 +257,14 @@ export const copy = {
     cursed: 'Cursed Map of the Day',
     golden: 'Golden Map of the Day',
     back: 'Back',
+    title: 'Leaderboards',
+    about: {
+      goldDay: 'Gold found today',
+      goldWeek: 'Gold found since Monday',
+      cartographers: 'Finds on your charts, all time',
+      trusted: 'Today’s charts with 3 or more hunts, by trust',
+      hall: 'The best charts of past days',
+    },
   },
   crew: {
     label: 'Crew goal',

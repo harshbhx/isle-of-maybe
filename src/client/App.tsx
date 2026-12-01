@@ -221,7 +221,10 @@ export const App = () => {
           // The hunt widens on big screens to fit the chart beside the island (UI-3.4).
           screen.k === 'hunt'
             ? 'max-w-[720px] lg:max-w-[1180px]'
-            : 'max-w-[720px]'
+            : // Three strangers' charts side by side read better large on a desktop.
+              screen.k === 'pick'
+              ? 'max-w-[720px] lg:max-w-[1040px]'
+              : 'max-w-[720px]'
         }`}
       >
         <TopBar
