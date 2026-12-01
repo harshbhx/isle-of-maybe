@@ -959,10 +959,12 @@ export const createIsland3D = (
     feet.count = n;
     feet.instanceMatrix.needsUpdate = true;
     let d = 0;
+    // From high above (the reveal's walked trail, HUNT-4.6) the dots grow like the markers do.
+    const ds = zoom <= 0 ? 2.6 : 1;
     for (const t of s.route.slice(1)) {
       if (d >= 200) break;
       const w = toWorld(t);
-      m4.makeTranslation(w.x, topAt(t.x, t.y) + 0.1, w.z);
+      m4.makeScale(ds, ds, ds).setPosition(w.x, topAt(t.x, t.y) + 0.1, w.z);
       dots.setMatrixAt(d++, m4);
     }
     dots.count = d;
@@ -972,6 +974,7 @@ export const createIsland3D = (
     if (end !== undefined) {
       const w = toWorld(end);
       ring.position.set(w.x, topAt(end.x, end.y) + 0.05, w.z);
+      ring.scale.setScalar(ds);
     }
 
     // Bury: dim the seen tiles you may not choose.

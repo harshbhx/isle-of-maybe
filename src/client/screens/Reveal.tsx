@@ -18,6 +18,7 @@ import { IslandCanvas } from '../island/IslandCanvas.tsx';
 import { post } from '../lib/api.ts';
 import { play } from '../lib/sound.ts';
 import { reducedMotion } from '../island/walker.ts';
+import { walkedTrail } from '../../shared/trail.ts';
 
 const missLine = (d: number): string =>
   fmt(
@@ -33,10 +34,12 @@ export const Reveal = ({
   chart,
   reveal,
   holes,
+  trail,
 }: {
   chart: ChartPublic;
   reveal: RevealData;
   holes: Tile[];
+  trail: Tile[];
 }) => {
   const app = useApp();
   const { init, island } = app;
@@ -76,13 +79,13 @@ export const Reveal = ({
       sailor: null,
       footprints: [],
       holes,
-      route: [],
+      route: walkedTrail(trail),
       markers,
       link: !reveal.found,
       highlight: null,
       ...(linkFrom === undefined ? {} : { linkFrom }),
     }),
-    [island, holes, markers, reveal.found, linkFrom]
+    [island, holes, trail, markers, reveal.found, linkFrom]
   );
 
   const rate = async (vote: Vote): Promise<void> => {
@@ -118,6 +121,9 @@ export const Reveal = ({
             <span className="text-[#FF9DB0]">✕ {copy.reveal.chartX}</span>
           )}
           <span className="text-sun">■ {copy.reveal.chest}</span>
+          {trail.length > 1 && (
+            <span className="text-paper">• {copy.reveal.yourPath}</span>
+          )}
         </div>
       </div>
       <Card className="anim-rise flex flex-col gap-3">

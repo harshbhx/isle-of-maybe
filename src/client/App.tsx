@@ -168,6 +168,7 @@ export const App = () => {
           chart={screen.chart}
           reveal={screen.reveal}
           holes={screen.holes}
+          trail={screen.trail}
         />
       );
       break;

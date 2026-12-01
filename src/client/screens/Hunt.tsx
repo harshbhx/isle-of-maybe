@@ -79,6 +79,8 @@ export const Hunt = ({ start, chart }: Props) => {
   // The live position: a dig reads this after flushing, because the explorer can ease one more
   // tile after the key is released, after the render that built the dig handler (HUNT-4.1).
   const atRef = useRef<Tile>(start.at);
+  // Every tile walked, for the trail on the reveal map (HUNT-4.6).
+  const trail = useRef<Tile[]>([start.at]);
   const [seen, setSeen] = useState(() => reveal(emptyMask(), [start.at], r));
   const [prints, setPrints] = useState<Footprint[]>([]);
   const [holes, setHoles] = useState<Tile[]>([]);
@@ -170,6 +172,7 @@ export const Hunt = ({ start, chart }: Props) => {
       setSeen((m) => reveal(m, [t], r));
       setPrints((p) => [...p.slice(-120), { ...t, t: performance.now() }]);
       atRef.current = t;
+      trail.current.push(t);
       setAt(t);
     },
     [r]
@@ -341,7 +344,13 @@ export const Hunt = ({ start, chart }: Props) => {
         : fmt(copy.reveal.missed, { d: rev.distance ?? 0 })
     );
     void app.refresh();
-    app.go({ k: 'reveal', chart, reveal: rev, holes: finalHoles });
+    app.go({
+      k: 'reveal',
+      chart,
+      reveal: rev,
+      holes: finalHoles,
+      trail: trail.current,
+    });
   };
   useEffect(() => {
     ended.current = (rev) => void end(rev, holes);

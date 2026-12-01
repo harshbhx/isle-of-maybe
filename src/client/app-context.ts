@@ -18,7 +18,13 @@ export type Screen =
   | { k: 'dispatch' }
   | { k: 'pick' }
   | { k: 'hunt'; start: HuntStartResponse; chart: ChartPublic; slot: PickSlot }
-  | { k: 'reveal'; chart: ChartPublic; reveal: Reveal; holes: Tile[] }
+  | {
+      k: 'reveal';
+      chart: ChartPublic;
+      reveal: Reveal;
+      holes: Tile[];
+      trail: Tile[];
+    }
   | { k: 'bury' }
   | { k: 'chart'; at: Tile; depth: Depth }
   | { k: 'result' }

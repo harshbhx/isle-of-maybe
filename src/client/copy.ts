@@ -130,6 +130,7 @@ export const copy = {
     again: 'Hunt another chart',
     results: 'See results',
     chartX: 'Chart’s X',
+    yourPath: 'Your path',
     chest: 'Chest',
   },
   bury: {
