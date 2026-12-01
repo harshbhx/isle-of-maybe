@@ -183,7 +183,9 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
   };
   useKeys(
     {
-      Tab: () => dispatch({ k: 'cycle', dir: 1 }),
+      // N, not Tab: Tab must keep moving between the controls, or keyboard players are trapped
+      // on the map and can never reach Submit (UI-6.1).
+      n: () => dispatch({ k: 'cycle', dir: 1 }),
       ArrowUp: () => nudge(0, -1),
       ArrowDown: () => nudge(0, 1),
       ArrowLeft: () => nudge(-1, 0),
@@ -261,7 +263,13 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
           </li>
         </ol>
       )}
-      <div className="parchment relative p-1.5">
+      {/* A focus stop for keyboard charting: Enter places, arrows move (CHART-2.4, UI-6.1). */}
+      <div
+        className="parchment relative p-1.5"
+        tabIndex={0}
+        role="group"
+        aria-label={copy.chart.mapLabel}
+      >
         <ChartView
           island={island}
           pieces={s.pieces}
@@ -318,6 +326,10 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
         aria-live="polite"
       >
         {fmt(copy.chart.budget, { s: c.stamps, p: c.steps })}
+      </p>
+      {/* Only where a keyboard is likely: phones don't need it. */}
+      <p className="hidden text-center text-xs text-foam/80 pointer-fine:block">
+        {copy.chart.keys}
       </p>
       <div
         role="toolbar"

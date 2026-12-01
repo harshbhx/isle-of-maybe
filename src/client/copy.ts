@@ -159,6 +159,9 @@ export const copy = {
   },
   chart: {
     title: 'Chart it',
+    mapLabel:
+      'Your chart. Arrow keys move the selection, Enter places the tool, N picks the next piece.',
+    keys: 'Keys: S stamp · P path · X mark · Enter place · arrows move · N next piece · Delete remove · U undo',
     coachTitle: 'How to chart it',
     coach: [
       'Stamp what you remember',
