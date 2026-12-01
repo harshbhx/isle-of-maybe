@@ -22,7 +22,7 @@ import { copy, fmt } from './copy.ts';
 import { ApiFailure, get } from './lib/api.ts';
 import { flag } from './lib/hints.ts';
 import { go as navigate, shareData } from './lib/platform.ts';
-import { preload3D } from './island/IslandCanvas.tsx';
+import { preload3D } from './island/preload.ts';
 
 import { Boards } from './screens/Boards.tsx';
 import { Bury } from './screens/Bury.tsx';
