@@ -111,7 +111,7 @@ Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost an
 - **A world built in code:** three.js, with no downloaded models. A sculpted height field, a wave shader that reads the real water depth for foam and colour, instanced swaying plants and an animated explorer. It loads only in the game, with a Canvas 2D fallback for phones without WebGL and quality that steps itself down below 40 fps.
 - **Charts are data, not drawings:** fixed stamps, a snapped path and one X. That keeps them safe to show strangers and lets the game grade them. There's no free text anywhere, and even the share image is drawn on the server.
 - **Open island:** the website draws today's island live and keeps an [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas) of every island so far, coastlines only. On GitHub you can [spin six showcase islands in 3D and see them on a map](https://github.com/harshbhx/isle-of-maybe/tree/main/islands), from seeds that are never a real day's.
-- **Spec-driven:** 227 numbered requirements, and every change went spec, then issue, then pull request.
+- **Spec-driven:** 233 numbered requirements, and every change went spec, then issue, then pull request.
 
 ## Challenges we ran into
 
