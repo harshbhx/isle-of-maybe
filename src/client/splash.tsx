@@ -25,7 +25,7 @@ import { copy, fmt } from './copy.ts';
 import { get } from './lib/api.ts';
 import { go, listen, openGame } from './lib/platform.ts';
 
-// The find in each biome, rendered by the game itself (DAY-3.6); only today's is fetched.
+// Today's whole island in each biome, rendered by the game itself (DAY-3.6); only today's is fetched.
 const KEY_ART: Record<Biome, string> = {
   tropical: keyTropical,
   volcanic: keyVolcanic,
@@ -78,9 +78,10 @@ export const Splash = () => {
       className="flex h-full flex-col gap-2 overflow-hidden bg-lagoon bg-cover bg-right px-4 py-3 text-foam"
       style={{
         // Key art from the game itself (ADV-9.6): the whole of today's island, in its biome (DAY-3.6).
-        // An even 90% lagoon wash: text sits right across the post, and anything weaker drops snow
-        // and meadow behind it below 4.5:1. Until the day is known, the lagoon colour alone.
-        backgroundImage: `linear-gradient(rgba(10,100,104,0.9), rgba(10,100,104,0.9))${
+        // An even 92% wash of the deeper lagoon: text sits right across the post, and anything weaker
+        // drops sun and sand text below 4.5:1 over snow (tools/qa/splash_contrast.py). Until the day is
+        // known, the lagoon colour alone.
+        backgroundImage: `linear-gradient(rgba(8,87,92,0.92), rgba(8,87,92,0.92))${
           init === null ? '' : `, url(${KEY_ART[biomeFor(init.island.seed)]})`
         }`,
       }}
