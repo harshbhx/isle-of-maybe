@@ -27,6 +27,7 @@ Scope: choosing a chart and hunting a stranger's chest. Source: PRD §5.2–5.4,
 - **HUNT-4.4** WHEN a hunt ends with a find, THE server SHALL add finder gold (ENG-4.2) to the player and salvage (ENG-4.3) to the chart's author, and increment the chart's finds.
 - **HUNT-4.5** WHEN any hunt ends, THE server SHALL increment the chart's attempts and update its trust score, and mark the player's streak for the day.
 - **HUNT-4.6** WHEN a hunt ends, THE client SHALL draw the path the player walked on the reveal map, from the dock to where they stopped, beside the chart's X, the chest and the holes, so a miss shows where the player went wrong. The trail is the player's own steps, held only on the client; at most 200 dots, thinned evenly on long walks. (Found on 1 Dec: a miss said "1 pace" but the reveal map didn't show where you had been.)
+- **HUNT-4.7** WHEN a hunt ends without a find, THE reveal SHALL tell the player's story first and the map's second: the headline says how close the player's nearest hole came to the chest ("So close. 2 paces." up to 3 paces, "Missed by 6 paces." beyond), or "The tide got there first." or "The chest stays buried." when they dug nowhere; a second line says how far the chart's X was from the chest ("The map was spot on." at 0). (Found on 1 Dec: giving up at the dock said "So close. 2 paces." because the headline was the map's error.)
 
 ## HUNT-5 Rating
 - **HUNT-5.1** WHEN a player who finished hunting a chart rates it True or Cursed, THE server SHALL record one vote per player per chart and update trust.
