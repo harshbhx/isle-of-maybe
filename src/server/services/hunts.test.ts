@@ -227,7 +227,7 @@ test('HUNT-2.4 an unfinished hunt comes back with its place, steps, shovels, hol
   assert.ok(here !== undefined);
   await dig(kv, alice, 'h', here, NOW + 11_000);
   const open = await openHuntFor(kv, alice, DAY, NOW + 20_000);
-  assert.ok(open !== null);
+  assert.ok(open !== null && open.k === 'live');
   assert.equal(open.start.huntId, 'h');
   assert.deepEqual(open.start.at, here);
   assert.equal(open.start.shovels, 2);
@@ -239,14 +239,31 @@ test('HUNT-2.4 an unfinished hunt comes back with its place, steps, shovels, hol
   });
   assert.equal(open.chart.id, 'bobs');
   assert.equal(has(open, chest), false);
-  // Someone else never sees it; it's gone once the clock runs out or the hunt ends.
+  // Someone else never sees it, and a hunt that ends normally is never offered again.
   assert.equal(await openHuntFor(kv, bob, DAY, NOW + 20_000), null);
-  assert.equal(
-    await openHuntFor(kv, alice, DAY, NOW + HUNT_SECONDS * 1000 + 1),
-    null
-  );
   await giveUp(kv, alice, 'h', NOW + 30_000);
   assert.equal(await openHuntFor(kv, alice, DAY, NOW + 31_000), null);
+});
+
+test('HUNT-2.5 a hunt the tide ended while the game was closed counts, and its reveal shows once', async () => {
+  const { kv, chest, route } = await setup();
+  await startHunt(kv, alice, DAY, 'bobs', 'h', NOW);
+  await applySteps(kv, alice, 'h', 0, route.slice(1, 2), NOW + 5_000);
+  const late = NOW + HUNT_SECONDS * 1000 + 60_000;
+  // The splash opens first: the hunt ends with the tide and counts as an attempt.
+  const seen = await openHuntFor(kv, alice, DAY, late);
+  assert.ok(seen !== null && seen.k === 'ended');
+  assert.equal(seen.reveal.reason, 'tide');
+  assert.deepEqual(seen.reveal.chest, chest);
+  assert.equal(await kv.hGet(K.chartStats('bobs'), 'attempts'), '1');
+  // Then the game opens: the same reveal, not counted twice.
+  const again = await openHuntFor(kv, alice, DAY, late + 1_000);
+  assert.ok(again !== null && again.k === 'ended');
+  assert.deepEqual(again.reveal, seen.reveal);
+  assert.equal(await kv.hGet(K.chartStats('bobs'), 'attempts'), '1');
+  // The game says it showed it (asks for the reveal again); then it's gone.
+  await giveUp(kv, alice, 'h', late + 2_000);
+  assert.equal(await openHuntFor(kv, alice, DAY, late + 3_000), null);
 });
 
 test('HUNT-4.4 / HUNT-4.5 a find pays the finder and the author once, and updates stats', async () => {
