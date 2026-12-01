@@ -8,6 +8,7 @@ import type {
   HuntStartResponse,
   PickSlot,
   Reveal,
+  SeenResponse,
   StepsResponse,
   WearResponse,
 } from '../../shared/api.ts';
@@ -29,7 +30,7 @@ import {
 import { W as GRID_W } from '../../shared/types.ts';
 import type { Tile } from '../../shared/types.ts';
 import { Joystick } from '../components/Joystick.tsx';
-import type { Island3D } from '../island/three/island3d.ts';
+import type { Drive, Island3D } from '../island/three/island3d.ts';
 import { useApp } from '../app-context.ts';
 import { ChartView } from '../components/ChartView.tsx';
 import { Hint } from '../components/Hint.tsx';
@@ -43,6 +44,7 @@ import { ApiFailure, get, post } from '../lib/api.ts';
 import { decodeWear } from '../../shared/wear.ts';
 import { GHOST_EVERY_MS, ghostChannel } from '../../shared/ghost.ts';
 import { emptyMask, reveal } from '../lib/fog.ts';
+import { seenFromHex } from '../../shared/seen.ts';
 import { markHintSeen } from '../lib/hints.ts';
 import { missWords } from '../lib/miss-copy.ts';
 import { listenGhosts, toast } from '../lib/platform.ts';
@@ -83,16 +85,32 @@ export const Hunt = ({ start, chart }: Props) => {
   // Every tile walked, for the trail on the reveal map (HUNT-4.6).
   const trail = useRef<Tile[]>([start.at]);
   const [seen, setSeen] = useState(() => reveal(emptyMask(), [start.at], r));
+  // A reopened hunt (HUNT-2.4) gets back the land it had already uncovered today.
+  useEffect(() => {
+    if (start.resume === undefined) return;
+    let live = true;
+    get<SeenResponse>('/seen').then(
+      (res) => {
+        if (!live) return;
+        const day = seenFromHex(res.mask);
+        setSeen((m) => m.map((b, i) => b | (day[i] ?? 0)));
+      },
+      () => undefined
+    );
+    return () => {
+      live = false;
+    };
+  }, [start.resume]);
   const [prints, setPrints] = useState<Footprint[]>([]);
-  const [holes, setHoles] = useState<Tile[]>([]);
+  const [holes, setHoles] = useState<Tile[]>(start.resume?.holes ?? []);
   const [shovels, setShovels] = useState(start.shovels);
-  const [steps, setSteps] = useState(0);
+  const [steps, setSteps] = useState(start.resume?.steps ?? 0);
   const [zoom, setZoom] = useState(1);
   const [chartOpen, setChartOpen] = useState(false);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [walked, setWalked] = useState(false);
+  const [walked, setWalked] = useState(start.resume !== undefined);
   const [puffs, setPuffs] = useState<{ at: Tile; t: number }[]>([]);
   const walker = useWalker(start.at);
   // The 3D renderer, once running: the explorer then moves freely (ADV-3).
@@ -109,19 +127,33 @@ export const Hunt = ({ start, chart }: Props) => {
 
   // Steps the server hasn't confirmed yet, flushed in order.
   const pending = useRef<Tile[]>([]);
-  const index = useRef(0);
+  const index = useRef(start.resume?.index ?? 0);
+  // The last tile the server accepted: where a refused batch puts the explorer back (HUNT-3.5).
+  const confirmed = useRef<Tile>(start.at);
+  // One dig at a time, even for two taps in the same frame (HUNT-4.8).
+  const digging = useRef(false);
   const flushing = useRef<Promise<void>>(Promise.resolve());
   const hz = useMemo(() => hazardsFor(island), [island]);
   // The client's clock starts a moment after the server's, so pacing by it never runs ahead of
   // the server's check (ADV-2.3). `sentT` is the summed minimum time of the confirmed steps.
   const born = useRef(0);
   useEffect(() => {
-    born.current = performance.now();
+    // A reopened hunt (HUNT-2.4) keeps its clock: the tide and timer pick up where they were.
+    const ran =
+      start.resume !== undefined && start.clock !== null
+        ? Math.max(0, start.clock.now - start.clock.startedAt)
+        : 0;
+    born.current = performance.now() - ran;
+    // Mount only: the start never changes for this screen (keyed by hunt id).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const sentT = useRef(0);
   const ended = useRef<((rev: Reveal) => void) | null>(null);
+  // Put the explorer back on the last tile the server accepted (HUNT-3.5). Set below, once the
+  // renderer and walker exist; the queue calls it when the server refuses a batch.
+  const resync = useRef<() => void>(() => undefined);
   const flush = useCallback((): Promise<void> => {
-    flushing.current = flushing.current.then(async () => {
+    const run = flushing.current.then(async () => {
       if (pending.current.length === 0) return;
       const elapsed = (performance.now() - born.current) / 1000;
       let t = sentT.current;
@@ -134,21 +166,39 @@ export const Hunt = ({ start, chart }: Props) => {
       }
       if (n === 0) return;
       const batch = pending.current.slice(0, n);
-      const res = await post<StepsResponse>('/hunt/steps', {
-        huntId: start.huntId,
-        from: index.current,
-        steps: batch,
-      });
+      let res: StepsResponse;
+      try {
+        res = await post<StepsResponse>('/hunt/steps', {
+          huntId: start.huntId,
+          from: index.current,
+          steps: batch,
+        });
+      } catch (e) {
+        // Refused, not lost: these steps will never be accepted, so start again from the
+        // server's tile instead of resending them forever (HUNT-3.5).
+        if (
+          e instanceof ApiFailure &&
+          (e.code === 'bad_request' || e.code === 'conflict')
+        ) {
+          pending.current = [];
+          resync.current();
+          return;
+        }
+        throw e;
+      }
       if (res.reveal !== undefined) {
         pending.current = [];
         ended.current?.(res.reveal);
         return;
       }
       index.current = res.index;
+      confirmed.current = res.at;
       sentT.current = t;
       pending.current = pending.current.slice(batch.length);
     });
-    return flushing.current;
+    // A failed batch must not poison the queue: later flushes still run (HUNT-3.5).
+    flushing.current = run.catch(() => undefined);
+    return run;
   }, [start.huntId, hz]);
   /** Flush everything, waiting for the pace to allow it (before a dig or giving up). */
   const flushAll = useCallback(async (): Promise<void> => {
@@ -193,15 +243,14 @@ export const Hunt = ({ start, chart }: Props) => {
   const input = useRoute(island.terrain, at, walker.busy || busy, go);
 
   // Free movement in 3D: the renderer walks the explorer and hands us each tile step.
-  const walkedRef = useRef(false);
-  useEffect(() => {
-    if (h3d === null) return;
-    h3d.drive({
-      start: at,
-      blocked: (x, y) =>
+  const walkedRef = useRef(walked);
+  const driveFrom = useCallback(
+    (from: Tile): Drive => ({
+      start: from,
+      blocked: (x: number, y: number) =>
         !walkable(island.terrain, x, y) ||
         flooded(coast, { x, y }, tideRef.current),
-      ground: (x, y) => {
+      ground: (x: number, y: number) => {
         const i = y * GRID_W + x;
         return hz.quicksand.has(i)
           ? 'quicksand'
@@ -209,7 +258,7 @@ export const Hunt = ({ start, chart }: Props) => {
             ? 'thicket'
             : 'open';
       },
-      onStep: (t) => {
+      onStep: (t: Tile) => {
         if (!walkedRef.current) {
           walkedRef.current = true;
           markHintSeen('roam');
@@ -217,11 +266,37 @@ export const Hunt = ({ start, chart }: Props) => {
         }
         onStepRef.current(t);
       },
-    });
-    return () => h3d.drive(null);
-    // Driving starts once per renderer; `at` is only its starting tile.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [h3d]);
+    }),
+    [island.terrain, coast, hz]
+  );
+  // The 3D island loads after the hunt opens, so the 2D walker may already be moving: hand over
+  // once it has stopped, from the live tile, so the two never report steps from different tiles
+  // (HUNT-3.6).
+  const driving = useRef(false);
+  useEffect(() => {
+    if (h3d === null || walker.busy || driving.current) return;
+    driving.current = true;
+    h3d.drive(driveFrom(atRef.current));
+  }, [h3d, walker.busy, driveFrom]);
+  useEffect(
+    () => () => {
+      driving.current = false;
+      h3d?.drive(null);
+    },
+    [h3d]
+  );
+  useEffect(() => {
+    resync.current = () => {
+      const t = confirmed.current;
+      atRef.current = t;
+      trail.current.push(t);
+      setAt(t);
+      walker.reset(t);
+      if (h3d !== null && driving.current) h3d.drive(driveFrom(t));
+      toast(copy.hunt.resynced);
+      app.announce(copy.hunt.resynced);
+    };
+  });
 
   // Ghosts (ADV-6.6, ADV-6.7): others on this island now, and our own ping while we move.
   // Two ways (ADV-6.8): off means you see no ghosts and nobody sees yours. Remembered per device.
@@ -358,7 +433,8 @@ export const Hunt = ({ start, chart }: Props) => {
   });
 
   const dig = async (): Promise<void> => {
-    if (busy || walker.busy || shovels <= 0) return;
+    if (digging.current || busy || walker.busy || shovels <= 0) return;
+    digging.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -367,6 +443,7 @@ export const Hunt = ({ start, chart }: Props) => {
         tideRef.current > 0 &&
         flooded(coast, atRef.current, tideRef.current)
       ) {
+        digging.current = false;
         setBusy(false);
         toast(copy.hunt.tideCovered);
         return;
@@ -380,6 +457,14 @@ export const Hunt = ({ start, chart }: Props) => {
       // Any step taken while the shovel swung must reach the server before the dig does.
       await flushAll();
       const spot = atRef.current;
+      // A hole you already dug can't hide the chest: keep the shovel (HUNT-4.8).
+      if (holes.some((h) => h.x === spot.x && h.y === spot.y)) {
+        digging.current = false;
+        setBusy(false);
+        toast(copy.hunt.dugHere);
+        app.announce(copy.hunt.dugHere);
+        return;
+      }
       if (!reducedMotion())
         setPuffs((p) => [...p.slice(-3), { at: spot, t: performance.now() }]);
       const res = await post<DigResponse>('/hunt/dig', {
@@ -391,13 +476,18 @@ export const Hunt = ({ start, chart }: Props) => {
       setShovels(res.shovelsLeft);
       if (res.done && res.reveal !== undefined)
         return void end(res.reveal, nextHoles);
-      const line =
-        shovels === start.shovels ? copy.hunt.miss1 : copy.hunt.miss2;
+      const line = holes.length === 0 ? copy.hunt.miss1 : copy.hunt.miss2;
       toast(line);
       app.announce(`${line} ${fmt(copy.hunt.shovels, { n: res.shovelsLeft })}`);
+      digging.current = false;
       setBusy(false);
     } catch (e) {
+      digging.current = false;
       setBusy(false);
+      if (e instanceof ApiFailure && e.message === 'you already dug here') {
+        toast(copy.hunt.dugHere);
+        return;
+      }
       setError(
         e instanceof ApiFailure && e.code === 'quota'
           ? copy.err.quota

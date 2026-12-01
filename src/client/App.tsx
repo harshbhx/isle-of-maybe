@@ -86,7 +86,16 @@ export const App = () => {
           next.user.chest === null &&
           next.dispatch.charts.length === 0 &&
           flag.get('sampleSeen') === null;
-        if (challenge === null && !next.user.practiced)
+        // A hunt left mid-way comes back first: its tide is still rising (HUNT-2.4).
+        const open = next.user.openHunt;
+        if (open !== null)
+          setScreen({
+            k: 'hunt',
+            start: open.start,
+            chart: open.chart,
+            slot: open.chart.captain ? 'captain' : 'fresh',
+          });
+        else if (challenge === null && !next.user.practiced)
           setScreen({ k: 'practice' });
         else if (challenge === null && (news || sample))
           setScreen({ k: 'dispatch' });
