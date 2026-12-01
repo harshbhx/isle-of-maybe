@@ -9,6 +9,7 @@
 - [x] T52 Share confirm sheet, chart image and challenge link — COM-2.1, COM-2.3, COM-2.4
 - [x] T53b Golden Map of the Day (gold frame on the Hall's top chart) — COM-4.5
 - [x] T53 Leaderboards and Hall of Charts screens — COM-3.2, COM-4.1, COM-4.4
+- [ ] T53c The Cursed Map is never one of the day's top 3 — COM-4.4
 - [x] T69 Spoiler-free result line for shares — COM-2.6
 - [x] T83 Join the crew link on the result card — COM-2.8, COM-2.3
 - [x] T106 (#204) Delete my chart — COM-1.6

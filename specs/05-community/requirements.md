@@ -29,7 +29,7 @@ Scope: safety, moderation, boards, sharing, live activity and flair. Source: PRD
 - **COM-4.1** THE client SHALL show, for each past day, the top 3 trusted charts as read-only parchments with author and stats.
 - **COM-4.2** THE server SHALL never reveal chest positions in the Hall.
 - **COM-4.3** THE Hall SHALL respect hidden charts.
-- **COM-4.4** (P1) THE Hall SHALL show a "Cursed Map of the Day": the chart with the lowest find rate among charts with ≥ 5 attempts.
+- **COM-4.4** (P1) THE Hall SHALL show a "Cursed Map of the Day": the chart with the lowest find rate among charts with ≥ 5 attempts, never one of that day's top 3 (a chart can't be golden and cursed at once). With no other candidate the day has no Cursed Map.
 - **COM-4.5** (P1) THE Hall SHALL crown the day's top trusted chart as the "Golden Map of the Day" with a gold frame, but only when at least 3 sailors tried it and at least 1 found the chest, so an untested chart is never crowned.
 
 ## COM-5 Live activity (P1)
