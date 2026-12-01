@@ -11,3 +11,4 @@
 - [x] T62 Crew goal progress and Lantern night reward — DAY-8.1, DAY-8.2
 - [x] T80 Splash that sells the game: pitch, date, coastline hero, how-it-works strip — DAY-3.4, DAY-3.5
 - [x] T35c Splash key art in today's biome — DAY-3.6
+- [ ] T35d Splash button names what opens next for a returning player — DAY-3.7
