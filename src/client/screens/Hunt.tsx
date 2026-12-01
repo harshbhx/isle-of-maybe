@@ -591,7 +591,8 @@ export const Hunt = ({ start, chart }: Props) => {
           <div className="absolute left-2 right-28 top-2 flex flex-col gap-2 sm:right-36 lg:right-2">
             {/* One hint at a time (UI-4.4): walking retires the walk hint, then digging is next. */}
             {walked ? (
-              <Hint k="dig" />
+              // "You have 3 shovels" is wrong after the first dig, so the hint retires then.
+              holes.length === 0 && <Hint k="dig" />
             ) : (
               <Hint k={h3d !== null ? 'roam' : 'hunt'} />
             )}
