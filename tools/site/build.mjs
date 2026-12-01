@@ -204,15 +204,16 @@ const main = async () => {
   for (const [file, html] of Object.entries(renderPages()))
     writeFileSync(join(SITE, file), html);
   const { build } = await import('esbuild');
-  await build({
-    entryPoints: [join(ROOT, 'tools/site/today.ts')],
-    outfile: join(SITE, 'assets/today.js'),
-    bundle: true,
-    minify: true,
-    format: 'iife',
-    target: 'es2020',
-    legalComments: 'none',
-  });
+  for (const name of ['today', 'atlas'])
+    await build({
+      entryPoints: [join(ROOT, `tools/site/${name}.ts`)],
+      outfile: join(SITE, `assets/${name}.js`),
+      bundle: true,
+      minify: true,
+      format: 'iife',
+      target: 'es2020',
+      legalComments: 'none',
+    });
   const font = (pkg, w) =>
     `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${w}-normal.woff2`;
   copy(font('fraunces', 700), 'assets/fonts/fraunces-700.woff2');
@@ -249,6 +250,7 @@ const main = async () => {
     join(SITE, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
       '/',
+      '/atlas',
       '/how-to-play',
       '/press',
       '/privacy',
@@ -261,6 +263,8 @@ const main = async () => {
     join(SITE, 'robots.txt'),
     `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
   );
+  // A plain-text summary for AI assistants and crawlers (SHIP-9.8).
+  writeFileSync(join(SITE, 'llms.txt'), readText(join(ROOT, 'tools/site/llms.txt')));
   console.log('site/ built:', Object.keys(renderPages()).length, 'pages');
 };
 
