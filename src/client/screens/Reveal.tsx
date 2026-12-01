@@ -19,16 +19,7 @@ import { post } from '../lib/api.ts';
 import { play } from '../lib/sound.ts';
 import { reducedMotion } from '../island/walker.ts';
 import { walkedTrail } from '../../shared/trail.ts';
-
-const missLine = (d: number): string =>
-  fmt(
-    d <= 3
-      ? copy.reveal.missedClose
-      : d >= 10
-        ? copy.reveal.missedFar
-        : copy.reveal.missed,
-    { d }
-  );
+import { missWords } from '../lib/miss-copy.ts';
 
 export const Reveal = ({
   chart,
@@ -97,11 +88,13 @@ export const Reveal = ({
     }
   };
 
-  const headline = reveal.found
-    ? fmt(chart.captain ? copy.reveal.foundCaptain : copy.reveal.found, {
-        name: chart.author,
-      })
-    : missLine(reveal.distance ?? 0);
+  const miss = reveal.found ? null : missWords(reveal, holes);
+  const headline =
+    miss === null
+      ? fmt(chart.captain ? copy.reveal.foundCaptain : copy.reveal.found, {
+          name: chart.author,
+        })
+      : miss.headline;
   const u = init.user;
   const next =
     u.loggedIn && !u.buried
@@ -130,6 +123,9 @@ export const Reveal = ({
         <Title className={reveal.found ? '' : 'text-hibiscus'}>
           {reveal.found ? <Shimmer>{headline}</Shimmer> : headline}
         </Title>
+        {miss !== null && miss.map !== null && (
+          <p className="-mt-1 text-ink-soft">{miss.map}</p>
+        )}
         {reveal.found &&
           Array.from({ length: 8 }, (_, i) => (
             <span

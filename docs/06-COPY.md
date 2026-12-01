@@ -76,9 +76,11 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | reveal.found | You found u/{name}'s chest! |
 | reveal.foundCaptain | You found the Old Captain's chest! |
 | reveal.gold | +{gold} gold |
-| reveal.missed | The map was {d} paces off. |
-| reveal.missedClose | So close. {d} paces. |
-| reveal.missedFar | {d} paces. Was this map drawn upside down? |
+| reveal.missedClose | So close. {d} paces. (your nearest hole, up to 3 paces; HUNT-4.7) |
+| reveal.missedBy | Missed by {d} paces. (your nearest hole, beyond 3) |
+| reveal.missedTide / reveal.missedGaveUp | The tide got there first. / The chest stays buried. (no holes dug) |
+| reveal.mapSpotOn | The map was spot on. (second line) |
+| reveal.mapOff / reveal.mapFar | The map was {d} paces off. / The map was {d} paces off. Was it drawn upside down? (10+) |
 | reveal.rate | Rate this chart |
 | reveal.true | True map |
 | reveal.cursed | Cursed map |
