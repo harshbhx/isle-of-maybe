@@ -1,6 +1,7 @@
 // The floating movement stick for touch screens (ADV-3.1): put a thumb anywhere in the lower-left
 // zone and the stick appears right there, follows the thumb and disappears on release. Pushing past
 // 75 % runs. A quick tap (no drag) is passed on, so tap-to-travel still works inside the zone.
+// Sized in pixels, not rem: it matches a thumb, and large system text must not grow it.
 // It lives over the 3D island in expanded mode only, so capturing the pointer is allowed (UI-1.2).
 import { useRef, useState } from 'react';
 
@@ -79,9 +80,9 @@ export const Joystick = ({
       {stick === null && showHint && (
         <span
           aria-hidden
-          className="anim-fade pointer-events-none absolute bottom-6 left-6 grid h-28 w-28 place-items-center rounded-full border-2 border-dashed border-foam/70 bg-lagoon/25"
+          className="anim-fade pointer-events-none absolute bottom-[24px] left-[24px] grid h-[112px] w-[112px] place-items-center rounded-full border-2 border-dashed border-foam/70 bg-lagoon/25"
         >
-          <span className="h-12 w-12 rounded-full bg-paper/75" />
+          <span className="h-[48px] w-[48px] rounded-full bg-paper/75" />
         </span>
       )}
       {stick !== null && (
@@ -91,7 +92,7 @@ export const Joystick = ({
           style={{ left: stick.ox - 64, top: stick.oy - 64 }}
         >
           <span
-            className="block h-14 w-14 rounded-full border-2 border-ink/30 bg-paper shadow-[0_3px_0_rgba(43,29,18,0.35)]"
+            className="block h-[56px] w-[56px] rounded-full border-2 border-ink/30 bg-paper shadow-[0_3px_0_rgba(43,29,18,0.35)]"
             style={{ transform: `translate(${stick.kx}px, ${stick.ky}px)` }}
           />
         </span>

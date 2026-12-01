@@ -193,6 +193,8 @@ export const Hunt = ({ start, chart }: Props) => {
       }
       index.current = res.index;
       confirmed.current = res.at;
+      // Back in touch: a stale "Lost at sea" would say the steps are still stuck.
+      setError((e) => (e === copy.err.lost ? null : e));
       sentT.current = t;
       pending.current = pending.current.slice(batch.length);
     });
@@ -211,7 +213,7 @@ export const Hunt = ({ start, chart }: Props) => {
   useEffect(() => {
     const id = window.setInterval(() => {
       if (pending.current.length > 0)
-        flush().catch(() => setError(copy.err.network));
+        flush().catch(() => setError(copy.err.lost));
     }, 800);
     return () => window.clearInterval(id);
   }, [flush]);
@@ -491,7 +493,7 @@ export const Hunt = ({ start, chart }: Props) => {
       setError(
         e instanceof ApiFailure && e.code === 'quota'
           ? copy.err.quota
-          : copy.err.network
+          : copy.err.lost
       );
     }
   };
@@ -507,7 +509,7 @@ export const Hunt = ({ start, chart }: Props) => {
       await end(res.reveal, holes);
     } catch {
       setBusy(false);
-      setError(copy.err.network);
+      setError(copy.err.lost);
     }
   };
 
@@ -595,9 +597,10 @@ export const Hunt = ({ start, chart }: Props) => {
 
   return (
     <div className="flex h-full">
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* Scrolls only when very large text makes the bars taller than the screen allows. */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
         <SrTitle>{island.name}</SrTitle>
-        <div className="flex items-center gap-3 px-3 py-1 text-sm">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1 text-sm">
           <span
             className="inline-flex gap-0.5"
             role="img"
@@ -629,7 +632,8 @@ export const Hunt = ({ start, chart }: Props) => {
           </span>
           <span aria-live="polite" />
         </div>
-        <div ref={viewRef} className="relative min-h-0 flex-1">
+        {/* The island never shrinks below about half the screen (UI-6.4). */}
+        <div ref={viewRef} className="relative min-h-[50vh] flex-1">
           {/* Title card: which isle this is today (ADV-10.3). Decorative; the name is in SrTitle. */}
           <div
             aria-hidden
@@ -667,11 +671,12 @@ export const Hunt = ({ start, chart }: Props) => {
               }}
             />
           )}
+          {/* The minimap is capped by screen width, not text size, so large text keeps room for hints. */}
           <button
             type="button"
             onClick={() => setChartOpen(true)}
             aria-label={copy.hunt.chartOpen}
-            className="parchment absolute right-2 top-2 w-24 p-1 sm:w-32 lg:hidden"
+            className="parchment absolute right-2 top-2 w-[min(6rem,26vw)] p-1 sm:w-[min(8rem,26vw)] lg:hidden"
           >
             <ChartView
               island={island}
@@ -681,7 +686,7 @@ export const Hunt = ({ start, chart }: Props) => {
               label={by}
             />
           </button>
-          <div className="absolute left-2 right-28 top-2 flex flex-col gap-2 sm:right-36 lg:right-2">
+          <div className="absolute left-2 right-[calc(min(6rem,26vw)+1rem)] top-2 flex max-h-[calc(100%-1rem)] flex-col gap-2 overflow-y-auto sm:right-[calc(min(8rem,26vw)+1rem)] lg:right-2">
             {/* One hint at a time (UI-4.4): walking retires the walk hint, then digging is next. */}
             {walked ? (
               // "You have 3 shovels" is wrong after the first dig, so the hint retires then.
@@ -726,7 +731,8 @@ export const Hunt = ({ start, chart }: Props) => {
             </div>
           )}
         </div>
-        <div className="flex items-center gap-2 px-3 py-3">
+        {/* Wraps instead of pushing Dig off a 280 px screen or under large text (UI-6.4). */}
+        <div className="flex flex-wrap items-center gap-1.5 px-2 py-3 sm:gap-2 sm:px-3">
           <Button
             kind="quiet"
             className="text-foam"
@@ -738,7 +744,7 @@ export const Hunt = ({ start, chart }: Props) => {
           <div className="ml-auto flex gap-1">
             <Button
               kind="light"
-              className="w-12 px-0"
+              className="w-11 px-0 sm:w-12"
               label={copy.hunt.zoomOut}
               onClick={() => setZoom((z) => Math.max(0, z - 0.5))}
             >
@@ -746,7 +752,7 @@ export const Hunt = ({ start, chart }: Props) => {
             </Button>
             <Button
               kind="light"
-              className="w-12 px-0"
+              className="w-11 px-0 sm:w-12"
               label={copy.hunt.zoomIn}
               onClick={() => setZoom((z) => Math.min(2, z + 0.5))}
             >
@@ -756,7 +762,7 @@ export const Hunt = ({ start, chart }: Props) => {
           <Sparks>
             <Button
               kind="gold"
-              className="min-w-28"
+              className="min-w-20 sm:min-w-28"
               onClick={() => void dig()}
               disabled={busy || walker.busy || shovels <= 0}
             >
