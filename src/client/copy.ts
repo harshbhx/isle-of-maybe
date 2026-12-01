@@ -238,7 +238,7 @@ export const copy = {
   dispatch: {
     title: 'Dispatch',
     line: '{tried} tried · {found} found',
-    salvage: '+{gold} salvage gold',
+    salvage: '+{gold} gold from sailors who found it',
     sample: 'Tomorrow, this is where you’ll learn how your chart did.',
     sampleTitle: 'Sample',
     tier: '{tier} · {finds} / {next} finds',

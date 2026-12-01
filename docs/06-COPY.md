@@ -141,7 +141,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 |---|---|
 | dispatch.title | Dispatch |
 | dispatch.line | {tried} tried · {found} found |
-| dispatch.salvage | +{gold} salvage gold |
+| dispatch.salvage | +{gold} gold from sailors who found it |
 | dispatch.sample | Tomorrow, this is where you'll learn how your chart did. |
 | tier.deckhand | Deckhand |
 | tier.mapmaker | Mapmaker |
