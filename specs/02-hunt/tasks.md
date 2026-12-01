@@ -9,3 +9,6 @@
 - [x] T47 Reveal screen: found and missed animations, rating — HUNT-4.2, HUNT-5.2, COM-1.1
 - [x] T47b Your walked trail on the reveal map — HUNT-4.6
 - [x] T47c The reveal tells your miss, then the map's — HUNT-4.7
+- [ ] T23b Resume an unfinished hunt after closing or reloading — HUNT-2.4
+- [ ] T46b Steps stay in sync: recover from a refused batch, hand over from 2D to 3D on the live tile — HUNT-3.5, HUNT-3.6
+- [ ] T46c A second dig on the same hole is refused and keeps the shovel — HUNT-4.8
