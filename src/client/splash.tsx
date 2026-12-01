@@ -16,6 +16,7 @@ import { dayLabel, IMPLEMENTED_MODIFIERS } from '../shared/day.ts';
 import { LANDMARK_GLYPHS, X_GLYPH } from '../shared/glyphs.ts';
 import { generateIsland } from '../shared/island.ts';
 import { liveChannel } from '../shared/live.ts';
+import { nextStep, type NextStep } from '../shared/next-step.ts';
 import { ChartView } from './components/ChartView.tsx';
 import { CrewGoal } from './components/CrewGoal.tsx';
 import { Glyph } from './components/Glyph.tsx';
@@ -62,6 +63,7 @@ export const Splash = () => {
   );
 
   const mine = init?.dispatch.charts[0];
+  const next: NextStep = init === null ? { k: 'sail' } : nextStep(init.user);
   // Today's coastline on parchment: a static SVG, no canvas and no input (UI-1.2). Shape only.
   const seed = init?.island.seed;
   const modifier = init?.island.modifier;
@@ -221,7 +223,11 @@ export const Splash = () => {
         className="min-h-12 w-full shrink-0 rounded-[6px] bg-mango font-bold text-ink shadow-[0_3px_0_#C98400] active:translate-y-[2px]"
         onClick={(e) => openGame(e.nativeEvent)}
       >
-        {copy.splash.cta}
+        {next.k === 'again'
+          ? fmt(copy.splash.again, { n: next.left })
+          : next.k === 'day'
+            ? copy.splash.seeDay
+            : copy.splash.cta}
       </button>
     </main>
   );
