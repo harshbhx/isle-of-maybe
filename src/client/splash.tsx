@@ -1,12 +1,17 @@
 // W1 · Inline splash (DAY-3, UI-1.2): what the game is, today's coastline, live counts, streak and one
 // Set sail button. No canvas, no gesture capture, nothing scrolls; the game opens in expanded mode.
-import keyart from './assets/keyart.webp';
+import keyAutumn from './assets/keyart-autumn.webp';
+import keyCoral from './assets/keyart-coral.webp';
+import keyFrost from './assets/keyart-frost.webp';
+import keyMangrove from './assets/keyart-mangrove.webp';
+import keyTropical from './assets/keyart-tropical.webp';
+import keyVolcanic from './assets/keyart-volcanic.webp';
 import './index.css';
 
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/api.ts';
-import { biomeFor } from '../shared/biome.ts';
+import { biomeFor, type Biome } from '../shared/biome.ts';
 import { dayLabel, IMPLEMENTED_MODIFIERS } from '../shared/day.ts';
 import { LANDMARK_GLYPHS, X_GLYPH } from '../shared/glyphs.ts';
 import { generateIsland } from '../shared/island.ts';
@@ -19,6 +24,16 @@ import { CoinIcon, FlameIcon, ShovelIcon } from './components/ui.tsx';
 import { copy, fmt } from './copy.ts';
 import { get } from './lib/api.ts';
 import { go, listen, openGame } from './lib/platform.ts';
+
+// The find in each biome, rendered by the game itself (DAY-3.6); only today's is fetched.
+const KEY_ART: Record<Biome, string> = {
+  tropical: keyTropical,
+  volcanic: keyVolcanic,
+  autumn: keyAutumn,
+  mangrove: keyMangrove,
+  frost: keyFrost,
+  coral: keyCoral,
+};
 
 export const Splash = () => {
   const [init, setInit] = useState<InitResponse | null>(null);
@@ -62,8 +77,11 @@ export const Splash = () => {
     <main
       className="flex h-full flex-col gap-2 overflow-hidden bg-lagoon bg-cover bg-right px-4 py-3 text-foam"
       style={{
-        // Key art from the game itself (ADV-9.6): the find, behind a lagoon wash so text stays readable.
-        backgroundImage: `linear-gradient(90deg, rgba(10,100,104,0.97) 0%, rgba(10,100,104,0.9) 38%, rgba(10,100,104,0.55) 70%, rgba(10,100,104,0.25) 100%), url(${keyart})`,
+        // Key art from the game itself (ADV-9.6): the find in today's biome (DAY-3.6), behind a
+        // lagoon wash so text stays readable. Until the day is known, the lagoon colour alone.
+        backgroundImage: `linear-gradient(90deg, rgba(10,100,104,0.97) 0%, rgba(10,100,104,0.9) 38%, rgba(10,100,104,0.55) 70%, rgba(10,100,104,0.25) 100%)${
+          init === null ? '' : `, url(${KEY_ART[biomeFor(init.island.seed)]})`
+        }`,
       }}
     >
       <header className="flex items-start gap-2">
