@@ -9,6 +9,20 @@ export const serverCopy = {
   /** share.comment in docs/06-COPY.md */
   shareComment: (depth: 'shallow' | 'buried' | 'deep', island: string) =>
     `Hid a ${depth === 'buried' ? 'well-buried' : depth} chest on ${island}. Can you read my map?`,
+  /** share.score in docs/06-COPY.md: the spoiler-free result that opens a shared chart (COM-2.9). */
+  shareScore: (
+    day: number,
+    found: number,
+    hunts: number,
+    grade: 'sharp' | 'steady' | 'wobbly' | 'cursed' | null
+  ) =>
+    [
+      `Day ${day}`,
+      `found ${found} of ${hunts} ${hunts === 1 ? 'chest' : 'chests'}`,
+      ...(grade === null
+        ? []
+        : [`Ink: ${grade.charAt(0).toUpperCase()}${grade.slice(1)}`]),
+    ].join(' · '),
   /** Tier names, also used as user flair (COM-6.1). Same text as tier.* in docs/06-COPY.md. */
   tierName: {
     deckhand: 'Deckhand',

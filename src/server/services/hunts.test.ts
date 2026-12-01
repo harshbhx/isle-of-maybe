@@ -267,7 +267,7 @@ test('HUNT-2.5 a hunt the tide ended while the game was closed counts, and its r
   assert.equal(await openHuntFor(kv, alice, DAY, late + 3_000), null);
 });
 
-test('HUNT-4.4 / HUNT-4.5 a find pays the finder and the author once, and updates stats', async () => {
+test('HUNT-4.4 / HUNT-4.5 / COM-2.9 a find pays the finder and the author once, and updates stats', async () => {
   const { kv, chest, route } = await setup();
   await startHunt(kv, alice, DAY, 'bobs', 'h');
   await applySteps(kv, alice, 'h', 0, route.slice(1));
@@ -282,10 +282,13 @@ test('HUNT-4.4 / HUNT-4.5 a find pays the finder and the author once, and update
   assert.equal(await kv.zScore(K.chartsTrust(DAY), 'bobs'), 2 / 3);
   assert.equal(await readStreak(kv, alice.id, NOW), 1);
   assert.equal(await kv.hGet(K.dayCounts(DAY), 'found'), '1');
+  // The player's own tally for the share line (COM-2.9).
+  assert.equal(await kv.hGet(K.userDay(alice.id, DAY), 'found'), '1');
   // A second end (double tap / give up after) pays nothing more.
   const again = await giveUp(kv, alice, 'h', NOW);
   assert.deepEqual(again, r.reveal);
   assert.equal(await kv.hGet(K.user(alice.id), 'gold'), String(r.reveal.gold));
+  assert.equal(await kv.hGet(K.userDay(alice.id, DAY), 'found'), '1');
 });
 
 test('HUNT-2.3 logged-out hunts touch no boards and write no seen tiles', async () => {

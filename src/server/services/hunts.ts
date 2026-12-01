@@ -377,6 +377,15 @@ const endHunt = async (
       1,
       TTL.userDay
     );
+    // The day's tally for the shared chart's opening line (COM-2.9).
+    if (found)
+      await hIncrTtl(
+        kv,
+        K.userDay(actor.id, hunt.day),
+        'found',
+        1,
+        TTL.userDay
+      );
     await hSetTtl(
       kv,
       K.userHunted(actor.id),
