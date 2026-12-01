@@ -7,4 +7,4 @@
 - [x] T45 Pick screen with share-link challenge — HUNT-1.4, COM-1.1
 - [x] T46 Hunt screen: chart overlay, route preview, dig, give up — HUNT-3.4, HUNT-4.1, COM-1.1
 - [x] T47 Reveal screen: found and missed animations, rating — HUNT-4.2, HUNT-5.2, COM-1.1
-- [ ] T47b Your walked trail on the reveal map — HUNT-4.6
+- [x] T47b Your walked trail on the reveal map — HUNT-4.6
