@@ -70,8 +70,15 @@ with sync_playwright() as p:
         pg.keyboard.down(k); pg.wait_for_timeout(ms); pg.keyboard.up(k)
     pg.wait_for_timeout(500)
     pg.keyboard.press('Space'); pg.wait_for_timeout(3500); shot('dig1'); note('dig1', names())
-    for k in ['d', 'w']:
-        pg.keyboard.down(k); pg.wait_for_timeout(400); pg.keyboard.up(k); pg.wait_for_timeout(300)
+    # One shovel per hole (HUNT-4.8): step onto a new tile before each of the next two digs.
+    def step_count():
+        t = pg.locator('text=/^\\d+ steps?$/').first
+        return int(t.inner_text().split()[0]) if t.count() else -1
+    for _ in range(2):
+        before = step_count()
+        for k in ['d', 'a', 's', 'w']:
+            pg.keyboard.down(k); pg.wait_for_timeout(1000); pg.keyboard.up(k); pg.wait_for_timeout(400)
+            if step_count() != before: break
         pg.keyboard.press('Space'); pg.wait_for_timeout(3500)
     pg.wait_for_timeout(5000); shot('miss-reveal'); note('miss', names())
     tap('Skip', 1200); shot('after-rate'); note('after rate', names())

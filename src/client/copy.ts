@@ -108,6 +108,8 @@ export const copy = {
     stick: 'Move the explorer',
     timeLeft: 'Time before the tide: {t}',
     tideCovered: 'The tide has covered this spot. Get to higher sand.',
+    dugHere: 'You already dug here. Try another spot.',
+    resynced: 'Lost your footing. Back on the last firm sand.',
     tideRising: 'The tide is coming in! The low beach is going under.',
     plaque: 'Buried by u/{name}',
     plaqueCaptain: 'The Old Captain',

@@ -1,5 +1,11 @@
 // W3 · Pick a chart (HUNT-1): Trusted, Fresh and Old Captain cards, or a friend's challenge first.
-import { useCallback, useEffect, useState, type PointerEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from 'react';
 import type {
   ChartPublic,
   HuntStartResponse,
@@ -133,7 +139,11 @@ export const Pick = () => {
     };
   }, [q]);
 
+  // One start per tap: a double tap must not send a second start for the same chart.
+  const starting = useRef(false);
   const follow = async (slot: PickSlot, chart: ChartPublic): Promise<void> => {
+    if (starting.current) return;
+    starting.current = true;
     setBusy(true);
     try {
       const start = await post<HuntStartResponse>('/hunt/start', {
@@ -141,6 +151,7 @@ export const Pick = () => {
       });
       app.go({ k: 'hunt', start, chart, slot });
     } catch (e) {
+      starting.current = false;
       setBusy(false);
       if (e instanceof ApiFailure && e.code === 'conflict') {
         await app.refresh();

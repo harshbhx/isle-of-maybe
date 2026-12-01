@@ -4,6 +4,7 @@ import type {
   DigResponse,
   EndReason,
   HuntStartResponse,
+  OpenHunt,
   Reveal,
   StepsResponse,
 } from '../../shared/api.ts';
@@ -51,6 +52,7 @@ import {
   eligible,
   readChart,
   readStats,
+  toPublic,
   usedCharts,
   usedField,
 } from './charts.ts';
@@ -82,7 +84,21 @@ type Hunt = {
   minT: number;
   /** Tiles this hunt stepped on, as a seen-style hex mask (ADV-6.4). */
   trail: string | undefined;
+  /** Holes dug so far, oldest first (HUNT-2.4, HUNT-4.8). */
+  holes: Tile[];
 };
+
+/** Holes are stored as "x,y;x,y": a handful of tiles at most (3 shovels). */
+const parseHoles = (raw: string | undefined): Tile[] =>
+  (raw ?? '')
+    .split(';')
+    .filter((p) => p !== '')
+    .map((p) => {
+      const [x, y] = p.split(',');
+      return { x: Number(x) || 0, y: Number(y) || 0 };
+    });
+const holesText = (holes: Tile[]): string =>
+  holes.map((t) => `${t.x},${t.y}`).join(';');
 
 const num = (v: string | undefined): number =>
   v === undefined ? 0 : Number(v) || 0;
@@ -105,6 +121,7 @@ const loadHunt = async (kv: Kv, actor: Actor, id: string): Promise<Hunt> => {
     start: h.start === undefined ? null : num(h.start),
     minT: num(h.minT),
     trail: h.trail,
+    holes: parseHoles(h.holes),
   };
 };
 
@@ -180,6 +197,8 @@ export const startHunt = async (
     },
     TTL.hunt
   );
+  // Remember the open hunt, so closing the game doesn't lose it (HUNT-2.4).
+  await hSetTtl(kv, udKey, { open: huntId }, TTL.userDay);
   await reveal(kv, actor, day, island, [island.dock]);
   return {
     huntId,
@@ -415,6 +434,9 @@ export const dig = async (
   if (at.x !== hunt.at.x || at.y !== hunt.at.y)
     throw new ApiError('bad_request', 'you can only dig where you stand');
   if (hunt.shovels <= 0) throw new ApiError('conflict', 'no shovels left');
+  // Digging the same hole twice can't change the answer: keep the shovel (HUNT-4.8).
+  if (hunt.holes.some((h) => h.x === at.x && h.y === at.y))
+    throw new ApiError('conflict', 'you already dug here');
   const chart = await readChart(kv, hunt.chartId);
   if (chart === null) throw new ApiError('not_found', 'chart expired');
   if (hunt.start !== null) {
@@ -425,7 +447,12 @@ export const dig = async (
   }
 
   const shovelsLeft = hunt.shovels - 1;
-  await hSetTtl(kv, K.hunt(huntId), { shovels: String(shovelsLeft) }, TTL.hunt);
+  await hSetTtl(
+    kv,
+    K.hunt(huntId),
+    { shovels: String(shovelsLeft), holes: holesText([...hunt.holes, at]) },
+    TTL.hunt
+  );
   const found = digFinds(at, chart.chest);
   if (!found && shovelsLeft > 0)
     return { found: false, shovelsLeft, done: false };
@@ -465,4 +492,38 @@ export const giveUp = async (
     nowMs,
     expired(hunt, nowMs) ? 'tide' : 'gaveUp'
   );
+};
+
+/**
+ * The player's unfinished hunt on this island, if its clock still runs (HUNT-2.4): enough to
+ * reopen it where it was. Never the chest: that stays here until the hunt ends (HUNT-4.3).
+ */
+export const openHuntFor = async (
+  kv: Kv,
+  actor: Actor,
+  day: string,
+  nowMs: number
+): Promise<OpenHunt | null> => {
+  const id = await kv.hGet(K.userDay(actor.id, day), 'open');
+  if (id === undefined) return null;
+  const h = await kv.hGetAll(K.hunt(id));
+  if (h.actorId === undefined || !ownsHunt(actor, h.actorId)) return null;
+  const hunt = await loadHunt(kv, actor, id);
+  if (hunt.done || hunt.start === null || expired(hunt, nowMs)) return null;
+  const chart = await readChart(kv, hunt.chartId);
+  if (chart === null) return null;
+  return {
+    start: {
+      huntId: id,
+      at: hunt.at,
+      shovels: hunt.shovels,
+      clock: {
+        startedAt: hunt.start,
+        endsAt: hunt.start + HUNT_SECONDS * 1000,
+        now: nowMs,
+      },
+      resume: { index: hunt.index, steps: hunt.steps, holes: hunt.holes },
+    },
+    chart: await toPublic(kv, chart),
+  };
 };

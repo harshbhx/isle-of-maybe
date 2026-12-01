@@ -68,6 +68,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | hunt.steps | {n} steps |
 | hunt.miss1 | Just sand. |
 | hunt.miss2 | More sand. The map looks smug. |
+| hunt.dugHere | You already dug here. Try another spot. (HUNT-4.8: no shovel used) |
+| hunt.resynced | Lost your footing. Back on the last firm sand. (HUNT-3.5: the server refused a step) |
 | hunt.chartOpen | Chart |
 | hunt.report | Report chart |
 

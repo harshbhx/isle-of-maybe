@@ -17,7 +17,7 @@ import {
   postDay,
 } from '../testing/fixtures.ts';
 import { requireDay } from './island.ts';
-import { applySteps, dig, giveUp, startHunt } from './hunts.ts';
+import { applySteps, dig, giveUp, openHuntFor, startHunt } from './hunts.ts';
 import { hasSeen, readSeen } from './seen.ts';
 import { readStreak } from './streak.ts';
 
@@ -146,13 +146,56 @@ test('HUNT-4.3 the chest is in no response before the hunt ends', async () => {
   }
 });
 
+/** Two more tiles near the dock, each at least 2 paces from the chest, with the walk to each. */
+const twoMissSpots = async (
+  kv: FakeKv,
+  chest: Tile
+): Promise<{ spot: Tile; path: Tile[] }[]> => {
+  const { island } = await requireDay(kv, DAY);
+  const far = (t: Tile): boolean =>
+    Math.max(Math.abs(t.x - chest.x), Math.abs(t.y - chest.y)) >= 2;
+  const out: { spot: Tile; path: Tile[] }[] = [];
+  let from = island.dock;
+  for (let r = 1; r <= 4 && out.length < 2; r++)
+    for (
+      let y = island.dock.y - r;
+      y <= island.dock.y + r && out.length < 2;
+      y++
+    )
+      for (
+        let x = island.dock.x - r;
+        x <= island.dock.x + r && out.length < 2;
+        x++
+      ) {
+        const t = { x, y };
+        if (!walkable(island.terrain, x, y) || !far(t)) continue;
+        if (
+          (t.x === from.x && t.y === from.y) ||
+          out.some((o) => o.spot.x === x && o.spot.y === y)
+        )
+          continue;
+        const path = aStar(island.terrain, from, t);
+        if (path === null) continue;
+        out.push({ spot: t, path: path.slice(1) });
+        from = t;
+      }
+  assert.equal(out.length, 2);
+  return out;
+};
+
 test('HUNT-4.2 three misses end the hunt with a reveal of the chart error', async () => {
   const { kv, chest } = await setup();
   const { island } = await requireDay(kv, DAY);
   await startHunt(kv, alice, DAY, 'bobs', 'h');
+  // Three different holes: one shovel per hole (HUNT-4.8).
   await dig(kv, alice, 'h', island.dock, NOW);
-  await dig(kv, alice, 'h', island.dock, NOW);
-  const last = await dig(kv, alice, 'h', island.dock, NOW);
+  let index = 0;
+  let last: Awaited<ReturnType<typeof dig>> | null = null;
+  for (const { spot, path } of await twoMissSpots(kv, chest)) {
+    index = (await applySteps(kv, alice, 'h', index, path)).index;
+    last = await dig(kv, alice, 'h', spot, NOW);
+  }
+  assert.ok(last !== null);
   assert.equal(last.done, true);
   assert.equal(last.reveal?.found, false);
   assert.deepEqual(last.reveal?.chest, chest);
@@ -160,6 +203,50 @@ test('HUNT-4.2 three misses end the hunt with a reveal of the chart error', asyn
   assert.equal(last.reveal?.distance, 1);
   assert.equal(last.reveal?.gold, 0);
   await assert.rejects(dig(kv, alice, 'h', island.dock, NOW), ApiError);
+});
+
+test('HUNT-4.8 digging the same hole twice is refused and keeps the shovel', async () => {
+  const { kv } = await setup();
+  const { island } = await requireDay(kv, DAY);
+  await startHunt(kv, alice, DAY, 'bobs', 'h');
+  const first = await dig(kv, alice, 'h', island.dock, NOW);
+  assert.equal(first.shovelsLeft, 2);
+  await assert.rejects(
+    dig(kv, alice, 'h', island.dock, NOW),
+    (e: unknown) => e instanceof ApiError && e.code === 'conflict'
+  );
+  assert.equal(await kv.hGet(K.hunt('h'), 'shovels'), '2');
+});
+
+test('HUNT-2.4 an unfinished hunt comes back with its place, steps, shovels, holes and clock', async () => {
+  const { kv, chest, route } = await setup();
+  await startHunt(kv, alice, DAY, 'bobs', 'h', NOW);
+  const walk = route.slice(1, 3);
+  await applySteps(kv, alice, 'h', 0, walk, NOW + 10_000);
+  const here = walk[walk.length - 1];
+  assert.ok(here !== undefined);
+  await dig(kv, alice, 'h', here, NOW + 11_000);
+  const open = await openHuntFor(kv, alice, DAY, NOW + 20_000);
+  assert.ok(open !== null);
+  assert.equal(open.start.huntId, 'h');
+  assert.deepEqual(open.start.at, here);
+  assert.equal(open.start.shovels, 2);
+  assert.deepEqual(open.start.resume, { index: 2, steps: 2, holes: [here] });
+  assert.deepEqual(open.start.clock, {
+    startedAt: NOW,
+    endsAt: NOW + HUNT_SECONDS * 1000,
+    now: NOW + 20_000,
+  });
+  assert.equal(open.chart.id, 'bobs');
+  assert.equal(has(open, chest), false);
+  // Someone else never sees it; it's gone once the clock runs out or the hunt ends.
+  assert.equal(await openHuntFor(kv, bob, DAY, NOW + 20_000), null);
+  assert.equal(
+    await openHuntFor(kv, alice, DAY, NOW + HUNT_SECONDS * 1000 + 1),
+    null
+  );
+  await giveUp(kv, alice, 'h', NOW + 30_000);
+  assert.equal(await openHuntFor(kv, alice, DAY, NOW + 31_000), null);
 });
 
 test('HUNT-4.4 / HUNT-4.5 a find pays the finder and the author once, and updates stats', async () => {

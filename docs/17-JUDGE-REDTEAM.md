@@ -184,3 +184,17 @@ Red team ran the desktop play-through at 1440 × 900 on the keyboard, axe-core o
 | J39 | On a day with one well-tried chart (14 tried, 9 found), the Hall crowned it the Golden Map and also named it the Cursed Map, in the same card | The Cursed Map is never one of the day's top 3; with no other candidate there is none | COM-4.4 |
 
 Checked and fine: with no hunts left the splash says "See your day" and the game opens on the result, which offers "Bury your chest" if you haven't; the desktop console shows no errors or warnings apart from the software renderer's GPU notes.
+
+## Pass 9: full attack (1 Dec)
+
+Red team attacked the server and the client of the preview build. The server battery is now `tools/qa/attack_api.py`. It covers teleports, diagonal and sea steps, step replays and gaps, digs away from where you stand, someone else's hunt id, parallel digs and parallel starts, a fourth hunt, rating twice or without hunting, bad bury tiles, oversized and unknown chart pieces, free text, malformed and 2 MB bodies, prototype keys, logged-out writes, challenge links to your own chart, report and share spam, the tide clock, and the rate limit. It also scans every response before the reveal for the chest and author ids. The server held on all of it; the bugs were in the client. Blue team fixed them in the red-pass9 PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J40 | Closing or reloading the game mid-hunt cost the hunt, and that chart could not be picked again | The server remembers your open hunt; the game reopens straight into it with the same position, steps, shovels, holes, fog and clock | HUNT-2.4 (new) |
+| J41 | Run while the 3D island was still loading, and the 2D walker and the 3D drive reported steps from different tiles: a diagonal step the server refused (2 of 3 runs) | 3D takes over once the walker stops, from the live tile | HUNT-3.6 (new) |
+| J42 | After one refused step batch, the client never sent another step for the rest of the hunt (the queue's promise chain stayed rejected), so every later dig failed | A failed batch no longer blocks the queue; a refused one snaps you back to the last tile the server accepted, with "Lost your footing. Back on the last firm sand." | HUNT-3.5 (new) |
+| J43 | Six taps on Dig in one frame spent all three shovels in one hole | One dig at a time, and a hole you already dug is refused on the client and the server without using a shovel | HUNT-4.8 (new) |
+| J44 | Four taps on Follow this chart in one frame sent four starts (three 403s in the console) | One start per tap | UI-6 (zero console errors) |
+
+Checked and fine: the chart's depth on Pick is public by design (the depth dots), not a position; a ghost ping with someone else's hunt id does nothing; an extra field on a chart piece is dropped because pieces are rebuilt field by field; logged-out players can try a hunt but can't bury, chart, rate, report or share. After the fixes: 58 of 58 attacks fail, the attack loop (mashing, 24 s of running ×3, reload, a forced refusal) runs clean, the phone walkthrough has no console errors, and axe finds 0 violations on all twelve screens.
