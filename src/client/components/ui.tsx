@@ -215,7 +215,7 @@ export const Tabs = <K extends string>({
 }) => (
   <div
     role="tablist"
-    className="flex gap-1 overflow-x-auto rounded-[6px] bg-lagoon-2 p-1"
+    className="flex flex-wrap gap-1 rounded-[6px] bg-lagoon-2 p-1"
   >
     {tabs.map((t) => (
       <button
