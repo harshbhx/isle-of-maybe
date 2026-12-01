@@ -76,6 +76,9 @@ export const Hunt = ({ start, chart }: Props) => {
   const { island } = app;
   const r = revealRadius(island.modifier);
   const [at, setAt] = useState<Tile>(start.at);
+  // The live position: a dig reads this after flushing, because the explorer can ease one more
+  // tile after the key is released, after the render that built the dig handler (HUNT-4.1).
+  const atRef = useRef<Tile>(start.at);
   const [seen, setSeen] = useState(() => reveal(emptyMask(), [start.at], r));
   const [prints, setPrints] = useState<Footprint[]>([]);
   const [holes, setHoles] = useState<Tile[]>([]);
@@ -166,6 +169,7 @@ export const Hunt = ({ start, chart }: Props) => {
       setSteps((n) => n + 1);
       setSeen((m) => reveal(m, [t], r));
       setPrints((p) => [...p.slice(-120), { ...t, t: performance.now() }]);
+      atRef.current = t;
       setAt(t);
     },
     [r]
@@ -349,7 +353,10 @@ export const Hunt = ({ start, chart }: Props) => {
     setError(null);
     try {
       await flushAll();
-      if (tideRef.current > 0 && flooded(coast, at, tideRef.current)) {
+      if (
+        tideRef.current > 0 &&
+        flooded(coast, atRef.current, tideRef.current)
+      ) {
         setBusy(false);
         toast(copy.hunt.tideCovered);
         return;
@@ -360,13 +367,16 @@ export const Hunt = ({ start, chart }: Props) => {
         window.setTimeout(ok, reducedMotion() ? 0 : 1100)
       );
       h3d?.pose(null);
+      // Any step taken while the shovel swung must reach the server before the dig does.
+      await flushAll();
+      const spot = atRef.current;
       if (!reducedMotion())
-        setPuffs((p) => [...p.slice(-3), { at, t: performance.now() }]);
+        setPuffs((p) => [...p.slice(-3), { at: spot, t: performance.now() }]);
       const res = await post<DigResponse>('/hunt/dig', {
         huntId: start.huntId,
-        at,
+        at: spot,
       });
-      const nextHoles = [...holes, at];
+      const nextHoles = [...holes, spot];
       setHoles(nextHoles);
       setShovels(res.shovelsLeft);
       if (res.done && res.reveal !== undefined)
