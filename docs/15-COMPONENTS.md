@@ -8,7 +8,7 @@ The component kit for the client. It maps the design (`03-DESIGN.md`) and the wi
 ## Kit (`src/client/components/ui.tsx`)
 | Component | Use | Wireframe |
 |---|---|---|
-| `Button` | `gold` = the one primary action per screen; `ink` = secondary; `quiet` = text link; `danger` = report. 48 px tall minimum. | all |
+| `Button` | `gold` = the one primary action per screen; `ink` = secondary on parchment; `light` = secondary on the lagoon, outside a card; `quiet` = text link; `danger` = report. 48 px tall minimum. | all |
 | `Card` | Parchment panel, optional torn top. | W2, W3, W9 |
 | `Title` | Display face, 26 px. | all |
 | `Banner` | Night or parchment strip for modifiers, old-day links and empty states; becomes a button when it has `onClick`. | W1, W12 |

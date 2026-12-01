@@ -147,10 +147,7 @@ export const Result = () => {
         )}
         {u.huntsLeft > 0 ? (
           <Button
-            kind={u.buried || !u.loggedIn ? 'gold' : 'ink'}
-            className={
-              u.buried || !u.loggedIn ? '' : 'border-seafoam/50 text-foam'
-            }
+            kind={u.buried || !u.loggedIn ? 'gold' : 'light'}
             onClick={() => app.go({ k: 'pick' })}
           >
             {fmt(copy.result.again, { n: u.huntsLeft })}
@@ -163,25 +160,17 @@ export const Result = () => {
         <div className="grid grid-cols-2 gap-2">
           {u.chartId !== null && (
             <>
-              <Button
-                kind="ink"
-                className="border-seafoam/50 text-foam"
-                onClick={() => setSharing(true)}
-              >
+              <Button kind="light" onClick={() => setSharing(true)}>
                 {copy.result.share}
               </Button>
-              <Button
-                kind="ink"
-                className="border-seafoam/50 text-foam"
-                onClick={challenge}
-              >
+              <Button kind="light" onClick={challenge}>
                 {copy.result.challenge}
               </Button>
             </>
           )}
           <Button
-            kind="ink"
-            className="col-span-2 border-seafoam/50 text-foam"
+            kind="light"
+            className="col-span-2"
             onClick={() => app.go({ k: 'boards' })}
           >
             {copy.result.boards}

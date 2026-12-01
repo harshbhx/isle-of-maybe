@@ -643,16 +643,16 @@ export const Hunt = ({ start, chart }: Props) => {
           </Button>
           <div className="ml-auto flex gap-1">
             <Button
-              kind="ink"
-              className="w-12 border-seafoam/50 px-0 text-foam"
+              kind="light"
+              className="w-12 px-0"
               label={copy.hunt.zoomOut}
               onClick={() => setZoom((z) => Math.max(0, z - 0.5))}
             >
               −
             </Button>
             <Button
-              kind="ink"
-              className="w-12 border-seafoam/50 px-0 text-foam"
+              kind="light"
+              className="w-12 px-0"
               label={copy.hunt.zoomIn}
               onClick={() => setZoom((z) => Math.min(2, z + 0.5))}
             >
