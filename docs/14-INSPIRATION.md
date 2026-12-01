@@ -66,3 +66,22 @@ The Reddit × Phaser "Games with a Hook" hackathon (summer 2026) drew 700+ games
 | Facebook Instant Games best practices | Players should do something meaningful within 3–5 seconds; teach through play, not text | Already: Practice Cove is one tap away and teaches by doing |
 | Cascade, Trapline, Delta-V (Reddit hackathon entries with ghosts) | Every run becomes something the next player sees; when someone beats you, they become the ghost | Already: live ghosts and worn paths. New: your own walked trail on the reveal (HUNT-4.6), so a miss tells its story |
 | Cattack! interview (Games with a Hook winner) | "Every retention hook worked better shown than explained" | The leaderboards now say in one line what each board ranks, under a visible title, with a podium |
+
+## Round 5 (1 Dec): every past Reddit hackathon, checked against Isle of Maybe
+
+We went back through each Reddit developer hackathon we could find (Hack Reddit 2025, Fun & Games with Devvit Web, the Kiro Community Games Challenge, the Daily Games Hackathon 2026 and Games with a Hook 2026) and their winners' write-ups. Our judging criteria (Delightful UX, Polish, Reddit-y, Daily Content) are the same family as theirs.
+
+| What the briefs and winners show | Where it comes from | Isle of Maybe |
+|---|---|---|
+| "The best games get people talking and sharing in the comments" | Daily Games Hackathon brief | **New:** a shared chart's comment opens with your result for the day (COM-2.9), so the replies under the sticky read as a scoreboard as well as a map gallery. The island-naming replies and the crew goal already live in the comments |
+| Judges should understand everything by playing one example post; the app should be as close to publishable as possible | Daily Games rules; Kiro challenge ("custom splash, responsive design") | Practice Cove, a custom splash per biome, 360 px to desktop. The checklist in `09-SUBMISSION.md` links one example post from the public subreddit |
+| A level builder for players drove the biggest winner's growth after the event, alongside mobile-first design, launching early and cosmetics | Chook, then Honk (Hack Reddit 2025) | Charts are the level builder; the hat shows your flair rank; the community is seeded from 5 Dec |
+| Player-made content wins categories: one person makes, many play | Oneline (UGC prize), Tile Slide, Grudgeball | Every chart is a puzzle for strangers; the Dispatch and salvage gold give mapmakers a reason to come back |
+| Daily freshness, by content and not just by date | Hexaword (daily prize), Hearthvale, Cattack! | A new seeded island, biome and weekday twist every day; the feed never repeats an island |
+| What Reddit said it doesn't want: obvious AI slop, games about Reddit itself (karma, Snoo), a fishing game for "hook" | Games with a Hook brief | No AI anywhere at runtime, no Snoo or karma, original glyphs |
+| The splash in Devvit Web is a light page, and the game proper opens expanded | r/Devvit discussion of OneLineGame's splash | Hard rule 2: inline is a splash only; it shows live numbers and one button |
+
+**Still open, and for Harsh to decide** (they change what a judge sees first, so they are not ours to change alone):
+- The post title is "Isle of Maybe · Day N — Island". A title that says what to do (for example "Day N: find a stranger's chest on Island") could do more in the feed.
+- Seeding: winners that grew had real players on day one. Testers posting 5 or more charts a day from 7 Dec matters more than any feature left.
+
