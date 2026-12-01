@@ -55,6 +55,7 @@ import {
   toPublic,
   usedCharts,
   usedField,
+  type StoredChart,
 } from './charts.ts';
 import { requireDay } from './island.ts';
 import { addSeen } from './seen.ts';
@@ -86,6 +87,24 @@ type Hunt = {
   trail: string | undefined;
   /** Holes dug so far, oldest first (HUNT-2.4, HUNT-4.8). */
   holes: Tile[];
+  /** The chart as it was at the start, for when it is removed mid-hunt (HUNT-4.9). */
+  snap: string | undefined;
+};
+
+/**
+ * The hunt's chart: the live one, or the snapshot taken at the start if it was deleted or removed
+ * since (HUNT-4.9). `live` is false then, so nothing writes the removed chart's stats back.
+ */
+const huntChart = async (
+  kv: Kv,
+  hunt: Hunt
+): Promise<{ chart: StoredChart; live: boolean }> => {
+  const chart = await readChart(kv, hunt.chartId);
+  if (chart !== null) return { chart, live: true };
+  if (hunt.snap === undefined) throw new ApiError('not_found', 'chart expired');
+  // Written by startHunt from a StoredChart, so it parses back to one.
+  const snap: StoredChart = JSON.parse(hunt.snap);
+  return { chart: snap, live: false };
 };
 
 /** Holes are stored as "x,y;x,y": a handful of tiles at most (3 shovels). */
@@ -122,6 +141,7 @@ const loadHunt = async (kv: Kv, actor: Actor, id: string): Promise<Hunt> => {
     minT: num(h.minT),
     trail: h.trail,
     holes: parseHoles(h.holes),
+    snap: h.snap,
   };
 };
 
@@ -193,6 +213,8 @@ export const startHunt = async (
       index: '0',
       done: '0',
       minT: '0',
+      // The chart as it is now: the hunt can still end if it is removed meanwhile (HUNT-4.9).
+      snap: JSON.stringify(chart),
       ...(nowMs === undefined ? {} : { start: String(nowMs) }),
     },
     TTL.hunt
@@ -308,8 +330,7 @@ const endHunt = async (
     throw new ApiError('conflict', 'hunt is ending');
   }
   const { island } = await requireDay(kv, hunt.day);
-  const chart = await readChart(kv, hunt.chartId);
-  if (chart === null) throw new ApiError('not_found', 'chart expired');
+  const { chart, live } = await huntChart(kv, hunt);
   const x = chartX(chart.pieces);
   const gold = found
     ? finderGold(
@@ -324,10 +345,13 @@ const endHunt = async (
   if (hunt.trail !== undefined)
     await recordTrail(kv, hunt.day, seenFromHex(hunt.trail));
 
-  // Chart stats and rankings (HUNT-4.4, HUNT-4.5).
-  await hIncrTtl(kv, K.chartStats(chart.id), 'attempts', 1, TTL.chart);
-  if (found) await hIncrTtl(kv, K.chartStats(chart.id), 'finds', 1, TTL.chart);
-  if (!chart.captain) {
+  // Chart stats and rankings (HUNT-4.4, HUNT-4.5). A removed chart stays removed (HUNT-4.9).
+  if (live) {
+    await hIncrTtl(kv, K.chartStats(chart.id), 'attempts', 1, TTL.chart);
+    if (found)
+      await hIncrTtl(kv, K.chartStats(chart.id), 'finds', 1, TTL.chart);
+  }
+  if (live && !chart.captain) {
     await kv.zAdd(K.chartsTrust(hunt.day), {
       member: chart.id,
       score: trustScore(await readStats(kv, chart.id)),
@@ -374,7 +398,7 @@ const endHunt = async (
       );
     }
   }
-  if (found && !chart.captain) {
+  if (live && found && !chart.captain) {
     const pay = salvage(chart.depth);
     const finds = await hIncrTtl(
       kv,
@@ -446,8 +470,7 @@ export const dig = async (
   // Digging the same hole twice can't change the answer: keep the shovel (HUNT-4.8).
   if (hunt.holes.some((h) => h.x === at.x && h.y === at.y))
     throw new ApiError('conflict', 'you already dug here');
-  const chart = await readChart(kv, hunt.chartId);
-  if (chart === null) throw new ApiError('not_found', 'chart expired');
+  const { chart } = await huntChart(kv, hunt);
   if (hunt.start !== null) {
     const { island } = await requireDay(kv, hunt.day);
     // Keep the shovel: the player can step back up the beach and dig again (ADV-1.5).
@@ -523,7 +546,7 @@ export const openHuntFor = async (
   if (h.actorId === undefined || !ownsHunt(actor, h.actorId)) return null;
   const hunt = await loadHunt(kv, actor, id);
   if (hunt.start === null) return null;
-  const chart = await readChart(kv, hunt.chartId);
+  const { chart } = await huntChart(kv, hunt).catch(() => ({ chart: null }));
   if (chart === null) return null;
   if (hunt.done || expired(hunt, nowMs)) {
     const stored = hunt.done ? await kv.hGet(K.hunt(id), 'reveal') : undefined;

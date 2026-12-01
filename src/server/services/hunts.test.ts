@@ -18,6 +18,7 @@ import {
 } from '../testing/fixtures.ts';
 import { requireDay } from './island.ts';
 import { applySteps, dig, giveUp, openHuntFor, startHunt } from './hunts.ts';
+import { deleteChart } from './reports.ts';
 import { hasSeen, readSeen } from './seen.ts';
 import { readStreak } from './streak.ts';
 
@@ -463,4 +464,24 @@ test('ADV-6.4 worn paths count each hunt once per tile, show from 3 hunts, and s
     await wearFor(kv, DAY, NOW + 9 * WEAR_REBUILD_MS)
   );
   for (const who of hunters) assert.equal(body.includes(who.id), false);
+});
+
+test('HUNT-4.9 a hunt carries on and ends when its chart is removed mid-hunt', async () => {
+  const { kv, chest, route } = await setup();
+  await startHunt(kv, alice, DAY, 'bobs', 'h', NOW);
+  await applySteps(kv, alice, 'h', 0, route.slice(1, 2), NOW + 5_000);
+  await deleteChart(kv, 'bobs');
+  // Resume still works from the snapshot, without the chest.
+  const open = await openHuntFor(kv, alice, DAY, NOW + 10_000);
+  assert.ok(open !== null && open.k === 'live');
+  assert.equal(has(open, chest), false);
+  const here = route[1];
+  assert.ok(here !== undefined);
+  const d = await dig(kv, alice, 'h', here, NOW + 11_000);
+  assert.equal(d.shovelsLeft, 2);
+  const r = await giveUp(kv, alice, 'h', NOW + 12_000);
+  assert.deepEqual(r.chest, chest);
+  // The removed chart stays removed: no stats or ranking written back.
+  assert.deepEqual(await kv.hGetAll(K.chartStats('bobs')), {});
+  assert.equal(await kv.zScore(K.chartsTrust(DAY), 'bobs'), undefined);
 });
