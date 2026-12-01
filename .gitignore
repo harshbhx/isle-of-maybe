@@ -6,3 +6,6 @@ atlas.html
 __pycache__/
 *.pyc
 package-lock.json
+
+# Wrangler local dev state
+.wrangler/

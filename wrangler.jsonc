@@ -1,13 +1,20 @@
 {
-  // The website (SHIP-9): the plain files in site/, served by Cloudflare as static assets.
+  // The website (SHIP-9): the plain files in site/, served by Cloudflare as static assets, plus a
+  // small Worker for the live /today.svg and /today.json (SHIP-9.7).
   // Deploy with: npm run site && npx wrangler deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "isle-of-maybe",
   "compatibility_date": "2026-11-27",
+  "main": "tools/site/worker.ts",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only these two paths reach the Worker; every file in site/ is served first, as before.
+    "run_worker_first": ["/today.svg", "/today.json"]
   },
+  // The card embeds the site's own fonts.
+  "rules": [{ "type": "Data", "globs": ["**/*.woff2"], "fallthrough": false }],
   "routes": [
     { "pattern": "isle-of-maybe.dualmindlab.tech", "custom_domain": true }
   ]
