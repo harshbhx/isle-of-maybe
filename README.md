@@ -28,6 +28,14 @@ It runs inside a Reddit post, and it was made for Reddit's Game of the Day Hacka
   </tr>
 </table>
 
+## Today's island, live
+
+<p align="center"><a href="https://isle-of-maybe.dualmindlab.tech/atlas"><img src="https://isle-of-maybe.dualmindlab.tech/today.svg" width="100%" alt="Today's Isle of Maybe island: its coastline as an inked chart, with the day number and biome"></a></p>
+
+This card isn't a screenshot. The website's Worker draws it from the date with the game's own generator, so it changes by itself at 00:00 UTC. It shows the coastline only, never landmarks. Every island so far is in the [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas), and the same facts are at [`/today.json`](https://isle-of-maybe.dualmindlab.tech/today.json).
+
+**Spin an island right here on GitHub.** The [`islands/`](islands/) folder holds six showcase islands, one per biome. Each is a 3D model you can rotate ([tropical](islands/tropical.stl), [volcanic](islands/volcanic.stl), [frost](islands/frost.stl)) and a map charted at Null Island ([autumn](islands/autumn.geojson), [coral](islands/coral.geojson), [mangrove](islands/mangrove.geojson)). Their seeds are never a real day's, so they can't help a hunt.
+
 ## How a day goes
 
 <p align="center"><img src="docs/assets/readme/day.png" width="100%" alt="A dotted treasure path through seven stops: a new island at 00:00 UTC, pick a map, hunt for 150 seconds with 3 shovels, the reveal, bury yours, chart it, and tomorrow's Dispatch"></p>

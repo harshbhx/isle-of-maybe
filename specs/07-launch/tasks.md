@@ -20,5 +20,5 @@
 - [x] T108 (#206) Privacy policy, terms and support — SHIP-7.1 – SHIP-7.3
 - [x] T110 (#216) Brand kit in brand/ — SHIP-8.1, SHIP-8.2
 - [x] T111 (#217) Website for Cloudflare — SHIP-9.1 – SHIP-9.4
-- [ ] T112 Atlas page, live today card and machine-readable site — SHIP-9.6 – SHIP-9.8
-- [ ] T113 Showcase islands in 3D and on a map, repo metadata — SHIP-10.1, SHIP-10.2
+- [x] T112 Atlas page, live today card and machine-readable site — SHIP-9.6 – SHIP-9.8
+- [x] T113 Showcase islands in 3D and on a map, repo metadata — SHIP-10.1, SHIP-10.2

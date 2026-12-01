@@ -1,6 +1,6 @@
 # The website (SHIP-9)
 
-The website is plain files in `site/`: Home, How to play, Press, Privacy, Terms and a 404 page. Cloudflare serves them as they are, with no build step (D35). Nothing on it loads from anywhere else: the fonts, images and clips are all in the folder, and `site/_headers` tells browsers to refuse anything else.
+The website is plain files in `site/`: Home, the Atlas, How to play, Press, Privacy, Terms, a 404 page and `llms.txt`. Cloudflare serves them as they are, with no build step (D35). Nothing on it loads from anywhere else: the fonts, images and clips are all in the folder, and `site/_headers` tells browsers to refuse anything else.
 
 ## Where it lives
 
@@ -10,6 +10,12 @@ The website is plain files in `site/`: Home, How to play, Press, Privacy, Terms 
 - **Fallback address:** `isle-of-maybe.<account>.workers.dev`, if enabled for the account.
 - The default address is `SITE_URL` in `tools/site/build.mjs`.
 - **Known console noise:** the `dualmindlab.tech` zone injects Cloudflare Zaraz (Google Analytics) and bot-detection scripts into every subdomain. The site's Content Security Policy blocks their requests, so nothing is sent, but the browser console shows the blocked calls. Turning Zaraz off for this hostname is a zone setting in the Cloudflare dashboard.
+
+## The live endpoints (SHIP-9.7)
+
+The Worker also answers two paths, and nothing else: `/today.svg` (an inked card of today's island, used by the README) and `/today.json`. They're computed from the date with the game's shared generator, coastline only, cached for at most 10 minutes. `wrangler.jsonc` sends only these two paths to the Worker (`run_worker_first`); every file in `site/` is served first, as before. The code is `tools/site/worker.ts` and `tools/site/island-facts.ts`.
+
+**After merging, deploy once:** `npm run site && npx wrangler deploy`. Until then the README's live card shows as a broken image. Check it with `curl -I https://isle-of-maybe.dualmindlab.tech/today.svg` (expect `200` and `image/svg+xml`). Note: a Pages project connected from Git (below) serves files only; the live card needs the Worker.
 
 ## Connect it to Cloudflare from Git instead (about 5 minutes, works on a phone)
 

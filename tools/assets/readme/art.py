@@ -104,7 +104,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, body, w, h in [('hero', HERO, 1280, 600), ('day', day(), 1280, 470), ('server', server(), 1280, 480)]:
+        # GitHub's social preview is 1280 x 640 (SHIP-10.2): the hero with 40 px more sea.
+        social = HERO.replace('height:640px; object-fit', 'height:700px; object-fit').replace('height:600px', 'height:640px').replace('top:84px', 'top:104px').replace('top:150px', 'top:170px')
+        for name, body, w, h in [('hero', HERO, 1280, 600), ('social-preview', social, 1280, 640), ('day', day(), 1280, 470), ('server', server(), 1280, 480)]:
             pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2)
             html = f'{OUT}/_{name}.html'
             with open(html, 'w') as f:
