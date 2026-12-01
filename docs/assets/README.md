@@ -47,3 +47,11 @@ node --experimental-strip-types tools/assets/make-art.ts && python3 tools/assets
 - **Content:** Charts use only a fixed set of stamps, a snapped path, one X and one optional phrase from a fixed list. No free text or drawing. Player content expires after 30 days.
 
 Harsh: upload the icon, featuring and tile images in the app's catalog settings once the app is on the Developer Platform (Phase 0, #3). The sizes there may differ; if so, rerun the tools with new sizes in `make-art.ts`.
+
+## Devpost GIF series and README art (1 Dec)
+
+- `devpost/00-open.gif` to `devpost/07-living.gif` and `devpost/08-outro.png`: "the ship's log", an opener, seven entries (the six steps of a day, then the Reddit-native side) and an end card. 900 × 600, each under 5 MB. Made by `tools/assets/gifs/pages.py` (the pages) and `tools/assets/gifs/make.py` (footage into GIFs). Gallery order and captions: [`docs/devpost/STORY.md`](../devpost/STORY.md).
+- `readme/hero.jpg`, `readme/day.png`, `readme/server.png`: the README's hero (the inked chart over the real island), the day as a dotted treasure path, and how the server decides. Made by `tools/assets/readme/art.py`.
+- `readme/walk.gif`, `readme/find.gif`, `readme/chart.gif`: the README's three square loops, made by `tools/assets/readme/loops.sh`.
+
+The footage comes from the film harness in `tools/assets/film` (captured frame-exact from the current build).
