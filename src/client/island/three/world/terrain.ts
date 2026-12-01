@@ -1,7 +1,12 @@
 // The sculpted ground mesh (ADV-4.1): one smooth surface over the island and the sea floor,
 // coloured by what each spot is (wet and dry sand, grass, jungle floor, cliff rock) and by slope,
 // in the day's biome palette (ADV-10.2).
-import { BufferAttribute, BufferGeometry, Color } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  MeshLambertMaterial,
+} from 'three';
 import { hash32 } from '../../../../shared/rng.ts';
 import { toTile } from '../../../../shared/relief.ts';
 import { tileKind } from '../../../../shared/relief.ts';
@@ -107,4 +112,39 @@ export const buildTerrainGeometry = (
   g.computeVertexNormals();
   g.computeBoundingSphere();
   return g;
+};
+
+/**
+ * The ground's material: vertex colours plus a faint two-scale grain in world space, so close up
+ * the ground reads as earth and sand instead of a smooth smear. Costs one noise lookup per pixel
+ * and no textures.
+ */
+export const createGroundMaterial = (): MeshLambertMaterial => {
+  const m = new MeshLambertMaterial({ vertexColors: true });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vGround;')
+      .replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\nvGround = (modelMatrix * vec4(transformed, 1.0)).xz;'
+      );
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        varying vec2 vGround;
+        float gHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 15731.743); }
+        float gNoise(vec2 p) {
+          vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(gHash(i), gHash(i + vec2(1.0, 0.0)), f.x), mix(gHash(i + vec2(0.0, 1.0)), gHash(i + vec2(1.0, 1.0)), f.x), f.y);
+        }`
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        float grain = gNoise(vGround * 2.1) * 0.55 + gNoise(vGround * 7.3) * 0.3 + gHash(floor(vGround * 22.0)) * 0.15;
+        diffuseColor.rgb *= 0.88 + 0.22 * grain;`
+      );
+  };
+  return m;
 };

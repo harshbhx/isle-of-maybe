@@ -70,7 +70,7 @@ import {
 } from './world/cinematic.ts';
 import { createSea, type Sea } from './world/sea.ts';
 import { createSky, skyLook } from './world/sky.ts';
-import { buildTerrainGeometry } from './world/terrain.ts';
+import { buildTerrainGeometry, createGroundMaterial } from './world/terrain.ts';
 import { createWeather, type Weather } from './world/weather.ts';
 import {
   createFootfalls,
@@ -781,7 +781,7 @@ export const createIsland3D = (
 
     terrain = new Mesh(
       buildTerrainGeometry(next, h, biome.ground),
-      new MeshLambertMaterial({ vertexColors: true })
+      createGroundMaterial()
     );
     terrain.receiveShadow = true;
     terrain.castShadow = true;
