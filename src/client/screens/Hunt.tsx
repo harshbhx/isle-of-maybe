@@ -493,7 +493,9 @@ export const Hunt = ({ start, chart }: Props) => {
         )}
       </span>
       {!chart.captain && (
-        <Button kind="danger" onClick={() => void report()}>
+        // Still a button on every chart (COM-1.1), but quiet: in red it was the loudest thing
+        // beside the map a player is trying to read.
+        <Button kind="quiet" className="text-sm" onClick={() => void report()}>
           {copy.hunt.report}
         </Button>
       )}
@@ -591,7 +593,8 @@ export const Hunt = ({ start, chart }: Props) => {
           <div className="absolute left-2 right-28 top-2 flex flex-col gap-2 sm:right-36 lg:right-2">
             {/* One hint at a time (UI-4.4): walking retires the walk hint, then digging is next. */}
             {walked ? (
-              <Hint k="dig" />
+              // "You have 3 shovels" is wrong after the first dig, so the hint retires then.
+              holes.length === 0 && <Hint k="dig" />
             ) : (
               <Hint k={h3d !== null ? 'roam' : 'hunt'} />
             )}

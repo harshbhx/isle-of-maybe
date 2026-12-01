@@ -40,7 +40,9 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 |---|---|
 | hint.pick | Strangers drew these from memory. Pick one. |
 | hint.hunt | Tap the island to walk. Open the chart any time. |
-| hint.dig | You have 3 shovels. Dig where the X says. |
+| hint.roam | Walk with W A S D or the arrow keys. Hold Shift to run. The tide is coming in. (keyboards) |
+| hint.roamTouch | Drag on the left to walk. Push to the edge to run. The tide is coming in. (touch screens) |
+| hint.dig | You have 3 shovels. Dig where the X says. Retires after the first dig. |
 | hint.bury | You can only bury where you've been. Deeper pays more. |
 | hint.chart | Now draw the way. From memory. |
 

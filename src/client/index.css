@@ -102,9 +102,12 @@
   button:disabled {
     cursor: not-allowed;
   }
+  /* Two tones so focus shows everywhere (UI-6.1): a sun ring against the lagoon, an ink ring
+     around it against parchment and gold buttons, where sun alone vanished. */
   :focus-visible {
-    outline: 3px solid var(--color-sun);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-sun);
   }
   .tabular {
     font-variant-numeric: tabular-nums;

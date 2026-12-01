@@ -35,8 +35,27 @@ export const Teaser = ({
   }, []);
   return (
     <div className="flex items-center gap-3">
+      {/* Inked like an unmapped chart, not a solid blob: the coast, a wash, and a question. */}
       <svg viewBox="0 0 400 400" className="h-16 w-16 shrink-0" aria-hidden>
-        <path d={d} fill="#2B1D12" fillRule="evenodd" opacity="0.85" />
+        <path
+          d={d}
+          fill="#2B1D12"
+          fillOpacity="0.12"
+          fillRule="evenodd"
+          stroke="#2B1D12"
+          strokeWidth="14"
+          strokeLinejoin="round"
+        />
+        <text
+          x="200"
+          y="252"
+          textAnchor="middle"
+          fontSize="150"
+          className="font-display"
+          fill="#2B1D12"
+        >
+          ?
+        </text>
       </svg>
       <p className="text-sm">
         <span className="font-display block text-[18px]">

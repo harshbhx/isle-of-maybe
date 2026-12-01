@@ -115,9 +115,6 @@ export const Result = () => {
             {fmt(copy.result.total, { n: u.gold.toLocaleString() })}
           </span>
         </p>
-        {u.chartId !== null && (
-          <DeleteChart chartId={u.chartId} className="self-start px-0" />
-        )}
         {chest !== null && chest.attempts > 0 && (
           <p className="font-bold">
             {fmt(copy.result.live, { n: chest.attempts })}
@@ -128,6 +125,10 @@ export const Result = () => {
         </p>
         <CrewGoal found={counts.found} target={init.goal} />
         <Teaser seed={init.tomorrow.seed} modifier={init.tomorrow.modifier} />
+        {/* Last and quiet: removing your chart is always there, never the first thing you see. */}
+        {u.chartId !== null && (
+          <DeleteChart chartId={u.chartId} className="self-end" />
+        )}
       </Card>
       <div className="flex flex-col gap-2">
         {u.buried && u.chartId === null && chest !== null && (
@@ -160,10 +161,14 @@ export const Result = () => {
         <div className="grid grid-cols-2 gap-2">
           {u.chartId !== null && (
             <>
-              <Button kind="light" onClick={() => setSharing(true)}>
+              <Button
+                kind="light"
+                className="px-3!"
+                onClick={() => setSharing(true)}
+              >
                 {copy.result.share}
               </Button>
-              <Button kind="light" onClick={challenge}>
+              <Button kind="light" className="px-3!" onClick={challenge}>
                 {copy.result.challenge}
               </Button>
             </>
