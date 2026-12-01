@@ -24,6 +24,14 @@ Paste-ready text for the Devpost project page (project 1323868). It is written a
 
 **Built with:** devvit, devvit-web, react, typescript, three.js, webgl, hono, redis, canvas, svg, vite, tailwindcss
 
+**Try it out links** (Devpost shows these as buttons): r/IsleOfMaybe (`https://www.reddit.com/r/IsleOfMaybe/`), the website (`https://isle-of-maybe.dualmindlab.tech`), the Atlas (`https://isle-of-maybe.dualmindlab.tech/atlas`) and the source (`https://github.com/harshbhx/isle-of-maybe`).
+
+**Devpost Updates (the project page's Updates tab; few entries use it, and judges see it):** post one short update a day during judging, for example:
+
+- _Day 1 is live._ "The first island, a tropical isle, sets sail at 00:00 UTC. Today's coastline, drawn live by the website: https://isle-of-maybe.dualmindlab.tech/today.svg"
+- _Day 2._ "Real numbers from yesterday: N sailors, N charts, N chests found. The Atlas now has two islands: https://isle-of-maybe.dualmindlab.tech/atlas"
+- _Spin an island._ "Six showcase islands are on GitHub as 3D models you can rotate and maps charted at Null Island: https://github.com/harshbhx/isle-of-maybe/tree/main/islands"
+
 Before submitting, fill **Accomplishments** with the real numbers from the mod menu's Stats (players, charts, finds, find rate), and check every link below still opens.
 
 ---
@@ -31,6 +39,10 @@ Before submitting, fill **Accomplishments** with the real numbers from the mod m
 ## Story
 
 ![Isle of Maybe: a new island every day](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/00-open.gif)
+
+**Today's island, live** (this card redraws itself every day at 00:00 UTC):
+
+![Today's island, drawn live by the website](https://isle-of-maybe.dualmindlab.tech/today.svg)
 
 ## Inspiration
 
@@ -97,6 +109,7 @@ Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost an
 - **The server decides:** it re-walks every step on its own clock, enforcing how fast you could really have moved and whether the tide had already covered that sand. The chest's location never reaches your device until the hunt ends.
 - **A world built in code:** three.js, with no downloaded models. A sculpted height field, a wave shader that reads the real water depth for foam and colour, instanced swaying plants and an animated explorer. It loads only in the game, with a Canvas 2D fallback for phones without WebGL and quality that steps itself down below 40 fps.
 - **Charts are data, not drawings:** fixed stamps, a snapped path and one X. That keeps them safe to show strangers and lets the game grade them. There's no free text anywhere, and even the share image is drawn on the server.
+- **Open island:** the website draws today's island live and keeps an [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas) of every island so far, coastlines only. On GitHub you can [spin six showcase islands in 3D and see them on a map](https://github.com/harshbhx/isle-of-maybe/tree/main/islands), from seeds that are never a real day's.
 - **Spec-driven:** 227 numbered requirements, and every change went spec, then issue, then pull request.
 
 ## Challenges we ran into

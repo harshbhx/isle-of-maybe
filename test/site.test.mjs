@@ -139,3 +139,15 @@ test('SHIP-9.5 the at-a-glance numbers are stated in the policy text itself', ()
   assert.equal(STATS.privacy.length, 4);
   assert.equal(STATS.terms.length, 4);
 });
+
+test('SHIP-9.8 the site describes the game to machines', () => {
+  const home = readFileSync(join(SITE, 'index.html'), 'utf8');
+  const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(home);
+  assert.ok(ld, 'home page has JSON-LD');
+  const data = JSON.parse(ld[1]);
+  assert.equal(data['@type'], 'VideoGame');
+  assert.equal(data.name, 'Isle of Maybe');
+  const llms = readFileSync(join(SITE, 'llms.txt'), 'utf8');
+  assert.match(llms, /^# Isle of Maybe/);
+  assert.match(readFileSync(join(SITE, 'sitemap.xml'), 'utf8'), /\/atlas</);
+});

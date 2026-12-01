@@ -1183,3 +1183,39 @@ p {
     display: block;
   }
 }
+
+/* The Atlas (SHIP-9.6): every island so far, as small inked charts. */
+.atlas-head { padding-bottom: 0; }
+.atlas-head .section-head p { color: var(--seafoam, #c8eee7); }
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.6rem;
+  padding-block: 1rem 2.5rem;
+}
+.atlas-card {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.8rem 0.8rem 0.7rem;
+  box-shadow: 0 1px 0 var(--paper-2), 0 18px 36px -18px rgb(0 0 0 / 0.55);
+}
+.atlas-card:nth-child(odd) { transform: rotate(-1.2deg); }
+.atlas-card:nth-child(even) { transform: rotate(1deg); }
+.atlas-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: repeating-linear-gradient(45deg, transparent 0 9px, rgb(140 197 188 / 0.35) 9px 10px), #e9f5f0;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 3px;
+}
+.atlas-card .coast { fill: var(--sand); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.atlas-card .dock { fill: var(--hibiscus, #b8233f); }
+.atlas-card figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-top: 0.6rem; }
+.atlas-card strong { font-family: var(--display, 'Fraunces'), Georgia, serif; font-weight: 900; font-size: 1.25rem; white-space: nowrap; }
+.atlas-card span { font-size: 0.9rem; color: var(--ink-soft); text-align: right; }
+.atlas-empty, .atlas-more { color: var(--foam, #fff7e8); }
+.atlas-more a { color: inherit; }

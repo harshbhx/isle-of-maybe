@@ -1,0 +1,24 @@
+# Isle of Maybe
+
+> A daily 3D treasure-map game that runs inside Reddit posts. Every day there is one new island, the same for everyone. Players follow a map another player drew from memory to find their buried chest before the tide comes in, then bury their own chest and draw the way for the next player. Built for Reddit's Game of the Day Hackathon 2026 on Devvit Web.
+
+## Play
+
+- [Today's island on r/IsleOfMaybe](https://www.reddit.com/r/IsleOfMaybe/): the game runs in the daily post; a new island is posted at 00:00 UTC.
+- [How to play](https://isle-of-maybe.dualmindlab.tech/how-to-play): the rules in one page.
+- [The Atlas](https://isle-of-maybe.dualmindlab.tech/atlas): every island so far, coastlines only.
+- [Today, as data](https://isle-of-maybe.dualmindlab.tech/today.json): today's day number and biome as JSON. [As an image](https://isle-of-maybe.dualmindlab.tech/today.svg).
+
+## How it works
+
+- Each hunt lasts 150 seconds and has 3 shovels. The tide rises in three waves; quicksand, thicket and cliffs change the route.
+- Charts are made only of fixed landmark stamps, a snapped dotted path and one X. There is no free text or drawing anywhere in the game.
+- Chests buried far from landmarks are deeper and pay three times as much, to the burier and to whoever finds them.
+- The server replays every step and dig, and a chest's position never reaches a player's device before their hunt ends.
+- Six biomes (tropical, volcanic, autumn, mangrove, frost, coral) and a twist for each weekday.
+
+## Source and policies
+
+- [Source code on GitHub](https://github.com/harshbhx/isle-of-maybe) (BSD-3-Clause), with numbered specs, tests and a public red-team log.
+- [Privacy](https://isle-of-maybe.dualmindlab.tech/privacy) and [Terms](https://isle-of-maybe.dualmindlab.tech/terms). No analytics, ads or trackers.
+- Made by Harsh Bhanushali. An independent game; not made or endorsed by Reddit.
