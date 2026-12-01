@@ -20,7 +20,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 - **DAY-3.3** WHEN the post isn't today's island, THE splash SHALL show a link to today's post.
 - **DAY-3.4** THE splash SHALL always show a one-line description of the game (`splash.pitch`) and the day's calendar date, and SHALL make today's coastline (shape only, no landmarks) its largest element, at every inline size from 320 px tall without scrolling.
 - **DAY-3.5** WHERE the inline post is at least 440 px tall, THE splash SHALL show a three-step strip (follow a stranger's map · dig for their chest · bury yours and chart it) using the landmark glyph set.
-- **DAY-3.6** THE splash background SHALL be the find in today's biome (ADV-10): one key art still per biome rendered from the game itself, so each day's post looks different in the feed. Only today's still is loaded; until the day is known the splash shows the lagoon colour alone.
+- **DAY-3.6** THE splash background SHALL be the whole of today's island in its biome (ADV-10): one wide key art still per biome rendered from the game itself, with no readable sign text, so each day's post looks different in the feed. It sits under an even lagoon wash strong enough that every line of splash text keeps 4.5:1 against the brightest pixel behind it. Only today's still is loaded; until the day is known the splash shows the lagoon colour alone.
 
 ## DAY-4 Streaks
 - **DAY-4.1** WHEN a player finishes a hunt, THE server SHALL set that UTC day's bit in the player's yearly streak bitfield.
