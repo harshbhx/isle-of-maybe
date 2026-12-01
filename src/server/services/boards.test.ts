@@ -119,6 +119,7 @@ test('COM-4.2 / COM-4.3 / COM-4.4 the Hall shows past days, top 3, the cursed ma
   await chart(kv, 'c', user(1), 4, 3, { day: y });
   await chart(kv, 'd', user(2), 9, 9, { day: y, hidden: true });
   await chart(kv, 'e', user(3), 0, 0, { day: y });
+  await chart(kv, 'f', user(5), 7, 0, { day: y });
   await chart(kv, 'today', user(4), 9, 9);
   const r = await hall(kv, DAY);
   assert.equal(r.days.length, 1);
@@ -129,8 +130,23 @@ test('COM-4.2 / COM-4.3 / COM-4.4 the Hall shows past days, top 3, the cursed ma
     d.top.map((c) => c.id),
     ['a', 'c', 'b']
   );
-  assert.equal(d.cursed?.id, 'b');
+  // b has the lowest find rate but is in the top 3, so the cursed map is f.
+  assert.equal(d.cursed?.id, 'f');
   assert.ok(d.island.length > 0);
   assert.equal(JSON.stringify(r).includes('chest'), false);
   assert.equal(JSON.stringify(r).includes('authorId'), false);
+});
+
+test('COM-4.4 a day whose only well-tried chart is a top chart has no Cursed Map', async () => {
+  const kv = new FakeKv();
+  const y = addDays(DAY, -1);
+  await postDay(kv, NOW - 86_400_000);
+  await postDay(kv);
+  await chart(kv, 'solo', bob, 14, 9, { day: y });
+  const d = (await hall(kv, DAY)).days[0];
+  assert.deepEqual(
+    d?.top.map((c) => c.id),
+    ['solo']
+  );
+  assert.equal(d?.cursed, null);
 });

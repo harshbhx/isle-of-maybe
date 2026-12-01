@@ -141,6 +141,8 @@ const hallDay = async (kv: Kv, day: string): Promise<HallDay | null> => {
     top.push(c);
     if (top.length >= 3) break;
   }
+  // A chart can't be golden and cursed at once (COM-4.4): the top 3 never compete for cursed.
+  const topIds = new Set(top.map((c) => c.id));
   let cursed: StoredChart | null = null;
   let worst = Infinity;
   for (const m of await kv.zRange(K.chartsAttempts(day), 0, SCAN - 1, {
@@ -149,7 +151,7 @@ const hallDay = async (kv: Kv, day: string): Promise<HallDay | null> => {
   })) {
     if (m.score < CURSED_MIN_ATTEMPTS) break;
     const c = await readChart(kv, m.member);
-    if (!playerChart(c)) continue;
+    if (!playerChart(c) || topIds.has(c.id)) continue;
     const s = await readStats(kv, c.id);
     const rate = s.finds / Math.max(1, s.attempts);
     if (rate < worst) {
