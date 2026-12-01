@@ -22,6 +22,7 @@ import { copy, fmt } from './copy.ts';
 import { ApiFailure, get } from './lib/api.ts';
 import { flag } from './lib/hints.ts';
 import { go as navigate, shareData } from './lib/platform.ts';
+import { preload3D } from './island/IslandCanvas.tsx';
 
 import { Boards } from './screens/Boards.tsx';
 import { Bury } from './screens/Bury.tsx';
@@ -112,8 +113,11 @@ export const App = () => {
       (n) => live && apply(n),
       (e: unknown) => live && fail(e)
     );
+    // Once the first screen is up, fetch the 3D island in the background.
+    const pre = window.setTimeout(preload3D, 1200);
     return () => {
       live = false;
+      window.clearTimeout(pre);
     };
   }, [apply, fail]);
 

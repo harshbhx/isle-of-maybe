@@ -51,6 +51,14 @@ const fixedQuality = (): boolean => {
   }
 };
 
+/**
+ * Start fetching the 3D island while the player reads the first screen, so the hunt opens without
+ * a wait on a slow connection (UI-7.1: three.js still loads only in the game entry).
+ */
+export const preload3D = (): void => {
+  void import('./three/island3d.ts').catch(() => undefined);
+};
+
 export const IslandCanvas = (props: Props) => {
   const [mode, setMode] = useState<'2d' | '3d'>(() =>
     props.flat !== true && webglAvailable() ? '3d' : '2d'
