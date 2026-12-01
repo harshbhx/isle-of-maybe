@@ -14,6 +14,7 @@ import { K } from '../store/keys.ts';
 import { TTL, hSetTtl, type Kv } from '../store/kv.ts';
 import type { Actor } from './actor.ts';
 import { MAX_HUNTS_PER_DAY, readStats } from './charts.ts';
+import { openHuntFor } from './hunts.ts';
 import { dispatchFor } from './dispatch.ts';
 import { readDay, requireDay } from './island.ts';
 import { readStreak } from './streak.ts';
@@ -73,6 +74,7 @@ export const userState = async (
     streak: actor.loggedIn ? await readStreak(kv, actor.id, nowMs) : 0,
     practiced: u.practiced === '1',
     chest: actor.loggedIn ? await myChest(kv, ud, island) : null,
+    openHunt: await openHuntFor(kv, actor, day, nowMs),
   };
 };
 

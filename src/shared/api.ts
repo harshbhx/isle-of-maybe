@@ -43,6 +43,8 @@ export type UserState = {
   practiced: boolean;
   /** Your own chest on this island. Only its author ever gets its position (CHART-4.1). */
   chest: MyChestState | null;
+  /** A hunt you left before it ended, while its clock still runs (HUNT-2.4). */
+  openHunt: OpenHunt | null;
 };
 
 export type MyChestState = {
@@ -108,7 +110,12 @@ export type HuntStartResponse = {
   at: Tile;
   shovels: number;
   clock: HuntClock | null;
+  /** Set when reopening an unfinished hunt (HUNT-2.4): where its steps and holes stand. */
+  resume?: { index: number; steps: number; holes: Tile[] };
 };
+
+/** An unfinished hunt to reopen (HUNT-2.4). Never carries the chest. */
+export type OpenHunt = { start: HuntStartResponse; chart: ChartPublic };
 
 /** Steps from index `from` onward; resending an already-applied batch is a no-op. */
 export type StepsRequest = { huntId: string; from: number; steps: Tile[] };
