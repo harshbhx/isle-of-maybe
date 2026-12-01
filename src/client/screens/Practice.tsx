@@ -291,7 +291,7 @@ export const Practice = ({ onDone }: { onDone: () => void }) => {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-3 py-1 text-sm">
-        <span className="font-display text-[18px]">{copy.practice.title}</span>
+        <h1 className="font-display text-[18px]">{copy.practice.title}</h1>
         <span className="ml-auto inline-flex gap-0.5">
           {[0, 1, 2].map((i) => (
             <ShovelIcon key={i} used={i >= shovels} />

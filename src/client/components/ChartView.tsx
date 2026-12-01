@@ -142,8 +142,11 @@ export const ChartView = ({
   return (
     <svg
       viewBox={`0 0 ${CHART_PX} ${CHART_PX}`}
-      role="img"
-      aria-label={label}
+      // An empty label means the chart sits inside a labelled control or is decoration, so it
+      // stays out of the accessibility tree instead of announcing an unnamed image (UI-6.2).
+      {...(label === ''
+        ? { 'aria-hidden': true }
+        : { role: 'img', 'aria-label': label })}
       className={`block h-auto w-full select-none ${className}`}
       {...svgProps}
     >
