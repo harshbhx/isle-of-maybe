@@ -59,9 +59,11 @@ export const createSign = (
 ): Group => {
   const g = new Group();
   const wood = new MeshLambertMaterial({ color: 0x6a4a2c });
+  // The posts stand behind the board: in front of it they covered the first and last letters
+  // of longer names ("Copper Reach" read "opper Reac").
   for (const x of [-0.42, 0.42]) {
     const post = new Mesh(new CylinderGeometry(0.045, 0.055, 1.2, 6), wood);
-    post.position.set(x, 0.6, 0);
+    post.position.set(x, 0.6, -0.11);
     post.castShadow = true;
     g.add(post);
   }
