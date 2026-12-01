@@ -1,7 +1,7 @@
 // W5 · Reveal (HUNT-4.2, HUNT-5): where the chest really was against the chart's X, the gold, and
 // an optional True / Cursed rating that never blocks moving on (HUNT-5.2).
 import { Shimmer } from '../components/motion.tsx';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ChartPublic,
   Reveal as RevealData,
@@ -79,7 +79,11 @@ export const Reveal = ({
     [island, holes, trail, markers, reveal.found, linkFrom]
   );
 
+  // One vote per tap, even for taps in the same frame (the server keeps one per player anyway).
+  const voted = useRef(false);
   const rate = async (vote: Vote): Promise<void> => {
+    if (voted.current) return;
+    voted.current = true;
     setRated(vote);
     try {
       await post('/hunt/rate', { chartId: chart.id, vote });

@@ -19,7 +19,7 @@ import {
 import { Banner, ErrorState, Loading, TopBar } from './components/ui.tsx';
 import { SoundToggle } from './components/SoundToggle.tsx';
 import { copy, fmt } from './copy.ts';
-import { ApiFailure, get } from './lib/api.ts';
+import { ApiFailure, get, post } from './lib/api.ts';
 import { flag } from './lib/hints.ts';
 import { go as navigate, shareData } from './lib/platform.ts';
 import { preload3D } from './island/preload.ts';
@@ -88,14 +88,27 @@ export const App = () => {
           flag.get('sampleSeen') === null;
         // A hunt left mid-way comes back first: its tide is still rising (HUNT-2.4).
         const open = next.user.openHunt;
-        if (open !== null)
+        if (open?.k === 'live')
           setScreen({
             k: 'hunt',
             start: open.start,
             chart: open.chart,
             slot: open.chart.captain ? 'captain' : 'fresh',
           });
-        else if (challenge === null && !next.user.practiced)
+        else if (open?.k === 'ended') {
+          // The tide ended it while the game was closed (HUNT-2.5): show what happened, once.
+          // Asking for the reveal again tells the server it has been shown.
+          void post('/hunt/giveup', { huntId: open.huntId }).catch(
+            () => undefined
+          );
+          setScreen({
+            k: 'reveal',
+            chart: open.chart,
+            reveal: open.reveal,
+            holes: open.holes,
+            trail: [],
+          });
+        } else if (challenge === null && !next.user.practiced)
           setScreen({ k: 'practice' });
         else if (challenge === null && (news || sample))
           setScreen({ k: 'dispatch' });

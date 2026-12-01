@@ -150,7 +150,9 @@ export const ErrorState = ({
     className="flex flex-col items-center gap-3 p-6 text-center"
     role="alert"
   >
-    <p className="text-foam">{message}</p>
+    <p className="text-foam">
+      {onRetry && message === copy.err.network ? copy.err.lost : message}
+    </p>
     {onRetry && (
       <Button kind="gold" onClick={onRetry}>
         {copy.err.retry}

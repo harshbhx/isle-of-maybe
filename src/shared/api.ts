@@ -114,8 +114,19 @@ export type HuntStartResponse = {
   resume?: { index: number; steps: number; holes: Tile[] };
 };
 
-/** An unfinished hunt to reopen (HUNT-2.4). Never carries the chest. */
-export type OpenHunt = { start: HuntStartResponse; chart: ChartPublic };
+/**
+ * A hunt left open: still running, to reopen where it was (HUNT-2.4, never the chest), or ended by
+ * the tide while the game was closed, to show its reveal once (HUNT-2.5).
+ */
+export type OpenHunt =
+  | { k: 'live'; start: HuntStartResponse; chart: ChartPublic }
+  | {
+      k: 'ended';
+      huntId: string;
+      reveal: Reveal;
+      holes: Tile[];
+      chart: ChartPublic;
+    };
 
 /** Steps from index `from` onward; resending an already-applied batch is a no-op. */
 export type StepsRequest = { huntId: string; from: number; steps: Tile[] };

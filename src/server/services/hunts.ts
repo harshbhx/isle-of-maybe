@@ -296,7 +296,9 @@ const endHunt = async (
   found: boolean,
   shovelsLeft: number,
   nowMs: number,
-  reason: EndReason
+  reason: EndReason,
+  /** Keep pointing at this hunt so the game can show its reveal later (HUNT-2.5). */
+  keepOpen = false
 ): Promise<Reveal> => {
   // Exactly once, even if the client double-taps (no double pay).
   const first = (await kv.hSetNX(K.hunt(hunt.id), 'ended', '1')) === 1;
@@ -403,7 +405,14 @@ const endHunt = async (
     { done: '1', reveal: JSON.stringify(result) },
     TTL.hunt
   );
+  if (!keepOpen) await closeOpen(kv, actor, hunt);
   return result;
+};
+
+/** Forget the player's open hunt, if it is this one (a newer hunt may have replaced it). */
+const closeOpen = async (kv: Kv, actor: Actor, hunt: Hunt): Promise<void> => {
+  const key = K.userDay(actor.id, hunt.day);
+  if ((await kv.hGet(key, 'open')) === hunt.id) await kv.hDel(key, ['open']);
 };
 
 /** Dig where you stand (HUNT-4.1, HUNT-4.2). */
@@ -481,6 +490,8 @@ export const giveUp = async (
   const hunt = await loadHunt(kv, actor, huntId);
   if (hunt.done) {
     const stored = await kv.hGet(K.hunt(huntId), 'reveal');
+    // Asking again for an ended hunt is how the game says it showed the reveal (HUNT-2.5).
+    await closeOpen(kv, actor, hunt);
     if (stored !== undefined) return JSON.parse(stored);
   }
   return endHunt(
@@ -495,8 +506,10 @@ export const giveUp = async (
 };
 
 /**
- * The player's unfinished hunt on this island, if its clock still runs (HUNT-2.4): enough to
- * reopen it where it was. Never the chest: that stays here until the hunt ends (HUNT-4.3).
+ * The player's open hunt on this island (HUNT-2.4, HUNT-2.5): still running, to reopen where it
+ * was, or ended by the tide while the game was closed, to show its reveal once. Ending it here
+ * counts the attempt and the streak even if the player never comes back to the game screen.
+ * The chest only appears in an ended hunt's reveal (HUNT-4.3).
  */
 export const openHuntFor = async (
   kv: Kv,
@@ -509,10 +522,35 @@ export const openHuntFor = async (
   const h = await kv.hGetAll(K.hunt(id));
   if (h.actorId === undefined || !ownsHunt(actor, h.actorId)) return null;
   const hunt = await loadHunt(kv, actor, id);
-  if (hunt.done || hunt.start === null || expired(hunt, nowMs)) return null;
+  if (hunt.start === null) return null;
   const chart = await readChart(kv, hunt.chartId);
   if (chart === null) return null;
+  if (hunt.done || expired(hunt, nowMs)) {
+    const stored = hunt.done ? await kv.hGet(K.hunt(id), 'reveal') : undefined;
+    // Stored reveals are written by endHunt alone, so they parse back to a Reveal.
+    const reveal: Reveal =
+      stored !== undefined
+        ? JSON.parse(stored)
+        : await endHunt(
+            kv,
+            actor,
+            hunt,
+            false,
+            hunt.shovels,
+            nowMs,
+            'tide',
+            true
+          );
+    return {
+      k: 'ended',
+      huntId: id,
+      reveal,
+      holes: hunt.holes,
+      chart: await toPublic(kv, chart),
+    };
+  }
   return {
+    k: 'live',
     start: {
       huntId: id,
       at: hunt.at,

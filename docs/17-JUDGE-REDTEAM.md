@@ -198,3 +198,35 @@ Red team attacked the server and the client of the preview build. The server bat
 | J44 | Four taps on Follow this chart in one frame sent four starts (three 403s in the console) | One start per tap | UI-6 (zero console errors) |
 
 Checked and fine: the chart's depth on Pick is public by design (the depth dots), not a position; a ghost ping with someone else's hunt id does nothing; an extra field on a chart piece is dropped because pieces are rebuilt field by field; logged-out players can try a hunt but can't bury, chart, rate, report or share. After the fixes: 58 of 58 attacks fail, the attack loop (mashing, 24 s of running ×3, reload, a forced refusal) runs clean, the phone walkthrough has no console errors, and axe finds 0 violations on all twelve screens.
+
+## Pass 10: second attack (1 Dec)
+
+Red team went after the new resume code and what pass 9 didn't reach:
+- two tabs on one hunt, and a reload in the middle of a dig;
+- a hunt left closed until the tide ran out;
+- same-frame double submits on Bury, chart submit and rating;
+- blocked browser storage, and a network dropping 30% of requests;
+- screens from 280 px wide, and system text at 115–200%.
+
+Blue team fixed what they found in the red-pass10 PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J45 | A hunt left closed until the tide ran out was never ended: no attempt, no streak, and the player never learned what happened | Opening the splash or the game ends it with the tide and counts it; the game shows "The tide got there first." once | HUNT-2.5 (new) |
+| J46 | At 280 px the Dig button was cut off; at 200 % text the timer and Dig fell off screen and the island shrank to about 50 px | The bars wrap, the minimap is capped by screen width, the island keeps half the screen and the bars scroll below it, and the stick is sized in pixels | UI-6.4 (new) |
+| J47 | Three same-frame taps on "Bury it here" sent three buries; the two "already buried" answers skipped the chart editor | One bury, one chart submit and one rating per tap | UI-6 (zero console errors) |
+| J48 | "Lost at sea. Try again. Try again" (message plus button), and the banner stayed after the network came back | "Lost at sea." beside the button, and the banner clears as soon as steps get through | UI-4 |
+
+Checked and fine:
+- **Two tabs:** they share one hunt without errors.
+- **Reload mid-swing:** keeps the shovel.
+- **Blocked storage:** the game and splash still work.
+- **Flaky network:** the hunt survives 30% of requests failing.
+- **Sizes:** everything fits from 280 px to 1440 px, landscape included.
+
+After the fixes, all checks are clean:
+- the server battery (58 of 58);
+- pass 9's client attacks (mashing, running, reload);
+- both walkthroughs (no console errors);
+- axe (0 violations on all twelve screens);
+- 203 unit tests.

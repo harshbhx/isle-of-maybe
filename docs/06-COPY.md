@@ -160,6 +160,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | Key | Text |
 |---|---|
 | err.network | Lost at sea. Try again. |
+| err.lost | Lost at sea. (beside a Try again button) |
 | err.quota | The ship's log is full. Your hunt still counts. |
 | err.generic | Something snapped a rope. Try again. |
 | err.reported | Thanks. We'll take a look at that chart. |

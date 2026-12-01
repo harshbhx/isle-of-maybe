@@ -1,6 +1,6 @@
 // W6 · Bury (CHART-1): only tiles you uncovered today are lit; tap one to see its depth and pay
 // multiplier live, then bury. Logged-out players get the log-in prompt here and nowhere else.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BuryResponse, SeenResponse } from '../../shared/api.ts';
 import { depthClass, depthMult } from '../../shared/depth.ts';
 import { walkable } from '../../shared/path.ts';
@@ -80,14 +80,19 @@ export const Bury = () => {
       if (can(t)) return setPick(t);
     }
   };
+  // One bury per tap: a same-frame double tap must not send a second one, whose "already
+  // buried" answer would skip the chart editor.
+  const sending = useRef(false);
   const bury = async (): Promise<void> => {
-    if (pick === null || busy) return;
+    if (pick === null || busy || sending.current) return;
+    sending.current = true;
     setBusy(true);
     try {
       const r = await post<BuryResponse>('/bury', { at: pick });
       void app.refresh();
       app.go({ k: 'chart', at: r.at, depth: r.depth });
     } catch (e) {
+      sending.current = false;
       setBusy(false);
       if (e instanceof ApiFailure && e.code === 'conflict') {
         await app.refresh();

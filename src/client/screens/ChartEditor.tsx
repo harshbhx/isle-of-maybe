@@ -145,8 +145,11 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
     setLoupe(null);
   };
 
+  // One submit per tap, even for taps in the same frame.
+  const sending = useRef(false);
   const submit = async (): Promise<void> => {
-    if (!c.hasX || busy) return;
+    if (!c.hasX || busy || sending.current) return;
+    sending.current = true;
     setBusy(true);
     setErr(null);
     try {
@@ -157,6 +160,7 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
       void app.refresh();
       setResult(r);
     } catch (e) {
+      sending.current = false;
       setBusy(false);
       setErr(
         e instanceof ApiFailure && e.code === 'quota'

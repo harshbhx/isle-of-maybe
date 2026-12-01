@@ -333,6 +333,8 @@ export const copy = {
   } satisfies Record<LandmarkType, string>,
   err: {
     network: 'Lost at sea. Try again.',
+    // Beside a Try again button, the sentence alone, so the words aren't said twice.
+    lost: 'Lost at sea.',
     quota: 'The ship’s log is full. Your hunt still counts.',
     generic: 'Something snapped a rope. Try again.',
     reported: 'Thanks. We’ll take a look at that chart.',
