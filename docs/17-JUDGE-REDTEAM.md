@@ -114,3 +114,22 @@ Harsh played pass 2 and found it "too simple, robotic". The rebuild answers him 
 
 Remaining risks: frame rate on low-end phones in the Reddit app (mitigated by adaptive quality, which must be checked on a real phone); realtime ghosts need a live check; worn paths only appear once 3+ hunts cross a tile, so testers matter during judging (J6).
 
+
+## Pass 4: cold play-through on 1 Dec (phone and desktop)
+
+We pulled main (after the Golden Map, the explorer cut-away and the live website) and played it cold on the preview server at 390 × 844 with touch and 1440 × 900 with the keyboard, from the splash to the leaderboards, with screenshots of every step and the console open. A script does this now (`/home/claude/audit/audit.py` in the agent's workspace): splash, Practice Cove, Pick, hunt, three digs, the reveal, bury, chart, Ink check, result and boards.
+
+| # | Finding | Severity | Fix | Requirement | PR |
+|---|---|---|---|---|---|
+| J18 | Dig right after walking was lost with a 400 ("you can only dig where you stand"): the explorer eases one more tile after the key is released, but the dig posted the tile from an older render | P0 (a lost shovel press, a console error) | Dig at the live position after flushing steps, and flush again after the swing | HUNT-4.1 | #258 |
+| J19 | The dock sign read "opper Reac": the posts stood in front of the board and hid the first and last letters of longer names | P1 (first thing on screen in every hunt) | Posts behind the board | ADV-6.3 | #260 |
+| J20 | The fog over unseen land faded over several tiles and three layers, so land in sight looked hazy and the edge looked out of focus | P1 | Noise moves the edge instead of fading it; the ground gets a faint grain | ADV-4.1 | #262 |
+| J21 | A miss said "1 pace" but the reveal map didn't show where you had walked | P2 (delight) | Your walked trail on the reveal map, with a "Your path" legend | HUNT-4.6 (new) | #265 |
+| J22 | Every day's post had the same background in the feed | P2 (daily content) | The splash shows the find in today's biome: six stills rendered by the game | DAY-3.6 (new) | #268 |
+| J23 | Share my chart, Challenge a friend, Leaderboards, the zoom buttons and the chart tools rendered dark ink on the lagoon and looked disabled (the kind's colour beat the override) | P1 (contrast, UI-2.1) | A `light` button kind for the lagoon | UI-2.1 | #270 |
+| J24 | On desktop the three charts on Pick were about 220 px wide; the leaderboards had no title, no line saying what each board ranks and no podium | P2 | Pick widens to 1040 px from 1024 px; boards get a title, a one-line caption per tab and gold, paper and sand discs for the top three | COM-3.1 | #272 |
+
+Notes:
+- In a headless browser the adaptive quality steps the 3D down to its lowest level (no shadows, half the plants, pixel ratio 1), which looks blurry. That is the slow software renderer, not the game; the audit now sets `iom:quality=fixed` so screenshots show what a real phone shows.
+- "Day -2" in preview screenshots is expected: days before the 5 Dec launch count down to 0 (`dayNumber`).
+- Checked and left alone: the Ink check stays a flat 2D map on purpose (your paper chart must line up tile for tile); sound stays off by default (UI-5.2).

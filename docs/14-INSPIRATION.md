@@ -56,3 +56,13 @@ The Reddit × Phaser "Games with a Hook" hackathon (summer 2026) drew 700+ games
 | Feet made no mark on the world | Running over sand or wading looked weightless | Sand and dust puffs and splash rings from a pooled set (ADV-11.3) |
 | The dig puff built new meshes every frame | Garbage collection hitches on low-end phones | Left as is: it lasts 300 ms per dig. Noted for later |
 
+
+## Round 4 (1 Dec): more references, and what we took
+
+| Source | What it says | What we did |
+|---|---|---|
+| Reddit's community-games guide (docs, best practices) | Subscribers see new posts in their feed, which brings them back; design for the feed with an eye-catching first screen and one clear call to action; align rewards with quality | Already: "Join the crew" line, the splash with one Set sail button. New: the splash background changes with the day's biome (DAY-3.6), so each day's post looks new in the feed |
+| Reddit's push-notification beta | Opt-in only, every message pre-approved, and aimed at established games with traction | Not for us yet; streaks, the Dispatch and the subscribe line carry the daily return |
+| Facebook Instant Games best practices | Players should do something meaningful within 3–5 seconds; teach through play, not text | Already: Practice Cove is one tap away and teaches by doing |
+| Cascade, Trapline, Delta-V (Reddit hackathon entries with ghosts) | Every run becomes something the next player sees; when someone beats you, they become the ghost | Already: live ghosts and worn paths. New: your own walked trail on the reveal (HUNT-4.6), so a miss tells its story |
+| Cattack! interview (Games with a Hook winner) | "Every retention hook worked better shown than explained" | The leaderboards now say in one line what each board ranks, under a visible title, with a podium |
