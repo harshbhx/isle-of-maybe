@@ -77,9 +77,10 @@ export const Splash = () => {
     <main
       className="flex h-full flex-col gap-2 overflow-hidden bg-lagoon bg-cover bg-right px-4 py-3 text-foam"
       style={{
-        // Key art from the game itself (ADV-9.6): the find in today's biome (DAY-3.6), behind a
-        // lagoon wash so text stays readable. Until the day is known, the lagoon colour alone.
-        backgroundImage: `linear-gradient(90deg, rgba(10,100,104,0.97) 0%, rgba(10,100,104,0.9) 38%, rgba(10,100,104,0.55) 70%, rgba(10,100,104,0.25) 100%)${
+        // Key art from the game itself (ADV-9.6): the whole of today's island, in its biome (DAY-3.6).
+        // An even 90% lagoon wash: text sits right across the post, and anything weaker drops snow
+        // and meadow behind it below 4.5:1. Until the day is known, the lagoon colour alone.
+        backgroundImage: `linear-gradient(rgba(10,100,104,0.9), rgba(10,100,104,0.9))${
           init === null ? '' : `, url(${KEY_ART[biomeFor(init.island.seed)]})`
         }`,
       }}
