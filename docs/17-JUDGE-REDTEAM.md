@@ -173,3 +173,14 @@ The splash is the only thing most Redditors ever see. Red team screenshotted it 
 | J37 | ESLint warned on every run: a component file also exported `preload3D` | It moved to its own module | — |
 
 Checked and left alone: the Dispatch shows once per day per browser, so a second device shows it again. Each key art is under 40 KB, and only today's is loaded.
+
+## Pass 8: final pass before the freeze (1 Dec)
+
+Red team ran the desktop play-through at 1440 × 900 on the keyboard, axe-core on all twelve screens (0 violations), and used up all three hunts to follow a returning player to the end of the day. Blue team fixed it in the ux-pass8 PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J38 | The fifth leaderboard tab read "Hall c…", cut off even at 1440 px, with nothing saying the strip scrolls | Tabs wrap onto a second row at every width | COM-3.2 |
+| J39 | On a day with one well-tried chart (14 tried, 9 found), the Hall crowned it the Golden Map and also named it the Cursed Map, in the same card | The Cursed Map is never one of the day's top 3; with no other candidate there is none | COM-4.4 |
+
+Checked and fine: with no hunts left the splash says "See your day" and the game opens on the result, which offers "Bury your chest" if you haven't; the desktop console shows no errors or warnings apart from the software renderer's GPU notes.
