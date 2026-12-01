@@ -14,6 +14,7 @@ Scope: choosing a chart and hunting a stranger's chest. Source: PRD §5.2–5.4,
 - **HUNT-2.2** IF the player already started 3 hunts today, THEN THE server SHALL refuse with a clear reason.
 - **HUNT-2.3** WHILE a player is logged out, THE server SHALL allow hunts of Old Captain charts only, not counted toward any board.
 - **HUNT-2.4** WHEN a player reopens the game during an unfinished hunt whose clock hasn't run out, THE server SHALL return that hunt with the player's state, and THE client SHALL open straight back into it with the same position, step count, shovels, holes and clock. Closing or reloading the game never costs a hunt by itself.
+- **HUNT-2.5** IF a hunt's clock runs out while the game is closed, THEN THE server SHALL end it with the tide the next time the player opens the game or the splash (counting the attempt, trust and streak like any ended hunt, HUNT-4.5), and THE client SHALL show that hunt's reveal once when the game opens.
 
 ## HUNT-3 Moving
 - **HUNT-3.1** WHEN the client sends steps, THE server SHALL accept them only if each is 4-directionally adjacent to the previous and walkable, starting from the server's last position.
