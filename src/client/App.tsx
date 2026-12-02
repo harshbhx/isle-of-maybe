@@ -33,6 +33,7 @@ import { Pick } from './screens/Pick.tsx';
 import { Practice } from './screens/Practice.tsx';
 import { Result } from './screens/Result.tsx';
 import { Reveal } from './screens/Reveal.tsx';
+import { journeys } from './journeys.ts';
 
 /** Today's post, from an older day's post (DAY-3.3, W12). */
 const openPost = (postId: string): void =>
@@ -63,6 +64,10 @@ const readChallenge = (): { chartId: string } | null => {
 
 export const App = () => {
   const [init, setInit] = useState<InitResponse | null>(null);
+  // The first screen with the day's data is up (DAY-9.2).
+  useEffect(() => {
+    if (init !== null) journeys.appReady();
+  }, [init]);
   const [error, setError] = useState<string | null>(null);
   const [screen, setScreen] = useState<Screen>({ k: 'pick' });
   const [lastHunt, setLastHunt] = useState<LastHunt | null>(null);

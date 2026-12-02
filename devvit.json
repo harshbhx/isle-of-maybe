@@ -27,7 +27,8 @@
       "asUser": ["SUBMIT_COMMENT"]
     },
     "realtime": true,
-    "media": true
+    "media": true,
+    "journeys": true
   },
   "scheduler": {
     "tasks": {

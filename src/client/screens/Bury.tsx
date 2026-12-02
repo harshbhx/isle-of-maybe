@@ -1,5 +1,6 @@
 // W6 · Bury (CHART-1): only tiles you uncovered today are lit; tap one to see its depth and pay
 // multiplier live, then bury. Logged-out players get the log-in prompt here and nowhere else.
+import { journeys } from '../journeys.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BuryResponse, SeenResponse } from '../../shared/api.ts';
 import { depthClass, depthMult } from '../../shared/depth.ts';
@@ -89,6 +90,7 @@ export const Bury = () => {
     setBusy(true);
     try {
       const r = await post<BuryResponse>('/bury', { at: pick });
+      journeys.buried();
       void app.refresh();
       app.go({ k: 'chart', at: r.at, depth: r.depth });
     } catch (e) {

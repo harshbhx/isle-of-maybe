@@ -12,4 +12,4 @@
 - [x] T80 Splash that sells the game: pitch, date, coastline hero, how-it-works strip — DAY-3.4, DAY-3.5
 - [x] T35c Splash key art in today's biome — DAY-3.6
 - [x] T35d Splash button names what opens next for a returning player — DAY-3.7
-- [ ] T114 Journeys: telemetry routes, permission and client events — DAY-9.1 to DAY-9.6
+- [x] T114 Journeys: telemetry routes, permission and client events — DAY-9.1 to DAY-9.6

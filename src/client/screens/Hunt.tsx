@@ -1,5 +1,6 @@
 // W4 · Hunt (HUNT-2 – HUNT-4 client side): walk with a route preview, open the chart any time, dig
 // where you stand. Steps go to the server in batches; the server decides every dig.
+import { journeys } from '../journeys.ts';
 import { Sparks } from '../components/motion.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -85,6 +86,8 @@ export const Hunt = ({ start, chart }: Props) => {
   // Every tile walked, for the trail on the reveal map (HUNT-4.6).
   const trail = useRef<Tile[]>([start.at]);
   const [seen, setSeen] = useState(() => reveal(emptyMask(), [start.at], r));
+  // A started or reopened hunt begins this sitting's journey (DAY-9.3).
+  useEffect(() => journeys.huntStarted(), []);
   // A reopened hunt (HUNT-2.4) gets back the land it had already uncovered today.
   useEffect(() => {
     if (start.resume === undefined) return;
@@ -414,6 +417,11 @@ export const Hunt = ({ start, chart }: Props) => {
 
   const finish = (rev: Reveal, finalHoles: Tile[]): void => {
     app.setLastHunt({ chart, reveal: rev });
+    // The day's chart already in? Then this reveal ends the sitting (DAY-9.5).
+    journeys.huntEnded(
+      { found: rev.found, gold: rev.gold, gaveUp: rev.reason === 'gaveUp' },
+      app.init.user.chest?.grade != null
+    );
     app.announce(
       rev.found
         ? fmt(chart.captain ? copy.reveal.foundCaptain : copy.reveal.found, {
@@ -476,6 +484,7 @@ export const Hunt = ({ start, chart }: Props) => {
       const nextHoles = [...holes, spot];
       setHoles(nextHoles);
       setShovels(res.shovelsLeft);
+      journeys.dug(3 - res.shovelsLeft);
       if (res.done && res.reveal !== undefined)
         return void end(res.reveal, nextHoles);
       const line = holes.length === 0 ? copy.hunt.miss1 : copy.hunt.miss2;

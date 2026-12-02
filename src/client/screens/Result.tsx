@@ -1,6 +1,7 @@
 // W9 · Result card (DAY-3, COM-2, COM-5.2): today's hunt, your chest and grade, streak and gold,
 // how your chart is doing, live counts, and separate buttons to hunt again, share, challenge or
 // see the boards. Nothing here is required to continue (COM-2.3).
+import { journeys } from '../journeys.ts';
 import { DeleteChart } from '../components/DeleteChart.tsx';
 import { useEffect, useState } from 'react';
 import { msUntilNextDay } from '../../shared/day.ts';
@@ -56,6 +57,7 @@ export const Result = () => {
   );
   const challenge = (): void => {
     if (u.chartId === null) return;
+    journeys.did('challenge');
     void share(
       copy.challenge.title,
       `${fmt(copy.challenge.text, { island: init.island.name })}\n${line}`,
@@ -176,7 +178,10 @@ export const Result = () => {
           <Button
             kind="light"
             className="col-span-2"
-            onClick={() => app.go({ k: 'boards' })}
+            onClick={() => {
+              journeys.did('boards');
+              app.go({ k: 'boards' });
+            }}
           >
             {copy.result.boards}
           </Button>
