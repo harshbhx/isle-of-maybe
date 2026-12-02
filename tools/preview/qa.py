@@ -119,7 +119,10 @@ with sync_playwright() as pw:
         def q5():
             pg = page(); to_pick(pg); btn(pg, "Follow this chart").first.click(); pg.wait_for_timeout(600)
             # In 3D each dig plays a 1.1 s animation first (ADV-5.1).
-            for _ in range(3): btn(pg, "Dig", True).click(); pg.wait_for_timeout(2200)
+            # One shovel per hole (HUNT-4.8): walk to a fresh spot before each dig.
+            for k in range(3):
+                if k: pg.mouse.click(120 + 80 * k, 330 - 20 * k); pg.wait_for_timeout(2200)
+                btn(pg, "Dig", True).click(); pg.wait_for_timeout(2200)
             pg.wait_for_timeout(3200)  # the ending plays on the island before the result (ADV-5.3)
             t = pg.inner_text("main"); ok = (re.search(r"\bpaces?\b", t) is not None or "found" in t) and "+0 gold" not in t; pg.close()
             return ok, "three digs end the hunt with a reveal line"
