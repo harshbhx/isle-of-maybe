@@ -41,3 +41,13 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 ## DAY-8 Crew goal (P2)
 - **DAY-8.1** THE server SHALL show a daily community target of finds (default 50, configurable), with a progress bar on splash and result card.
 - **DAY-8.2** WHEN the target is met, THE daily job SHALL give tomorrow the Lantern night modifier regardless of weekday.
+
+## DAY-9 Games tab and Journeys (P1)
+Reddit's Games tab shows "completed" and a streak for daily games, and the app page charts starts, finishes and quits. Both come from Devvit journey telemetry. Harsh approved it on 3 Dec.
+- **DAY-9.1** THE app SHALL turn on journey telemetry (`permissions.journeys`) and serve its routes at `/api/telemetry`, forwarding only bodies that pass validation to `@devvit/analytics`. These routes SHALL NOT count against the gameplay rate limit (HUNT-6.1). The local preview SHALL answer them with success and do nothing.
+- **DAY-9.2** THE client SHALL report "app ready" once per open, when the first screen with the day's data has rendered.
+- **DAY-9.3** WHEN a hunt starts or an unfinished hunt resumes, THE client SHALL start a journey unless one is already running. A journey covers one sitting.
+- **DAY-9.4** WHILE a journey runs, THE client SHALL report progress below 1 (each shovel used up to 0.5, chest buried 0.75, chart submitted 0.95) and interactions named only from a fixed list: `dig`, `hunt_end`, `give_up`, `bury`, `chart_submitted`, `share`, `challenge`, `boards`.
+- **DAY-9.5** WHEN the player submits the day's chart, THE client SHALL end the journey as complete with `win` = a chest was found in this sitting and `score` = gold earned in this sitting. WHEN the day's chart was already submitted, THE client SHALL instead end it as complete at that hunt's reveal. A player who leaves early is left to the platform's idle expiry.
+- **DAY-9.6** Telemetry SHALL never carry user names or ids, coordinates, landmark or chest positions, or chart content. Every call SHALL be fire-and-forget: gameplay never waits for it, and its failure shows nothing to the player and logs nothing in the client.
+
