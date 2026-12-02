@@ -103,6 +103,18 @@ This only works on Reddit:
 
 Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost and Coral), and each weekday has a twist: Twins, Low tide, Thick jungle, Sea fog and Lantern night. The feed never shows the same island twice in a row.
 
+## Decisions that shaped it
+
+Every one of these was a call we made by hand, often against the easier option:
+
+- **Asynchronous first.** You never need anyone else online. A stranger's map is waiting whenever you open the post; live ghosts are a bonus, never a requirement.
+- **Players make the level.** There's no level designer. Every chest is buried by a player and every map is drawn by one, so tomorrow's puzzles are today's players.
+- **Leave your mark.** Your chart stays on the island all day with your name on it, and the Dispatch tells you how many strangers it led to gold.
+- **One thread, a real conversation.** Shares reply under the day's pinned comment, never as new top-level comments, and the same thread names tomorrow's island.
+- **A few minutes a day.** A hunt has 150 seconds of tide; the whole day, hunt to chart, takes three to five minutes.
+- **Charts from memory, on a kit.** The island hides while you draw, and the kit is stamps, a path and one X. No free text or freehand, so every map is safe to show strangers and can be graded.
+- **Honest cold start.** On a quiet day you follow the Old Captain's maps, clearly labelled, never bots posing as players.
+
 ## How we built it
 
 - **Devvit Web:** a tiny inline splash in the feed opens the expanded game. The server is Hono, with Redis for everything (every key has a TTL). A scheduler posts the new island at 00:00 UTC with a sticky comment.
