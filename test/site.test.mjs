@@ -1,7 +1,7 @@
 // Website checks (SHIP-9.2, SHIP-9.3): the committed site matches its sources and loads nothing
 // from anywhere else.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +20,23 @@ test('SHIP-9.3 the site pages, including Privacy and Terms, match their sources'
       html,
       `site/${file} is stale: run node tools/site/build.mjs`
     );
+});
+
+test('SHIP-9.6 every sitemap page and every menu link has a committed page', () => {
+  // A checkout holds only committed files, so this fails in CI if a page is git-ignored (#304).
+  const paths = [
+    ...readText(join(SITE, 'sitemap.xml')).matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g),
+  ].map((m) => m[1]);
+  assert.ok(paths.includes('/atlas'), 'the sitemap lists the Atlas');
+  const layout = readText(
+    fileURLToPath(new URL('../tools/site/pages/_layout.html', import.meta.url))
+  );
+  for (const m of layout.matchAll(/href="(\/[a-z-]*)"/g)) paths.push(m[1]);
+  for (const p of new Set(paths)) {
+    const file = p === '/' ? 'index.html' : `${p.slice(1)}.html`;
+    assert.ok(existsSync(join(SITE, file)), `${p} has no page: site/${file} is missing`);
+  }
+  assert.match(readText(join(SITE, 'atlas.html')), /data-atlas/);
 });
 
 test('SHIP-9.3 Privacy and Terms carry the policies word for word', () => {
