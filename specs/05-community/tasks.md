@@ -14,4 +14,4 @@
 - [x] T83 Join the crew link on the result card — COM-2.8, COM-2.3
 - [x] T106 (#204) Delete my chart — COM-1.6
 - [x] T53d The shared chart comment opens with the day's result — COM-2.9
-- [ ] T115 Moderator "Reset my progress" post menu item — COM-1.7
+- [x] T115 Moderator "Reset my progress" post menu item — COM-1.7

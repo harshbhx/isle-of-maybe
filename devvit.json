@@ -71,6 +71,14 @@
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/stats"
+      },
+      {
+        "label": "Isle of Maybe: Reset my progress",
+        "description": "Clear your own hunts, finds and chart on this island, to test or record again",
+        "location": "post",
+        "postFilter": "currentApp",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/reset"
       }
     ]
   },

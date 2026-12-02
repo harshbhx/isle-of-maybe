@@ -35,6 +35,13 @@ export const serverCopy = {
   toastAlready: (n: number) =>
     `Day ${n} already exists. Filled in anything missing.`,
   toastFailed: 'Could not post today’s island. Check the app logs.',
+  /** Moderator "Reset my progress" (COM-1.7). */
+  resetDone: (chartDeleted: boolean) =>
+    chartDeleted
+      ? 'Your progress on this island is reset, and your chart is removed. Reopen the post to play again.'
+      : 'Your progress on this island is reset. Reopen the post to play again.',
+  resetNotIsland: 'This post isn’t an island, so there is nothing to reset.',
+  resetFailed: 'Could not reset your progress. Check the app logs.',
   statsTitle: 'Isle of Maybe · last 7 days',
   statsClose: 'Close',
   reviewEmpty: 'No reported charts to review.',
