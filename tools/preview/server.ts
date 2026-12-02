@@ -192,6 +192,27 @@ app.use('*', async (c, next) => {
   );
   await who.run(m?.[1] ?? '', next);
 });
+// Journeys (DAY-9.1): the preview answers telemetry with success and records nothing on Reddit.
+// It keeps the event names in order at /__journeys, so QA can check what the game sent.
+const journeyLog: string[] = [];
+let journeyN = 0;
+app.post('/api/telemetry/journey/:event', async (c) => {
+  const event = c.req.param('event');
+  const body: unknown = await c.req.json().catch(() => ({}));
+  const action =
+    typeof body === 'object' && body !== null && 'action' in body
+      ? String(body.action)
+      : '';
+  journeyLog.push(action === '' ? event : `${event}:${action}`);
+  const receipt = {
+    status: 'JOURNEY_RECEIPT_DENIED_PLAYTEST',
+    message: 'preview',
+  };
+  return event === 'start'
+    ? c.json({ journeyId: `pj${++journeyN}`, receipt })
+    : c.json({ receipt });
+});
+app.get('/__journeys', (c) => c.json(journeyLog));
 app.route(
   '/api',
   createApi({
