@@ -9,6 +9,7 @@ Scope: safety, moderation, boards, sharing, live activity and flair. Source: PRD
 - **COM-1.4** WHEN a day's post is deleted, THE server SHALL delete that day's charts, stats and indexes.
 - **COM-1.5** THE server SHALL expire all player-created data within 30 days.
 - **COM-1.6** WHEN the author of a chart chooses "Delete my chart" and confirms on a sheet, THE server SHALL delete that chart and its stats, votes, reports and indexes, and remove it from the author's day record. This works only for the author's own chart. The chest is not buried again that day. THE client SHALL offer it on the result card and on the author's Dispatch entries (Devvit Rules: users can remove their own content).
+- **COM-1.7** WHERE a moderator picks "Isle of Maybe: Reset my progress" on one of the app's island posts (a post menu item, moderators only, app posts only), THE server SHALL clear only that moderator's own record for that post's day: hunts and finds counted, an unfinished hunt (ended so it can't be resumed or dug), revealed tiles, the "already hunted" marks for that day's charts, and their chart for that day (deleted as in COM-1.6, so they can bury again). Gold, streak, leaderboards and the day's community counts SHALL stay. It SHALL answer a post that isn't an island with a toast and change nothing. This exists for testing and recording on Reddit.
 
 ## COM-2 Sharing
 - **COM-2.1** WHEN a player taps "Share my chart", THE client SHALL show a confirm sheet stating that a comment will be posted from their account, with a preview image and the exact text.
