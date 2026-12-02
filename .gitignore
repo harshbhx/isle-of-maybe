@@ -2,7 +2,8 @@ node_modules
 .DS_Store
 dist
 .env
-atlas.html
+# The seed-review atlas (npm run atlas) at the repo root only; the site's Atlas page is committed.
+/atlas.html
 __pycache__/
 *.pyc
 package-lock.json
