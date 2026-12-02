@@ -1,6 +1,7 @@
 // The island view (UI-3.1, UI-3.5): the 3D island when WebGL works, the Canvas 2D island otherwise.
 // three.js loads lazily in the game entry only; until it's ready (or if it fails) the 2D view shows.
 // touch-action is off on these canvases only, which live in expanded mode (UI-1.2).
+import { webglSupported } from './preload.ts';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Tile } from '../../shared/types.ts';
 import {
@@ -29,19 +30,7 @@ type Props = {
 // Once WebGL fails in this page, stay on 2D (UI-3.5): no flicker between renderers.
 let webglBroken = false;
 
-let webglChecked: boolean | null = null;
-const webglAvailable = (): boolean => {
-  if (webglBroken) return false;
-  if (webglChecked !== null) return webglChecked;
-  try {
-    const c = document.createElement('canvas');
-    webglChecked =
-      c.getContext('webgl2') !== null || c.getContext('webgl') !== null;
-  } catch {
-    webglChecked = false;
-  }
-  return webglChecked;
-};
+const webglAvailable = (): boolean => !webglBroken && webglSupported();
 
 const fixedQuality = (): boolean => {
   try {

@@ -75,6 +75,12 @@ with sync_playwright() as pw:
     def btn(pg, name, exact=False):
         return pg.get_by_role("button", name=name, exact=exact)
 
+    def as_user(pg, name):
+        # A player of their own: a hunt left open by an earlier check reopens first (HUNT-2.4),
+        # which would hide Pick from the next check on the same server.
+        pg.context.add_cookies([{"name": "iom_user", "value": name, "url": BASE}])
+        return pg
+
     def to_pick(pg):
         pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
         if btn(pg, "Skip").count(): btn(pg, "Skip").first.click(); pg.wait_for_timeout(400)
@@ -228,7 +234,7 @@ with sync_playwright() as pw:
         check("J2", "Hunt shows one hint at a time", j2)
 
         def j4():
-            pg = page(1280, 800); to_pick(pg); btn(pg, "Follow this chart").first.click(); pg.wait_for_timeout(700)
+            pg = as_user(page(1280, 800), "qa_j4"); to_pick(pg); btn(pg, "Follow this chart").first.click(); pg.wait_for_timeout(700)
             panel = pg.locator("aside").first
             wide = panel.count() > 0 and panel.is_visible() and panel.bounding_box()["width"] >= 300
             # The thumbnail button is labelled exactly "Chart" (hunt.chartOpen).
@@ -244,7 +250,7 @@ with sync_playwright() as pw:
     srv = server()
     try:
         def j7():
-            pg = page()
+            pg = as_user(page(), "qa_j7")
             pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
             for n in ["Skip", "Today’s island →"]:
                 if btn(pg, n).count(): btn(pg, n).first.click(); pg.wait_for_timeout(700)
@@ -261,7 +267,7 @@ with sync_playwright() as pw:
         # UI-3.5: a browser without WebGL gets the 2D island, silently, and the hunt still works.
         def j9():
             nogl = pw.chromium.launch(**chrome(), args=["--no-sandbox", "--disable-3d-apis"])
-            pg = nogl.new_page(viewport={"width": 390, "height": 844}); errs = []
+            pg = as_user(nogl.new_page(viewport={"width": 390, "height": 844}), "qa_j9"); errs = []
             pg.on("console", lambda m: errs.append(m.text) if m.type in ("error", "warning") else None)
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
@@ -277,7 +283,7 @@ with sync_playwright() as pw:
 
         # ADV-7.1: on a slow GPU (headless software WebGL) the world steps itself down.
         def j10():
-            pg = page(); errs = []
+            pg = as_user(page(), "qa_j10"); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             # Make every frame take about 45 ms (about 20 fps), so the check doesn't depend on how fast this machine renders.
             pg.add_init_script("""
