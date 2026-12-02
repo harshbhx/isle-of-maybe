@@ -109,9 +109,10 @@ Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost an
 - **One seed, two places:** the island is generated from the day's seed by shared TypeScript that runs on both the phone and the server.
 - **The server decides:** it re-walks every step on its own clock, enforcing how fast you could really have moved and whether the tide had already covered that sand. The chest's location never reaches your device until the hunt ends.
 - **A world built in code:** three.js, with no downloaded models. A sculpted height field, a wave shader that reads the real water depth for foam and colour, instanced swaying plants and an animated explorer. It loads only in the game, with a Canvas 2D fallback for phones without WebGL and quality that steps itself down below 40 fps.
+- **Games tab:** journey telemetry tells Reddit when a sitting starts, how far it got and that it finished, so the Games tab can show today as completed. It carries no names, positions or chart content.
 - **Charts are data, not drawings:** fixed stamps, a snapped path and one X. That keeps them safe to show strangers and lets the game grade them. There's no free text anywhere, and even the share image is drawn on the server.
 - **Open island:** the website draws today's island live and keeps an [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas) of every island so far, coastlines only. On GitHub you can [spin six showcase islands in 3D and see them on a map](https://github.com/harshbhx/isle-of-maybe/tree/main/islands), from seeds that are never a real day's.
-- **Spec-driven:** 233 numbered requirements, and every change went spec, then issue, then pull request.
+- **Spec-driven:** 240 numbered requirements, and every change went spec, then issue, then pull request.
 
 ## Challenges we ran into
 

@@ -9,6 +9,8 @@
 - [ ] Demo post link: today's island post in the test subreddit
 - [x] Website live: https://isle-of-maybe.dualmindlab.tech, with Privacy at `/privacy` and Terms at `/terms` (these go in the app page's Website, Privacy policy and Terms fields, and in Devpost's "Try it out" links)
 - [ ] Subreddit is **public** and has **fewer than 200 members** (check the count on 8 Dec)
+- [ ] The judging subreddit is the **public r/IsleOfMaybe** (Harsh, 3 Dec). Put the exact app version (`npx devvit list installs`) and r/IsleOfMaybe in the Devpost form. Keep r/IsleOfMaybe_dev for testing only
+- [ ] Journeys allowlisted (DAY-9): ask in r/devvit or the Devpost Discord for `isle-of-maybe` to be allowlisted. Playtest builds are always refused, so check the app page's analytics only after an `upload` and `install`
 - [ ] Demo post opens and plays **logged out** in a private window, on phone and desktop
 - [ ] `README.md` in the app root (§3)
 - [ ] Text description on Devpost (§2)
