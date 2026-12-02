@@ -1,5 +1,6 @@
 // W10 · Share confirm (COM-2.1, COM-2.7): the exact server-drawn image and text, and a clear note
 // that it posts from the player's account. Nothing is posted without "Post comment".
+import { journeys } from '../journeys.ts';
 import { useEffect, useState } from 'react';
 import type { SharePreview } from '../../shared/api.ts';
 import { useApp } from '../app-context.ts';
@@ -37,6 +38,7 @@ export const ShareSheet = ({
     setState('posting');
     try {
       await post('/share');
+      journeys.did('share');
       setState('done');
       toast(copy.share.done);
       app.announce(copy.share.done);

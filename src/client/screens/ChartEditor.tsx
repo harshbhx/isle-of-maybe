@@ -1,6 +1,7 @@
 // W7 · Chart editor (CHART-2): the island disappears; only the coastline and dock are printed.
 // Stamps from the fixed set, one snapped path, one X. Touch, mouse and keyboard (CHART-2.4).
 // First time: a 4-step coach strip; on touch, labelled stamps, a loupe and a tap of vibration (ADV-9).
+import { journeys } from '../journeys.ts';
 import { useReducer, useRef, useState, type PointerEvent } from 'react';
 import type { ChartSubmitResponse } from '../../shared/api.ts';
 import { MAX_SEGMENTS, MAX_STAMPS } from '../../shared/chart.ts';
@@ -157,6 +158,7 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
         pieces: ed.submittable(s.pieces),
       });
       app.setMyChest({ depth, grade: r.ink.grade });
+      journeys.chartSubmitted();
       void app.refresh();
       setResult(r);
     } catch (e) {
