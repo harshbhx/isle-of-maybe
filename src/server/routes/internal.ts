@@ -11,6 +11,7 @@ import { applyReview, reviewQueue } from '../services/reports.ts';
 import { isRecord } from '../store/guards.ts';
 import { parseReview, reviewFormFor, statsFormFor } from './review-form.ts';
 import { recentStats, statsLines } from '../services/stats.ts';
+import { resetMyDay } from '../services/reset.ts';
 
 export const internal = new Hono();
 
@@ -75,6 +76,31 @@ internal.post('/menu/review', async (c) => {
   } catch (e) {
     console.error(`review menu failed: ${String(e)}`);
     return c.json<UiResponse>({ showToast: serverCopy.toastFailed }, 200);
+  }
+});
+
+/** COM-1.7: a moderator clears their own progress on this island post, to test or record again. */
+internal.post('/menu/reset', async (c) => {
+  const b: unknown = await c.req.json().catch(() => null);
+  const postId =
+    isRecord(b) && typeof b.targetId === 'string' ? b.targetId : '';
+  const userId = context.userId;
+  if (userId === undefined || !postId.startsWith('t3_'))
+    return c.json<UiResponse>({ showToast: serverCopy.resetNotIsland }, 200);
+  try {
+    const r = await resetMyDay(redis, userId, postId);
+    return c.json<UiResponse>(
+      {
+        showToast:
+          r.k === 'reset'
+            ? serverCopy.resetDone(r.chartDeleted)
+            : serverCopy.resetNotIsland,
+      },
+      200
+    );
+  } catch (e) {
+    console.error(`reset menu failed: ${String(e)}`);
+    return c.json<UiResponse>({ showToast: serverCopy.resetFailed }, 200);
   }
 });
 
