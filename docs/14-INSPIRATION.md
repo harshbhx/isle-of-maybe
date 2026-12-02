@@ -85,3 +85,19 @@ We went back through each Reddit developer hackathon we could find (Hack Reddit 
 - The post title is "Isle of Maybe · Day N — Island". A title that says what to do (for example "Day N: find a stranger's chest on Island") could do more in the feed.
 - Seeding: winners that grew had real players on day one. Testers posting 5 or more charts a day from 7 Dec matters more than any feature left.
 
+
+## Round 6 (3 Dec): Reddit's "build a daily game" session (Devpost, 1 Dec)
+
+Notes in our own words from the 47-minute session with Reddit's developer relations team, and what each point changed.
+
+| What they said | What we did |
+|---|---|
+| Judged on the playtest build in the subreddit named on Devpost; CLI-made `_dev` subreddits are reachable by admins, public subreddits are fine too | Judging subreddit is the public r/IsleOfMaybe; the version and subreddit go in the Devpost form (`09-SUBMISSION.md`) |
+| Journeys feed the Games tab ("completed", streaks) and the app's analytics; `appReady` lets Reddit spot slow loads | DAY-9: journey telemetry through Reddit's own router, with a clean console and no personal data (#305). Needs Reddit to allowlist the app |
+| Score shares belong under one pinned app comment; automated top-level comments block publishing | Already so (COM-2.2), and the share now opens with the day's result (COM-2.9) |
+| Asynchronous first; let people leave a mark; players building levels is what they want | The core loop; now said plainly in the Devpost story (#309) |
+| A daily puzzle should take 1 to 5 minutes | A hunt is 150 s; a whole day takes 3 to 5 minutes |
+| Heavy animation is fine, slow loading is not | 267 KB gzip, the 3D island preloads, and phones without WebGL no longer download it (#308) |
+| A moderator reset on a post makes testing easier | COM-1.7 "Reset my progress" (#303) |
+| Use the scheduler, not hand-made posts | `daily-island` at 00:00 UTC since T1 |
+| Post flair, a subscribe button and push notifications can help retention | Parked: only app posts exist in our subreddit; "Join the crew" stays a link until the app is approved; push is a beta you apply for |
