@@ -100,5 +100,8 @@
         "defaultValue": 50
       }
     }
+  },
+  "dev": {
+    "subreddit": "IsleOfMaybe_dev"
   }
 }
