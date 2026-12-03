@@ -74,10 +74,16 @@ with sync_playwright() as p:
     def step_count():
         t = pg.locator('text=/^\\d+ steps?$/').first
         return int(t.inner_text().split()[0]) if t.count() else -1
-    for _ in range(2):
+    # Keep stepping to a fresh tile and digging until the reveal shows: a slow first 3D frame or a
+    # blocked direction can leave the explorer on a tile already dug, which the server refuses.
+    def revealed():
+        return pg.get_by_role('button', name='Skip').count() > 0 or btn('Bury your chest').count() > 0
+    dirs = ['d', 'a', 's', 'w', 'd', 's', 'a', 'w']
+    for i in range(8):
+        if revealed(): break
         before = step_count()
-        for k in ['d', 'a', 's', 'w']:
-            pg.keyboard.down(k); pg.wait_for_timeout(1000); pg.keyboard.up(k); pg.wait_for_timeout(400)
+        for k in dirs[i:] + dirs[:i]:
+            pg.keyboard.down(k); pg.wait_for_timeout(1000); pg.keyboard.up(k); pg.wait_for_timeout(500)
             if step_count() != before: break
         pg.keyboard.press('Space'); pg.wait_for_timeout(3500)
     pg.wait_for_timeout(5000); shot('miss-reveal'); note('miss', names())

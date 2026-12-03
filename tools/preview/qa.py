@@ -243,6 +243,28 @@ with sync_playwright() as pw:
             logs = list(pg.logs); ok = wide and not thumb_visible and not logs; pg.close()
             return ok, "1280×800: chart panel beside the island, thumbnail hidden" + (f"; console {logs[:2]}" if logs else "") + ("" if wide else "; no panel")
         check("J4", "Wide screens show the chart beside the island", j4)
+
+        # UI-10.1 / UI-10.2: the chart room on wide screens, and nothing extra on phones.
+        def j11():
+            out = []
+            for w, h, wide in [(1440, 900, True), (390, 844, False)]:
+                pg = as_user(page(w, h), f"qa_j11_{w}")
+                pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
+                if btn(pg, "Skip").count(): btn(pg, "Skip").first.click(); pg.wait_for_timeout(900)
+                sea = pg.locator("svg.fixed").first
+                sea_on = sea.count() > 0 and sea.is_visible()
+                art = pg.locator("figure img").first
+                art_on = art.count() > 0 and art.is_visible()
+                beside = False
+                if art_on:
+                    a, c = art.bounding_box(), pg.locator("main h1, main h2").first.bounding_box()
+                    beside = c is not None and a["x"] + a["width"] <= c["x"] and a["width"] >= 300
+                logs = list(pg.logs); pg.close()
+                out.append((sea_on == wide) and (art_on == wide) and (beside == wide) and not logs)
+                out_note = f"{w}px: sea chart {sea_on}, painting {art_on}, beside the card {beside}"
+                out.append(out_note)
+            return all(x for x in out if isinstance(x, bool)), "; ".join(x for x in out if isinstance(x, str))
+        check("J11", "Wide screens are a chart room; phones stay one column", j11)
     finally:
         srv.terminate(); srv.wait()
 
