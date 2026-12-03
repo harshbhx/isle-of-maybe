@@ -38,7 +38,7 @@ What it must not look like (Reddit's "AI slop" warning): purple gradients, glass
   --cloud: #F4FBF8;      /* low cloud over unseen tiles (replaces dark fog) */
 }
 ```
-Rules: text only uses the pairs above. Island colours never carry meaning alone (landmarks differ by **shape**, red team: colour blindness). No navy, no purple, no glow gradients: the frame is a flat lagoon colour with, at most, a faint wave-line texture.
+Rules: text only uses the pairs above. Island colours never carry meaning alone (landmarks differ by **shape**, red team: colour blindness). No navy, no purple, no glow gradients: the frame is a flat lagoon colour with, at most, a faint wave-line texture. *Amended 3 Dec (UI-10.1):* from 1024 px wide the frame also carries a faint engraved sea chart (compass roses, rhumb lines, neat-line border, shoals) in foam at 10 % or less. It is still one flat colour with line work, never a gradient or a picture.
 
 ## 4. Type
 - **Display:** *Fraunces* 700 (900 for the splash title), SIL OFL, for island names, screen titles, the Dispatch heading and big moments. Never below 18 px (D30).
@@ -49,6 +49,7 @@ Rules: text only uses the pairs above. Island colours never carry meaning alone 
 
 ## 5. Layout
 - **Frame:** lagoon background, a paper card stack in the middle; max content width 520 px on desktop, centred; island canvas can go wider (up to 720 px).
+- **Chart room (1024 px and up, UI-10.2):** Dispatch, Result and Leaderboards become a spread. On the left is a framed painting (the day's biome key art with a brass plaque) or, for the boards, a drawing; on the right is the same 520 px paper card. Both are centred in the view. Phones keep one column.
 - **Phone (360–430 px):** top bar (day + gold + streak), content, bottom action bar (primary button + 1–2 ink buttons).
 - **Inline splash:** fixed "regular" height; nothing scrolls; nothing captures gestures.
 - Spacing scale 4/8/12/16/24/32. Corner radius 6 px on cards (parchment is cut, not pill-shaped). Torn-edge effect via an SVG mask on card tops (one shared asset).
