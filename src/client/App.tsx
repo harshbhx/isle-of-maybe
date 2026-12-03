@@ -34,6 +34,7 @@ import { Practice } from './screens/Practice.tsx';
 import { Result } from './screens/Result.tsx';
 import { Reveal } from './screens/Reveal.tsx';
 import { journeys } from './journeys.ts';
+import { SeaChartBackdrop } from './components/art.tsx';
 
 /** Today's post, from an older day's post (DAY-3.3, W12). */
 const openPost = (postId: string): void =>
@@ -247,6 +248,7 @@ export const App = () => {
 
   return (
     <AppContext.Provider value={value}>
+      <SeaChartBackdrop />
       <div
         className={`mx-auto flex h-full flex-col ${
           // The hunt widens on big screens to fit the chart beside the island (UI-3.4).
@@ -255,7 +257,12 @@ export const App = () => {
             : // Three strangers' charts side by side read better large on a desktop.
               screen.k === 'pick'
               ? 'max-w-[720px] lg:max-w-[1040px]'
-              : 'max-w-[720px]'
+              : // The chart room's spreads: a picture beside the paper (UI-10.2).
+                screen.k === 'dispatch' ||
+                  screen.k === 'result' ||
+                  screen.k === 'boards'
+                ? 'max-w-[720px] lg:max-w-[1120px]'
+                : 'max-w-[720px]'
         }`}
       >
         <TopBar

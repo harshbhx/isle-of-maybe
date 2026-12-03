@@ -1,6 +1,10 @@
 // W9 · Result card (DAY-3, COM-2, COM-5.2): today's hunt, your chest and grade, streak and gold,
 // how your chart is doing, live counts, and separate buttons to hunt again, share, challenge or
 // see the boards. Nothing here is required to continue (COM-2.3).
+import { Painting } from '../components/art.tsx';
+import { Spread } from '../components/Spread.tsx';
+import { KEY_ART } from '../key-art.ts';
+import { biomeFor } from '../../shared/biome.ts';
 import { journeys } from '../journeys.ts';
 import { DeleteChart } from '../components/DeleteChart.tsx';
 import { useEffect, useState } from 'react';
@@ -66,7 +70,17 @@ export const Result = () => {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3 p-3">
+    <Spread
+      art={
+        <Painting
+          src={KEY_ART[biomeFor(init.island.seed)]}
+          plaque={fmt(copy.splash.day, {
+            n: init.dayNumber,
+            island: init.island.name,
+          })}
+        />
+      }
+    >
       <Card torn className="anim-rise flex flex-col gap-2">
         <Title>
           {fmt(copy.splash.day, {
@@ -202,6 +216,6 @@ export const Result = () => {
         </p>
       )}
       <ShareSheet open={sharing} onClose={() => setSharing(false)} />
-    </div>
+    </Spread>
   );
 };

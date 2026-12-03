@@ -1,5 +1,6 @@
 // The small UI kit (docs/15-COMPONENTS.md): buttons, cards, banners, sheets, tabs and the top bar.
 // Gold for the one primary action per screen, quiet ink for everything else (docs/03-DESIGN.md §2).
+import { BottleArt, CompassArt, EmptyChestArt } from './art.tsx';
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import type { Depth } from '../../shared/types.ts';
 import { copy, fmt } from '../copy.ts';
@@ -135,7 +136,18 @@ export const Loading = () => (
     className="flex h-full min-h-48 items-center justify-center text-seafoam"
     role="status"
   >
-    <span className="anim-fade">{copy.common.loading}</span>
+    <span className="anim-fade flex flex-col items-center gap-2">
+      <CompassArt />
+      {copy.common.loading}
+    </span>
+  </div>
+);
+
+/** Nothing to show yet: an empty chest above the line (UI-10.3). */
+export const EmptyState = ({ message }: { message: string }) => (
+  <div className="anim-fade flex flex-col items-center gap-2 p-6 text-center text-seafoam">
+    <EmptyChestArt />
+    <p>{message}</p>
   </div>
 );
 
@@ -150,6 +162,7 @@ export const ErrorState = ({
     className="flex flex-col items-center gap-3 p-6 text-center"
     role="alert"
   >
+    <BottleArt />
     <p className="text-foam">
       {onRetry && message === copy.err.network ? copy.err.lost : message}
     </p>
