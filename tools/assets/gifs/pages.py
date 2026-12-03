@@ -155,7 +155,7 @@ def main():
             shot(e[0], phone_page(e) if e[1] == 'phone' else wide_label(e))
         shot('phone-mask', phone_mask())
         shot('00-open', opener())
-        shot('08-outro', outro())
+        shot('09-outro', outro())
         b.close()
     os.remove(f'{OUT}/_page.html')
     print('pages in', OUT)
