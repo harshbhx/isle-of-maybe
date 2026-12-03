@@ -49,3 +49,14 @@ Scope: look, feel, structure and quality of every screen. Source: `docs/03-DESIG
 ## UI-9 First-time experience (from `docs/14-INSPIRATION.md` I3)
 - **UI-9.1** WHEN a player opens the game for the first time, THE client SHALL offer Practice Cove: a fixed tiny island with a perfect Old Captain chart. It is skippable. In 3D it is the coached run in ADV-9.1 (under 60 seconds).
 - **UI-9.2** THE client SHALL remember completion server-side so it isn't shown again.
+
+## UI-10 Chart room: wide screens and drawn states (P1)
+At 1440 px the paper screens were a 520 px strip at the top of an empty sea (red team pass 12, 3 Dec). Harsh asked for every screen to be "deeply designed, with graphics everywhere".
+- **UI-10.1** WHERE the game is at least 1024 px wide, THE frame SHALL show a faint, original engraved sea chart behind the content: compass roses with rhumb lines, a graduated neat-line border, shoal contours and rock marks. It SHALL be drawn in code as SVG, in foam at no more than 10 % opacity, decorative only (hidden from assistive tech, no pointer events, no motion), and it SHALL carry no words. Below 1024 px the frame stays the plain wave texture.
+- **UI-10.2** WHERE the game is at least 1024 px wide, Dispatch, Result and Leaderboards SHALL lay out as a two-column spread: a picture on the left and the paper card on the right, centred in the view.
+  - Dispatch and Result: a framed painting of the island (that day's biome key art) with a plaque reading "Day N · Name".
+  - Leaderboards: an original drawing of three flagged posts on a sandbar.
+  - Below 1024 px they stay one column, with no picture, so phone players still get the primary action in the bottom third.
+- **UI-10.3** THE empty states of Leaderboards and Hall of Charts SHALL show a small original ink drawing of an empty chest, the error state a bottle at sea, and loading a compass whose needle swings. All of them SHALL be decorative (hidden from assistive tech) above their existing text. The needle SHALL stay still under reduced motion.
+- **UI-10.4** Pictures SHALL be bundled files fetched only on screens that show them; drawings SHALL be inline SVG. The game entry SHALL stay within the UI-7.1 budget, and every text pair SHALL keep its contrast from `docs/03-DESIGN.md`.
+
