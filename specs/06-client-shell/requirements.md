@@ -24,6 +24,7 @@ Scope: look, feel, structure and quality of every screen. Source: `docs/03-DESIG
 
 ## UI-4 Screens and states
 - **UI-4.1** THE client SHALL implement W1–W12 from `docs/04-WIREFRAMES.md`, including empty, error, logged-out and old-day states.
+- **UI-4.5** WHEN a hunt ends after the player's chest is buried and hunts remain, THE reveal SHALL offer [Hunt another chart] as the primary action and a quiet [See results] beside it (W5).
 - **UI-4.2** THE client SHALL take every user-facing string from `copy.ts`.
 - **UI-4.3** THE client SHALL show each hint from `06-COPY.md` once, at the moment it applies.
 - **UI-4.4** THE client SHALL show at most one hint at a time on the hunt screen; WHEN the player first walks, THE walk hint SHALL retire (counted as seen) and the shovel hint SHALL take its place.

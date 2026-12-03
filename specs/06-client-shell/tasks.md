@@ -17,3 +17,4 @@
 - [x] T86 3D island renderer with three.js and the 2D fallback — UI-3.1, UI-3.5, UI-3.6, UI-5.1, UI-7.1
 - [x] T66b The hunt fits 280 px screens and 200 % text — UI-6.4
 - [ ] T116 Chart room: sea-chart frame, two-column spreads, drawn empty/error/loading states — UI-10.1 to UI-10.4
+- [ ] T117 Reveal keeps a way back to your day while hunts remain — UI-4.5

@@ -91,7 +91,7 @@ Missed:
    Rate this chart: (🧭) (💀) (skip)
               [ Bury your chest ]
 ```
-If already buried today: primary becomes [Hunt another chart] or [See results].
+If already buried today: primary becomes [Hunt another chart] with a quiet [See results] beside it while hunts remain, or [See results] when none do. *Amended 3 Dec (red team pass 12): before this, a player with hunts left had no way back to their day, share or boards.*
 
 ## W6 · Bury
 ```
