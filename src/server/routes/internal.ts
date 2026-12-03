@@ -4,8 +4,8 @@ import { context, redis, type TaskResponse } from '@devvit/web/server';
 import type { TriggerResponse, UiResponse } from '@devvit/web/shared';
 import { serverCopy } from '../copy.ts';
 import { redditPort } from '../jobs/reddit-port.ts';
-import { runDaily } from '../services/daily.ts';
-import { utcDay } from '../../shared/day.ts';
+import { runDaily, runScheduled } from '../services/daily.ts';
+import { LAUNCH_DAY, utcDay } from '../../shared/day.ts';
 import { onCommentDeleted, onPostDeleted } from '../services/cleanup.ts';
 import { applyReview, reviewQueue } from '../services/reports.ts';
 import { isRecord } from '../store/guards.ts';
@@ -20,7 +20,11 @@ const postUrl = (postId: string): string =>
 
 internal.post('/jobs/daily', async (c) => {
   try {
-    const r = await runDaily(redis, redditPort, Date.now());
+    const r = await runScheduled(redis, redditPort, Date.now());
+    if (r === null) {
+      console.log(`daily: before launch, Day 1 posts on ${LAUNCH_DAY}`);
+      return c.json<TaskResponse>({}, 200);
+    }
     console.log(
       `daily: day ${r.dayNumber} ${r.created ? 'posted' : 'already posted'} ${r.postId}`
     );
@@ -33,11 +37,12 @@ internal.post('/jobs/daily', async (c) => {
 
 internal.post('/triggers/install', async (c) => {
   try {
-    const r = await runDaily(redis, redditPort, Date.now());
-    return c.json<TriggerResponse>(
-      { status: 'success', message: `day ${r.dayNumber}: ${r.postId}` },
-      200
-    );
+    const r = await runScheduled(redis, redditPort, Date.now());
+    const message =
+      r === null
+        ? `before launch: Day 1 posts at 00:00 UTC on ${LAUNCH_DAY}`
+        : `day ${r.dayNumber}: ${r.postId}`;
+    return c.json<TriggerResponse>({ status: 'success', message }, 200);
   } catch (e) {
     console.error(`install: daily job failed: ${String(e)}`);
     return c.json<TriggerResponse>(

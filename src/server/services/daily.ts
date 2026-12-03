@@ -106,6 +106,18 @@ export const runDaily = async (
   return r;
 };
 
+/**
+ * The scheduler and the install trigger (DAY-1.7). Before LAUNCH_DAY they post nothing and
+ * return null, so installing early in the public sub never shows a "Day -1"; Day 1 posts on
+ * its own. The moderator menu calls runDaily directly and still posts, for the test subs.
+ */
+export const runScheduled = async (
+  kv: Kv,
+  port: DailyPort,
+  nowMs: number
+): Promise<DailyResult | null> =>
+  dayNumber(utcDay(nowMs)) < 1 ? null : runDaily(kv, port, nowMs);
+
 const todaysModifier = async (kv: Kv, day: string): Promise<Modifier> => {
   const yesterday = addDays(day, -1);
   const prev = await readDay(kv, yesterday);
