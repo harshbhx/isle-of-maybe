@@ -4,21 +4,22 @@ Paste-ready text for the Devpost project page (project 1323868). It is written a
 
 **How to use this file**
 
-1. **Gallery:** upload the nine files in [`docs/assets/devpost/`](../assets/devpost/) in their number order (00 to 08), with the captions below. Each GIF is 900 × 600 and under 5 MB.
+1. **Gallery:** upload the ten files in [`docs/assets/devpost/`](../assets/devpost/) in their number order (00 to 09), with the captions below. Each GIF is 900 × 600 and under 5 MB; the desktop still is 1440 × 960.
 2. **Story:** paste everything under "Story" into the "About the project" field. Devpost reads Markdown; the GIFs load from the repo on GitHub, so the repo must be public and these files must be on `main`.
 3. **Tagline** and **Built with** go in their own fields.
 
-| #   | Gallery file      | Caption                                                                                                     |
-| --- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| 00  | `00-open.gif`     | A new island every day, the same for everyone, in one of six biomes.                                        |
-| 01  | `01-pick.gif`     | Entry I: pick one of three maps drawn by strangers from memory.                                             |
-| 02  | `02-follow.gif`   | Entry II: follow it into the mist on the real 3D island.                                                    |
-| 03  | `03-tide.gif`     | Entry III: beat the tide. Every hunt has 150 seconds.                                                       |
-| 04  | `04-dig.gif`      | Entry IV: three shovels. Find it, and the chest bursts out in gold, engraved with who buried it.            |
-| 05  | `05-chart.gif`    | Entry V: bury your chest where you've been, then draw the way from memory. The Ink check grades it at once. |
-| 06  | `06-tomorrow.gif` | Entry VI: tomorrow's Dispatch says how many sailors your map led to gold.                                   |
-| 07  | `07-living.gif`   | Entry VII: other redditors hunt beside you as lantern-lit ghosts.                                           |
-| 08  | `08-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                               |
+| #   | Gallery file      | Caption                                                                                                            |
+| --- | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 00  | `00-open.gif`     | A new island every day, the same for everyone, in one of six biomes.                                               |
+| 01  | `01-pick.gif`     | Entry I: pick one of three maps drawn by strangers from memory.                                                    |
+| 02  | `02-follow.gif`   | Entry II: follow it into the mist on the real 3D island.                                                           |
+| 03  | `03-tide.gif`     | Entry III: beat the tide. Every hunt has 150 seconds.                                                              |
+| 04  | `04-dig.gif`      | Entry IV: three shovels. Find it, and the chest bursts out in gold, engraved with who buried it.                   |
+| 05  | `05-chart.gif`    | Entry V: bury your chest where you've been, then draw the way from memory. The Ink check grades it at once.        |
+| 06  | `06-tomorrow.gif` | Entry VI: tomorrow's Dispatch says how many sailors your map led to gold.                                          |
+| 07  | `07-living.gif`   | Entry VII: other redditors hunt beside you as lantern-lit ghosts.                                                  |
+| 08  | `08-desktop.png`  | On a desktop the game becomes a chart room: the day's island framed beside your paper, over an engraved sea chart. |
+| 09  | `09-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                                      |
 
 **Tagline (200 characters max):** A new 3D island every day. Follow a map a stranger drew from memory to their buried chest, then bury yours and chart it. Tomorrow, see how many sailors your map led to gold.
 
@@ -103,6 +104,10 @@ This only works on Reddit:
 
 Each island is one of six biomes (Tropical, Volcanic, Autumn, Mangrove, Frost and Coral), and each weekday has a twist: Twins, Low tide, Thick jungle, Sea fog and Lantern night. The feed never shows the same island twice in a row.
 
+On a desktop, the game becomes a chart room: the day's island hangs framed beside your paper, over an engraved sea chart.
+
+![The chart room on a desktop](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/08-desktop.png)
+
 ## Decisions that shaped it
 
 Every one of these was a call we made by hand, often against the easier option:
@@ -152,4 +157,4 @@ The gap between a real place and a remembered map is a better puzzle than anythi
 - Seasonal islands.
 - Letting subreddits run their own archipelago.
 
-![Trust a stranger's map. Play today's island on r/IsleOfMaybe](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/08-outro.png)
+![Trust a stranger's map. Play today's island on r/IsleOfMaybe](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/devpost/09-outro.png)
