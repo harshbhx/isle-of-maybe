@@ -10,6 +10,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 - **DAY-1.5** WHERE a moderator uses "Post today's island" or "Re-run daily job", THE server SHALL run the same idempotent job.
 - **DAY-1.6** THE server SHALL freeze a day's seed once its post exists and never regenerate it.
 - **DAY-1.7** WHILE today is before `LAUNCH_DAY` (Day 1, 5 Dec), THE scheduler run (DAY-1.1) and the install trigger (DAY-1.4) SHALL post nothing and say that Day 1 comes on `LAUNCH_DAY`. The moderator menu (DAY-1.5) SHALL still post, so private test subreddits can play the days before launch. This lets the app be installed in the public demo subreddit early without a "Day -1" post; the scheduler posts Day 1 on its own. (Issue #314.)
+- **DAY-1.8** THE scheduler SHALL run the same idempotent job every hour (cron `0 * * * *`), not only at 00:00 UTC, so a run that Reddit drops is made up within the hour. A run whose post already exists SHALL create no second post (DAY-1.5); it only fills a missing sticky, the captain charts and pending flair. (Reddit skipped the 00:00 UTC run on 3 Dec on both test subs; issue #316.)
 
 ## DAY-2 Modifiers
 - **DAY-2.1** THE engine SHALL map UTC weekdays to modifiers: Mon Clear skies, Tue Twins, Wed Low tide, Thu Thick jungle, Fri Sea fog, Sat Lantern night, Sun Clear skies. (The Sunday Storm idea, one landmark moved at noon, was dropped: it would change the true island mid-day and break charts drawn that morning. Issue #117.)

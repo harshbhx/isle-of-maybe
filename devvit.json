@@ -34,7 +34,7 @@
     "tasks": {
       "daily-island": {
         "endpoint": "/internal/jobs/daily",
-        "cron": "0 0 * * *"
+        "cron": "0 * * * *"
       }
     }
   },
