@@ -1,17 +1,11 @@
 // W1 · Inline splash (DAY-3, UI-1.2): what the game is, today's coastline, live counts, streak and one
 // Set sail button. No canvas, no gesture capture, nothing scrolls; the game opens in expanded mode.
-import keyAutumn from './assets/keyart-autumn.webp';
-import keyCoral from './assets/keyart-coral.webp';
-import keyFrost from './assets/keyart-frost.webp';
-import keyMangrove from './assets/keyart-mangrove.webp';
-import keyTropical from './assets/keyart-tropical.webp';
-import keyVolcanic from './assets/keyart-volcanic.webp';
 import './index.css';
 
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { InitResponse } from '../shared/api.ts';
-import { biomeFor, type Biome } from '../shared/biome.ts';
+import { biomeFor } from '../shared/biome.ts';
 import { dayLabel, IMPLEMENTED_MODIFIERS } from '../shared/day.ts';
 import { LANDMARK_GLYPHS, X_GLYPH } from '../shared/glyphs.ts';
 import { generateIsland } from '../shared/island.ts';
@@ -23,18 +17,9 @@ import { Glyph } from './components/Glyph.tsx';
 import { Logo } from './components/Logo.tsx';
 import { CoinIcon, FlameIcon, ShovelIcon } from './components/ui.tsx';
 import { copy, fmt } from './copy.ts';
+import { KEY_ART } from './key-art.ts';
 import { get } from './lib/api.ts';
 import { go, listen, openGame } from './lib/platform.ts';
-
-// Today's whole island in each biome, rendered by the game itself (DAY-3.6); only today's is fetched.
-const KEY_ART: Record<Biome, string> = {
-  tropical: keyTropical,
-  volcanic: keyVolcanic,
-  autumn: keyAutumn,
-  mangrove: keyMangrove,
-  frost: keyFrost,
-  coral: keyCoral,
-};
 
 export const Splash = () => {
   const [init, setInit] = useState<InitResponse | null>(null);

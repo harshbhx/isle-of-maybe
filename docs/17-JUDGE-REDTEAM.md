@@ -261,3 +261,22 @@ After the fixes, all checks are clean:
 - both walkthroughs (no console errors);
 - axe (0 violations on all twelve screens);
 - 204 unit tests.
+
+## Pass 12: every screen at phone and desktop size, every state (3 Dec)
+
+Red team photographed every screen at 390 × 844 and 1440 × 900, forced the empty, error and loading states on the boards, and replayed a day as a player who had already buried. They also re-ran QA (21 of 21 before, 22 of 22 after), axe, the server battery and the walkthroughs. Blue team fixed what they found in the chart-room PR.
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J51 | At 1440 px, Dispatch, Result and Leaderboards were a 520 px strip at the top of an empty sea, so a judge on a desktop saw mostly blank teal | A chart room from 1024 px: a faint engraved sea chart behind the frame, and spreads with a framed biome painting (Dispatch, Result) or a drawing of flagged posts (Leaderboards) beside the card, centred | UI-10.1, UI-10.2 |
+| J52 | Empty, error and loading states were a line of text on the sea | An empty chest, a bottle at sea and a compass whose needle swings (still under reduced motion), each drawn in code and hidden from assistive tech | UI-10.3 |
+| J53 | After burying, a later hunt's reveal only offered "Hunt another chart", so with hunts left there was no way back to your day, Share or the boards | A quiet "See results" sits under the primary button while hunts remain | UI-4.5 |
+| J54 | The boards and the bury screen said "Lost at sea. Try again." with nothing to tap | Both now have a retry that fetches again | UI-8.1 |
+| J55 | The walkthrough and a11y runs dug three times on whatever tile they reached; on a slow first 3D frame that was the same tile, which one shovel per hole refuses, so the runs failed on their first go after a restart | Both keep stepping to a fresh tile and digging until the reveal shows | (tooling) |
+
+After the fixes:
+- QA: 22 of 22, including the new J11 chart room check at 1440 and 390 px.
+- axe: 0 violations on all twelve screens.
+- The server battery: 58 of 58.
+- Both walkthroughs: no console errors apart from the headless GPU driver notes.
+- Game JavaScript: 267 KB gzip against the 450 KB budget. The paintings are separate files and are only fetched on wide screens.

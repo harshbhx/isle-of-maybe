@@ -43,10 +43,12 @@ with sync_playwright() as p:
     btn('Skip').click(); pg.wait_for_timeout(1200); scan(pg, 'dispatch')
     btn("Today’s island →").click(); pg.wait_for_timeout(1500); scan(pg, 'pick')
     btn('Follow this chart').click(); pg.wait_for_timeout(3500); scan(pg, 'hunt')
-    for k in ['w', 'd', 'w']:
-        pg.keyboard.down(k); pg.wait_for_timeout(400); pg.keyboard.up(k); pg.wait_for_timeout(300)
+    # One shovel per hole (HUNT-4.8): keep stepping to a fresh tile and digging until the reveal shows.
+    for k in ['w', 'd', 'w', 'a', 's', 'd', 'w', 'a']:
+        if pg.get_by_role("button", name="Skip").count(): break
+        pg.keyboard.down(k); pg.wait_for_timeout(1000); pg.keyboard.up(k); pg.wait_for_timeout(500)
         pg.keyboard.press('Space'); pg.wait_for_timeout(3500)
-    pg.wait_for_timeout(5000); scan(pg, 'reveal')
+    pg.wait_for_timeout(2000); scan(pg, 'reveal')
     btn('Skip').click(); pg.wait_for_timeout(1000)
     btn('Bury your chest').click(); pg.wait_for_timeout(2500); scan(pg, 'bury')
     for k in ['ArrowUp'] * 6:

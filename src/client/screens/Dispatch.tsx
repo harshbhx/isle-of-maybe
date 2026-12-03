@@ -1,5 +1,9 @@
 // W2 · Dispatch (DAY-5): the first screen of a new day when your charts have news, or a sample card
 // once for first-timers. Live counters, tier progress, then on to today's island.
+import { Painting } from '../components/art.tsx';
+import { Spread } from '../components/Spread.tsx';
+import { KEY_ART } from '../key-art.ts';
+import { biomeFor } from '../../shared/biome.ts';
 import { DeleteChart } from '../components/DeleteChart.tsx';
 import { useMemo } from 'react';
 import type { DispatchChart } from '../../shared/api.ts';
@@ -68,12 +72,32 @@ export const Dispatch = ({
 }) => {
   const { init } = useApp();
   const { charts, tier } = init.dispatch;
+  // The spread's painting (UI-10.2): the island of your newest chart, or today's on the sample card.
+  const first = sample ? undefined : charts[0];
+  const lead =
+    first === undefined
+      ? {
+          seed: init.island.seed,
+          plaque: fmt(copy.splash.day, {
+            n: init.dayNumber,
+            island: init.island.name,
+          }),
+        }
+      : {
+          seed: first.island.seed,
+          plaque: fmt(copy.splash.day, {
+            n: first.dayNumber,
+            island: first.island.name,
+          }),
+        };
   const pct =
     tier.next === null
       ? 100
       : Math.min(100, Math.round((100 * tier.finds) / tier.next.at));
   return (
-    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3 p-3">
+    <Spread
+      art={<Painting src={KEY_ART[biomeFor(lead.seed)]} plaque={lead.plaque} />}
+    >
       <Card torn className="anim-rise flex flex-col gap-3">
         <Title>{copy.dispatch.title}</Title>
         {sample ? (
@@ -125,6 +149,6 @@ export const Dispatch = ({
           {copy.dispatch.cta}
         </Button>
       </Card>
-    </div>
+    </Spread>
   );
 };

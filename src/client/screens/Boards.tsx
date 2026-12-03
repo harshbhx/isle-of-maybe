@@ -1,5 +1,7 @@
 // W11 · Leaderboards and Hall of Charts (COM-3, COM-4): tabs, top 10, your own row pinned below if
 // you're further down, and past days' best charts as read-only parchments.
+import { Painting, SandbarPosts } from '../components/art.tsx';
+import { Spread } from '../components/Spread.tsx';
 import { useEffect, useMemo, useState } from 'react';
 import type {
   BoardKind,
@@ -12,7 +14,14 @@ import { goldenOf } from '../../shared/hall.ts';
 import { generateIsland } from '../../shared/island.ts';
 import { useApp } from '../app-context.ts';
 import { ChartView } from '../components/ChartView.tsx';
-import { Button, ErrorState, Loading, Tabs, Title } from '../components/ui.tsx';
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  Loading,
+  Tabs,
+  Title,
+} from '../components/ui.tsx';
 import { copy, fmt } from '../copy.ts';
 import { get } from '../lib/api.ts';
 
@@ -60,6 +69,8 @@ const Board = ({ kind }: { kind: BoardKind }) => {
   const { init } = useApp();
   const [data, setData] = useState<BoardResponse | null>(null);
   const [err, setErr] = useState(false);
+  // Bumped by the retry button: a failed board can be fetched again (UI-8.1).
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     get<BoardResponse>(`/boards/${kind}`).then(
@@ -69,11 +80,20 @@ const Board = ({ kind }: { kind: BoardKind }) => {
     return () => {
       live = false;
     };
-  }, [kind]);
-  if (err) return <ErrorState message={copy.err.network} />;
+  }, [kind, tries]);
+  if (err)
+    return (
+      <ErrorState
+        message={copy.err.network}
+        onRetry={() => {
+          setErr(false);
+          setData(null);
+          setTries((t) => t + 1);
+        }}
+      />
+    );
   if (data === null) return <Loading />;
-  if (data.rows.length === 0)
-    return <p className="p-6 text-center text-seafoam">{copy.boards.empty}</p>;
+  if (data.rows.length === 0) return <EmptyState message={copy.boards.empty} />;
   const unit = kind === 'trusted' ? '%' : '';
   const meName = init.user.name;
   const inTop =
@@ -142,6 +162,7 @@ const HallDayCard = ({ day }: { day: HallDay }) => {
 const Hall = () => {
   const [data, setData] = useState<HallResponse | null>(null);
   const [err, setErr] = useState(false);
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     get<HallResponse>('/hall').then(
@@ -151,11 +172,20 @@ const Hall = () => {
     return () => {
       live = false;
     };
-  }, []);
-  if (err) return <ErrorState message={copy.err.network} />;
+  }, [tries]);
+  if (err)
+    return (
+      <ErrorState
+        message={copy.err.network}
+        onRetry={() => {
+          setErr(false);
+          setData(null);
+          setTries((t) => t + 1);
+        }}
+      />
+    );
   if (data === null) return <Loading />;
-  if (data.days.length === 0)
-    return <p className="p-6 text-center text-seafoam">{copy.boards.empty}</p>;
+  if (data.days.length === 0) return <EmptyState message={copy.boards.empty} />;
   return (
     <div className="flex flex-col gap-3">
       {data.days.map((d) => (
@@ -169,7 +199,18 @@ export const Boards = () => {
   const app = useApp();
   const [tab, setTab] = useState<Tab>('goldDay');
   return (
-    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-3 p-3">
+    <Spread
+      art={
+        <Painting
+          plaque={fmt(copy.splash.day, {
+            n: app.init.dayNumber,
+            island: app.init.island.name,
+          })}
+        >
+          <SandbarPosts />
+        </Painting>
+      }
+    >
       <Title className="text-foam">{copy.boards.title}</Title>
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
       <p className="text-sm text-seafoam">{copy.boards.about[tab]}</p>
@@ -181,6 +222,6 @@ export const Boards = () => {
       >
         {copy.boards.back}
       </Button>
-    </div>
+    </Spread>
   );
 };

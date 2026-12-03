@@ -188,6 +188,27 @@
   }
 }
 
+/* Loading: the compass needle hunts for north (UI-10.3). Reduced motion: it stays still. */
+@keyframes needle {
+  0% {
+    transform: rotate(-28deg);
+  }
+  55% {
+    transform: rotate(18deg);
+  }
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+.anim-needle {
+  animation: needle 1.6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-needle {
+    animation: none;
+  }
+}
+
 /* Found: eight coins arc up to the gold counter (docs/03-DESIGN.md §8). Reduced motion: none. */
 @keyframes coin-arc {
   0% {

@@ -177,6 +177,16 @@ export const Reveal = ({
         <Button kind="gold" className="w-full" onClick={next.go}>
           {next.label}
         </Button>
+        {/* With the chest in and hunts left, your day is still one tap away (UI-4.5, W5). */}
+        {u.buried && u.huntsLeft > 0 && (
+          <Button
+            kind="quiet"
+            className="-mt-1 w-full"
+            onClick={() => app.go({ k: 'result' })}
+          >
+            {copy.reveal.results}
+          </Button>
+        )}
       </Card>
     </div>
   );
