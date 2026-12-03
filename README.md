@@ -98,7 +98,7 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 | [`tools/qa/splash_contrast.py`](tools/qa/splash_contrast.py)                 | Every line of the feed splash at 4.5:1 or better over the island art                        |
 | [Judge red team](docs/17-JUDGE-REDTEAM.md)                                   | 50 findings, each fixed with a spec, a test and a pull request                              |
 
-Everything is spec-driven: 240 numbered requirements in [`specs/`](specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
+Everything is spec-driven: 245 numbered requirements in [`specs/`](specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
 
 <details>
 <summary><b>For moderators</b></summary>
