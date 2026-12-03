@@ -14,3 +14,4 @@
 - [x] T35d Splash button names what opens next for a returning player — DAY-3.7
 - [x] T114 Journeys: telemetry routes, permission and client events — DAY-9.1 to DAY-9.6
 - [x] T118 (#314) No automatic post before launch: the scheduler and install trigger wait for Day 1 — DAY-1.7
+- [x] T119 (#316) Hourly daily job, so a dropped midnight run is made up within the hour — DAY-1.8

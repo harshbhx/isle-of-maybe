@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { validateChart } from '../../shared/chart.ts';
 import { generateIsland } from '../../shared/island.ts';
@@ -134,6 +135,43 @@ test('DAY-1.7 the scheduler posts Day 1 at 00:00 UTC on launch day', async () =>
   assert.equal(r.day, '2026-12-05');
   assert.equal(r.dayNumber, 1);
   assert.match(port.posts[0] ?? '', /^Isle of Maybe · Day 1 — /);
+});
+
+test('DAY-1.8 hourly runs on one day make one post; a dropped midnight is made up at 01:00', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  const runs = [
+    '2026-12-05T00:00:03Z',
+    '2026-12-05T01:00:02Z',
+    '2026-12-05T23:00:04Z',
+  ];
+  const results = [];
+  for (const at of runs)
+    results.push(await runScheduled(kv, port, Date.parse(at)));
+  assert.deepEqual(
+    results.map((r) => r?.created),
+    [true, false, false]
+  );
+  assert.equal(port.posts.length, 1);
+  assert.equal(port.stickies.length, 1);
+  // 6 Dec: the 00:00 run never came; the 01:00 run posts Day 2.
+  const late = await runScheduled(kv, port, Date.parse('2026-12-06T01:00:02Z'));
+  assert.equal(late?.created, true);
+  assert.equal(late?.day, '2026-12-06');
+  assert.match(port.posts[1] ?? '', /^Isle of Maybe · Day 2 — /);
+});
+
+test('DAY-1.8 devvit.json runs the daily job every hour', () => {
+  const config: unknown = JSON.parse(
+    readFileSync(new URL('../../../devvit.json', import.meta.url), 'utf8')
+  );
+  const task = (
+    config as {
+      scheduler: { tasks: Record<string, { endpoint: string; cron: string }> };
+    }
+  ).scheduler.tasks['daily-island'];
+  assert.equal(task?.endpoint, '/internal/jobs/daily');
+  assert.equal(task?.cron, '0 * * * *');
 });
 
 test('CHART-4.1 the daily job leaves no player-data key without a TTL', async () => {

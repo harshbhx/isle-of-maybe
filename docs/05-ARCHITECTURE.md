@@ -68,7 +68,7 @@ isle-of-maybe/
   },
   "scheduler": {
     "tasks": {
-      "daily-island": { "endpoint": "/internal/jobs/daily", "cron": "0 0 * * *" }
+      "daily-island": { "endpoint": "/internal/jobs/daily", "cron": "0 * * * *" }
     }
   },
   "triggers": {
@@ -212,7 +212,7 @@ Deterministic: same seed → same island on client and server.
 
 30 days × ~0.8 MB ≈ 24 MB at 500 players/day. Fine. Treat every write as able to fail with a quota error (show the "ship's log is full" state, PRD §11).
 
-## 9. Daily job (`/internal/jobs/daily`, cron `0 0 * * *` UTC)
+## 9. Daily job (`/internal/jobs/daily`, cron `0 * * * *` UTC: hourly, DAY-1.8)
 
 Idempotent: `hSetNX day:{d} postId` guards creation.
 1. Compute today's seed (with overrides), modifier, name.
