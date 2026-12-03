@@ -69,6 +69,8 @@ const Board = ({ kind }: { kind: BoardKind }) => {
   const { init } = useApp();
   const [data, setData] = useState<BoardResponse | null>(null);
   const [err, setErr] = useState(false);
+  // Bumped by the retry button: a failed board can be fetched again (UI-8.1).
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     get<BoardResponse>(`/boards/${kind}`).then(
@@ -78,8 +80,18 @@ const Board = ({ kind }: { kind: BoardKind }) => {
     return () => {
       live = false;
     };
-  }, [kind]);
-  if (err) return <ErrorState message={copy.err.network} />;
+  }, [kind, tries]);
+  if (err)
+    return (
+      <ErrorState
+        message={copy.err.network}
+        onRetry={() => {
+          setErr(false);
+          setData(null);
+          setTries((t) => t + 1);
+        }}
+      />
+    );
   if (data === null) return <Loading />;
   if (data.rows.length === 0) return <EmptyState message={copy.boards.empty} />;
   const unit = kind === 'trusted' ? '%' : '';
@@ -150,6 +162,7 @@ const HallDayCard = ({ day }: { day: HallDay }) => {
 const Hall = () => {
   const [data, setData] = useState<HallResponse | null>(null);
   const [err, setErr] = useState(false);
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     get<HallResponse>('/hall').then(
@@ -159,8 +172,18 @@ const Hall = () => {
     return () => {
       live = false;
     };
-  }, []);
-  if (err) return <ErrorState message={copy.err.network} />;
+  }, [tries]);
+  if (err)
+    return (
+      <ErrorState
+        message={copy.err.network}
+        onRetry={() => {
+          setErr(false);
+          setData(null);
+          setTries((t) => t + 1);
+        }}
+      />
+    );
   if (data === null) return <Loading />;
   if (data.days.length === 0) return <EmptyState message={copy.boards.empty} />;
   return (

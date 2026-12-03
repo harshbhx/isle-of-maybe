@@ -35,6 +35,8 @@ export const Bury = () => {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const loggedIn = init.user.loggedIn;
+  // Bumped by the retry button when the walked tiles failed to load (UI-8.1).
+  const [tries, setTries] = useState(0);
 
   useEffect(() => {
     if (!loggedIn) return;
@@ -46,7 +48,7 @@ export const Bury = () => {
     return () => {
       live = false;
     };
-  }, [loggedIn]);
+  }, [loggedIn, tries]);
 
   // Buryable = seen, walkable, not the dock, not a landmark (CHART-1.4; the server checks again).
   const allowed = useMemo(() => {
@@ -156,7 +158,16 @@ export const Bury = () => {
       </div>
     );
   }
-  if (err !== null && seen === null) return <ErrorState message={err} />;
+  if (err !== null && seen === null)
+    return (
+      <ErrorState
+        message={err}
+        onRetry={() => {
+          setErr(null);
+          setTries((t) => t + 1);
+        }}
+      />
+    );
   if (seen === null) return <Loading />;
   const depth = pick === null ? null : depthClass(pick, island.landmarks);
 
