@@ -6,7 +6,12 @@ import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
 import { DAY, alice } from '../testing/fixtures.ts';
 import { initFor } from './init.ts';
-import { captainChartId, runDaily, type DailyPort } from './daily.ts';
+import {
+  captainChartId,
+  runDaily,
+  runScheduled,
+  type DailyPort,
+} from './daily.ts';
 import { readDay } from './island.ts';
 
 const NOW = Date.parse('2026-12-07T00:00:05Z'); // Monday, day 3
@@ -103,6 +108,32 @@ test('DAY-1.6 the seed is frozen once stored', async () => {
   await runDaily(kv, fakePort(), NOW);
   const rec = await readDay(kv, '2026-12-07');
   assert.equal(rec?.seed, generateIsland('frozen-seed', 'clear').seed);
+});
+
+test('DAY-1.7 before launch the scheduler and install post nothing; the menu path still posts', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  for (const at of ['2026-12-03T18:00:00Z', '2026-12-04T23:59:59Z']) {
+    assert.equal(await runScheduled(kv, port, Date.parse(at)), null, at);
+  }
+  assert.equal(port.posts.length, 0);
+  assert.equal(port.stickies.length, 0);
+  assert.equal(await readDay(kv, '2026-12-03'), null);
+  // A moderator's "Post today's island" calls runDaily and still posts (test subs).
+  const menu = await runDaily(kv, port, Date.parse('2026-12-03T18:00:00Z'));
+  assert.equal(menu.created, true);
+  assert.match(port.posts[0] ?? '', /^Isle of Maybe · Day -1 — /);
+});
+
+test('DAY-1.7 the scheduler posts Day 1 at 00:00 UTC on launch day', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  const r = await runScheduled(kv, port, Date.parse('2026-12-05T00:00:03Z'));
+  assert.ok(r !== null);
+  assert.equal(r.created, true);
+  assert.equal(r.day, '2026-12-05');
+  assert.equal(r.dayNumber, 1);
+  assert.match(port.posts[0] ?? '', /^Isle of Maybe · Day 1 — /);
 });
 
 test('CHART-4.1 the daily job leaves no player-data key without a TTL', async () => {
