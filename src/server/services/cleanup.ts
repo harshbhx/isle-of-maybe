@@ -1,7 +1,8 @@
 // Honouring deletions (COM-1.4, COM-2.5): a deleted island post takes its day's charts, stats and
 // indexes with it; a deleted share comment clears the chart's link so it can be shared again.
 import { K } from '../store/keys.ts';
-import type { Kv } from '../store/kv.ts';
+import { TTL, hSetTtl, type Kv } from '../store/kv.ts';
+import { POST_DELETED } from './island.ts';
 import { deleteChart } from './reports.ts';
 
 /** Returns how many charts were removed; 0 when the post wasn't an island. */
@@ -30,9 +31,12 @@ export const onPostDeleted = async (
     K.chartsCaptain(day),
     K.dayCounts(day),
     K.trustedCache(day),
-    K.day(day),
     K.postDay(postId)
   );
+  // Keep the frozen day as a tombstone (rule 9), so the hourly job doesn't post it again and the
+  // moderator menu can repost the same island (DAY-1.10). Its sticky went with the post.
+  await hSetTtl(kv, K.day(day), { postId: POST_DELETED }, TTL.day);
+  await kv.hDel(K.day(day), ['shareCommentId']);
   return ids.size;
 };
 

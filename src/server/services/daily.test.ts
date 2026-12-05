@@ -3,12 +3,16 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { validateChart } from '../../shared/chart.ts';
 import { generateIsland } from '../../shared/island.ts';
+import { ApiError } from '../store/errors.ts';
 import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
 import { DAY, alice } from '../testing/fixtures.ts';
+import { onPostDeleted } from './cleanup.ts';
 import { initFor } from './init.ts';
 import {
+  CLAIM_LEASE_MS,
   captainChartId,
+  dailySummary,
   runDaily,
   runScheduled,
   type DailyPort,
@@ -263,4 +267,126 @@ test('DAY-8.1 the crew goal comes from the setting, clamped, with 50 by default'
   assert.equal((await readDay(kv2, DAY))?.goal, 50);
   const init = await initFor(kv2, alice, DAY, NOW);
   assert.equal(init.tomorrow.modifier, 'twins');
+});
+
+test('DAY-1.9 a run that finds a fresh claim posts nothing and says another run is posting', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await kv.hSet(K.day(DAY), { postId: `pending:${NOW - 60_000}` });
+  const sched = await runScheduled(kv, port, NOW);
+  assert.ok(sched !== null);
+  assert.equal(sched.skipped, 'busy');
+  assert.equal(sched.created, false);
+  assert.equal(sched.postId, '');
+  assert.equal(dailySummary(sched), 'day 3 is being posted by another run');
+  // The moderator menu is held off the same way.
+  const menu = await runDaily(kv, port, NOW, { repostDeleted: true });
+  assert.equal(menu.skipped, 'busy');
+  assert.equal(port.posts.length, 0);
+  assert.equal(port.stickies.length, 0);
+  assert.equal(await readDay(kv, DAY), null);
+});
+
+test('DAY-1.9 the scheduler and the menu at the same moment make one post', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  const [a, b] = await Promise.all([
+    runScheduled(kv, port, NOW),
+    runDaily(kv, port, NOW + 2, { repostDeleted: true }),
+  ]);
+  assert.deepEqual([a?.skipped, b?.skipped].sort(), ['busy', null].sort());
+  assert.equal(port.posts.length, 1);
+  assert.equal(port.stickies.length, 1);
+});
+
+test('DAY-1.9 a stale claim or a legacy bare "pending" is taken over with a fresh claim first', async () => {
+  for (const held of [`pending:${NOW - CLAIM_LEASE_MS - 1}`, 'pending']) {
+    const kv = new FakeKv();
+    const port = fakePort();
+    await kv.hSet(K.day(DAY), { postId: held });
+    const claimAtPost: (string | undefined)[] = [];
+    const r = await runDaily(
+      kv,
+      {
+        ...port,
+        createPost: async (title, data) => {
+          claimAtPost.push(await kv.hGet(K.day(DAY), 'postId'));
+          return port.createPost(title, data);
+        },
+      },
+      NOW
+    );
+    assert.equal(r.created, true, held);
+    assert.equal(r.skipped, null, held);
+    assert.deepEqual(claimAtPost, [`pending:${NOW}`], held);
+    assert.equal((await readDay(kv, DAY))?.postId, 't3_post1', held);
+  }
+});
+
+test('DAY-1.10 a deleted post leaves a tombstone: the scheduler posts nothing, the menu reposts the same island', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await runDaily(kv, port, NOW);
+  const before = await readDay(kv, DAY);
+  assert.ok(before !== null);
+  await onPostDeleted(kv, before.postId);
+
+  const tomb = await kv.hGetAll(K.day(DAY));
+  assert.equal(tomb.postId, 'deleted');
+  assert.equal(tomb.shareCommentId, undefined);
+  assert.equal(tomb.seed, before.seed);
+  assert.equal(tomb.modifier, before.modifier);
+  assert.equal(tomb.name, before.name);
+  assert.equal(tomb.goal, String(before.goal));
+  assert.equal(await readDay(kv, DAY), null);
+  await assert.rejects(initFor(kv, alice, DAY, NOW), ApiError);
+
+  for (const h of [1, 2, 23]) {
+    const r = await runScheduled(kv, port, NOW + h * 3_600_000);
+    assert.equal(r?.skipped, 'deleted');
+    assert.equal(
+      r === null ? '' : dailySummary(r),
+      'day 3 was deleted; post it again from the menu'
+    );
+  }
+  assert.equal(port.posts.length, 1);
+
+  const menu = await runDaily(kv, port, NOW + 3_600_000, {
+    repostDeleted: true,
+  });
+  assert.equal(menu.created, true);
+  assert.equal(menu.postId, 't3_post2');
+  assert.deepEqual(port.posts, [port.posts[0], port.posts[0]]);
+  const after = await readDay(kv, DAY);
+  assert.equal(after?.seed, before.seed);
+  assert.equal(after?.name, before.name);
+  assert.equal(after?.shareCommentId, 't1_c2');
+  assert.equal(await kv.get(K.postDay('t3_post2')), DAY);
+  assert.equal(await kv.zCard(K.chartsCaptain(DAY)), 3);
+  const later = await runScheduled(kv, port, NOW + 2 * 3_600_000);
+  assert.equal(later?.created, false);
+  assert.equal(port.posts.length, 2);
+});
+
+test('DAY-1.10 the next day treats a deleted yesterday as missing: weekday modifier, no naming', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW - 86_400_000);
+  const y = await readDay(kv, '2026-12-06');
+  assert.ok(y !== null);
+  await kv.hSet(K.dayCounts('2026-12-06'), { found: '999' });
+  await onPostDeleted(kv, y.postId);
+  const asked: string[] = [];
+  await runDaily(
+    kv,
+    {
+      ...fakePort(),
+      replies: async (id) => {
+        asked.push(id);
+        return [];
+      },
+    },
+    NOW
+  );
+  assert.deepEqual(asked, []);
+  assert.equal((await readDay(kv, DAY))?.modifier, 'clear');
 });

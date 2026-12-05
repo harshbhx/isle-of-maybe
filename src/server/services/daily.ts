@@ -18,7 +18,13 @@ import { K } from '../store/keys.ts';
 import { TTL, hSetOnce, hSetTtl, type Kv } from '../store/kv.ts';
 import { pickName, type NameReply } from '../../shared/naming.ts';
 import { applyFlairs, type SetFlairs } from './flair.ts';
-import { asModifier, islandOf, readDay } from './island.ts';
+import {
+  POST_CLAIM,
+  POST_DELETED,
+  asModifier,
+  islandOf,
+  readDay,
+} from './island.ts';
 
 /** The two Reddit calls the job needs, so tests can fake them. */
 export type DailyPort = {
@@ -37,9 +43,23 @@ export type DailyPort = {
 export type DailyResult = {
   day: string;
   dayNumber: number;
+  /** '' when the run was skipped. */
   postId: string;
   created: boolean;
+  /**
+   * Why nothing was posted: 'busy' when another run holds a fresh claim (DAY-1.9), 'deleted'
+   * when the day's post was deleted and only the moderator menu posts it again (DAY-1.10).
+   */
+  skipped: 'busy' | 'deleted' | null;
 };
+
+export type DailyOptions = {
+  /** Post a day whose post was deleted again (DAY-1.10). Only the moderator menu sets it. */
+  repostDeleted?: boolean;
+};
+
+/** A claim younger than this belongs to a run that is still posting (DAY-1.9). */
+export const CLAIM_LEASE_MS = 10 * 60_000;
 
 export const captainChartId = (day: string, i: number): string =>
   `cap-${day}-${i}`;
@@ -95,14 +115,18 @@ export const storeCaptainCharts = async (
   }
 };
 
-/** The daily job: post today's island, then catch up on tier flair (COM-6.1). */
+/**
+ * The daily job: post today's island, then catch up on tier flair (COM-6.1). A run that finds
+ * another run posting leaves the flair to that run too.
+ */
 export const runDaily = async (
   kv: Kv,
   port: DailyPort,
-  nowMs: number
+  nowMs: number,
+  opts: DailyOptions = {}
 ): Promise<DailyResult> => {
-  const r = await postIsland(kv, port, nowMs);
-  await applyFlairs(kv, port.setFlairs);
+  const r = await postIsland(kv, port, nowMs, opts.repostDeleted === true);
+  if (r.skipped !== 'busy') await applyFlairs(kv, port.setFlairs);
   return r;
 };
 
@@ -110,6 +134,7 @@ export const runDaily = async (
  * The scheduler and the install trigger (DAY-1.7). Before LAUNCH_DAY they post nothing and
  * return null, so installing early in the public sub never shows a "Day -1"; Day 1 posts on
  * its own. The moderator menu calls runDaily directly and still posts, for the test subs.
+ * They never post a deleted day again (DAY-1.10).
  */
 export const runScheduled = async (
   kv: Kv,
@@ -117,6 +142,23 @@ export const runScheduled = async (
   nowMs: number
 ): Promise<DailyResult | null> =>
   dayNumber(utcDay(nowMs)) < 1 ? null : runDaily(kv, port, nowMs);
+
+/** The short log line for a run (DAY-1.9, DAY-1.10). */
+export const dailySummary = (r: DailyResult): string => {
+  if (r.skipped === 'busy')
+    return `day ${r.dayNumber} is being posted by another run`;
+  if (r.skipped === 'deleted')
+    return `day ${r.dayNumber} was deleted; post it again from the menu`;
+  return `day ${r.dayNumber} ${r.created ? 'posted' : 'already posted'} ${r.postId}`;
+};
+
+/** True for a `pending:{ms}` claim younger than the lease (DAY-1.9). */
+const freshClaim = (postId: string, nowMs: number): boolean => {
+  if (!postId.startsWith(`${POST_CLAIM}:`)) return false;
+  const at = Number(postId.slice(POST_CLAIM.length + 1));
+  // Either way round, so a little clock skew between instances still counts as fresh.
+  return Number.isFinite(at) && Math.abs(nowMs - at) < CLAIM_LEASE_MS;
+};
 
 const todaysModifier = async (kv: Kv, day: string): Promise<Modifier> => {
   const yesterday = addDays(day, -1);
@@ -143,54 +185,95 @@ const communityName = async (
   }
 };
 
+/** Name today's island once: yesterday's top reply, else the generated name (DAY-6.2). */
+const nameIsland = async (
+  kv: Kv,
+  port: DailyPort,
+  day: string,
+  generated: string
+): Promise<string> => {
+  const named = await communityName(kv, port, addDays(day, -1));
+  const name = named?.name ?? generated;
+  await hSetTtl(kv, K.day(day), { name, namedBy: named?.by ?? '' }, TTL.day);
+  return name;
+};
+
+const filled = (v: string | null | undefined): v is string =>
+  v !== null && v !== undefined && v !== '';
+
 const postIsland = async (
   kv: Kv,
   port: DailyPort,
-  nowMs: number
+  nowMs: number,
+  repostDeleted: boolean
 ): Promise<DailyResult> => {
   const day = utcDay(nowMs);
   const n = dayNumber(day);
+  const skip = (skipped: 'busy' | 'deleted'): DailyResult => ({
+    day,
+    dayNumber: n,
+    postId: '',
+    created: false,
+    skipped,
+  });
 
-  // Claim the day. Only the first caller creates a post (DAY-1.1, DAY-1.5).
-  const claimed = await hSetOnce(kv, K.day(day), 'postId', 'pending', TTL.day);
-  if (!claimed) {
-    const rec = await readDay(kv, day);
-    if (rec !== null) {
-      if (rec.shareCommentId === '') {
-        const sticky = await port.stickyComment(
-          rec.postId,
-          serverCopy.shareSticky(n)
-        );
-        await hSetTtl(kv, K.day(day), { shareCommentId: sticky }, TTL.day);
+  // Claim the day with the claim time. Only the claimant creates a post (DAY-1.1, DAY-1.5).
+  const claim = `${POST_CLAIM}:${nowMs}`;
+  if (!(await hSetOnce(kv, K.day(day), 'postId', claim, TTL.day))) {
+    const held = (await kv.hGet(K.day(day), 'postId')) ?? '';
+    if (held === POST_DELETED) {
+      if (!repostDeleted) return skip('deleted');
+    } else if (freshClaim(held, nowMs)) {
+      return skip('busy');
+    } else if (!held.startsWith(POST_CLAIM)) {
+      const rec = await readDay(kv, day);
+      if (rec !== null) {
+        if (rec.shareCommentId === '') {
+          const sticky = await port.stickyComment(
+            rec.postId,
+            serverCopy.shareSticky(n)
+          );
+          await hSetTtl(kv, K.day(day), { shareCommentId: sticky }, TTL.day);
+        }
+        await storeCaptainCharts(kv, day, rec.seed, rec.modifier);
+        return {
+          day,
+          dayNumber: n,
+          postId: rec.postId,
+          created: false,
+          skipped: null,
+        };
       }
-      await storeCaptainCharts(kv, day, rec.seed, rec.modifier);
-      return { day, dayNumber: n, postId: rec.postId, created: false };
     }
-    // A previous run claimed the day but died before posting: take over.
+    // The menu posting a deleted day again, or a stale claim whose run died: take over, and
+    // claim it first so a run starting now sees a fresh claim (DAY-1.9, DAY-1.10).
+    await hSetTtl(kv, K.day(day), { postId: claim }, TTL.day);
   }
 
-  // Freeze the seed and modifier the first time a day is generated (DAY-1.6). Yesterday's crew
-  // goal decides whether today is Lantern night (DAY-8.2).
-  const frozen = await kv.hMGet(K.day(day), ['seed', 'modifier']);
-  const existingSeed = frozen[0] ?? undefined;
-  const modifier =
-    frozen[1] !== null && frozen[1] !== undefined
-      ? asModifier(frozen[1])
-      : await todaysModifier(kv, day);
-  const goal = clampGoal(await port.crewGoal().catch(() => CREW_GOAL_DEFAULT));
-  const island = generateIsland(existingSeed ?? seedFor(day), modifier);
-  const named = await communityName(kv, port, addDays(day, -1));
-  const name = named?.name ?? island.name;
+  // Freeze seed, modifier, name and goal the first time a day is generated (DAY-1.6), so a
+  // takeover or a repost after a deletion makes the same island. Yesterday's crew goal decides
+  // whether today is Lantern night (DAY-8.2).
+  const [frozenSeed, frozenModifier, frozenName, frozenGoal] = await kv.hMGet(
+    K.day(day),
+    ['seed', 'modifier', 'name', 'goal']
+  );
+  const modifier = filled(frozenModifier)
+    ? asModifier(frozenModifier)
+    : await todaysModifier(kv, day);
+  const goal = filled(frozenGoal)
+    ? clampGoal(Number(frozenGoal))
+    : clampGoal(await port.crewGoal().catch(() => CREW_GOAL_DEFAULT));
+  const island = generateIsland(
+    filled(frozenSeed) ? frozenSeed : seedFor(day),
+    modifier
+  );
+  const name = filled(frozenName)
+    ? frozenName
+    : await nameIsland(kv, port, day, island.name);
   await hSetTtl(
     kv,
     K.day(day),
-    {
-      seed: island.seed,
-      modifier,
-      name,
-      namedBy: named?.by ?? '',
-      goal: String(goal),
-    },
+    { seed: island.seed, modifier, goal: String(goal) },
     TTL.day
   );
 
@@ -207,5 +290,5 @@ const postIsland = async (
   await hSetTtl(kv, K.day(day), { shareCommentId: sticky }, TTL.day);
 
   await storeCaptainCharts(kv, day, island.seed, modifier);
-  return { day, dayNumber: n, postId, created: true };
+  return { day, dayNumber: n, postId, created: true, skipped: null };
 };

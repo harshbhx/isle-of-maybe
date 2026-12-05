@@ -4,7 +4,7 @@ import { context, redis, type TaskResponse } from '@devvit/web/server';
 import type { TriggerResponse, UiResponse } from '@devvit/web/shared';
 import { serverCopy } from '../copy.ts';
 import { redditPort } from '../jobs/reddit-port.ts';
-import { runDaily, runScheduled } from '../services/daily.ts';
+import { dailySummary, runDaily, runScheduled } from '../services/daily.ts';
 import { LAUNCH_DAY, utcDay } from '../../shared/day.ts';
 import { onCommentDeleted, onPostDeleted } from '../services/cleanup.ts';
 import { applyReview, reviewQueue } from '../services/reports.ts';
@@ -25,9 +25,7 @@ internal.post('/jobs/daily', async (c) => {
       console.log(`daily: before launch, Day 1 posts on ${LAUNCH_DAY}`);
       return c.json<TaskResponse>({}, 200);
     }
-    console.log(
-      `daily: day ${r.dayNumber} ${r.created ? 'posted' : 'already posted'} ${r.postId}`
-    );
+    console.log(`daily: ${dailySummary(r)}`);
     return c.json<TaskResponse>({}, 200);
   } catch (e) {
     console.error(`daily job failed: ${String(e)}`);
@@ -41,7 +39,9 @@ internal.post('/triggers/install', async (c) => {
     const message =
       r === null
         ? `before launch: Day 1 posts at 00:00 UTC on ${LAUNCH_DAY}`
-        : `day ${r.dayNumber}: ${r.postId}`;
+        : r.skipped === null
+          ? `day ${r.dayNumber}: ${r.postId}`
+          : dailySummary(r);
     return c.json<TriggerResponse>({ status: 'success', message }, 200);
   } catch (e) {
     console.error(`install: daily job failed: ${String(e)}`);
@@ -54,7 +54,14 @@ internal.post('/triggers/install', async (c) => {
 
 const menuRun = async (): Promise<UiResponse> => {
   try {
-    const r = await runDaily(redis, redditPort, Date.now());
+    // The menu posts a deleted day again (DAY-1.10), so only a busy day is skipped here.
+    const r = await runDaily(redis, redditPort, Date.now(), {
+      repostDeleted: true,
+    });
+    if (r.skipped !== null) {
+      console.log(`menu: ${dailySummary(r)}`);
+      return { showToast: serverCopy.toastBusy(r.dayNumber) };
+    }
     return {
       showToast: r.created
         ? serverCopy.toastPosted(r.dayNumber)
@@ -139,7 +146,7 @@ const idField = async (
   return typeof v === 'string' && v !== '' ? v : null;
 };
 
-/** COM-1.4: a deleted island post removes that day's charts, stats and indexes. */
+/** COM-1.4: a deleted island post removes that day's charts, stats and indexes (DAY-1.10: the day stays as a tombstone). */
 internal.post('/triggers/post-delete', async (c) => {
   const postId = await idField(c.req.json(), 'postId');
   try {
