@@ -129,7 +129,7 @@ Every one of these was a call we made by hand, often against the easier option:
 - **Games tab:** journey telemetry tells Reddit when a sitting starts, how far it got and that it finished, ready for the Games tab to show today as completed once Reddit turns Journeys on for the app. It carries no names, positions or chart content.
 - **Charts are data, not drawings:** fixed stamps, a snapped path and one X. That keeps them safe to show strangers and lets the game grade them. There's no free text anywhere, and even the share image is drawn on the server.
 - **Open island:** the website draws today's island live and keeps an [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas) of every island so far, coastlines only. On GitHub you can [spin six showcase islands in 3D and see them on a map](https://github.com/harshbhx/isle-of-maybe/tree/main/islands), from seeds that are never a real day's.
-- **Spec-driven:** 259 numbered requirements, and every change went spec, then issue, then pull request.
+- **Spec-driven:** 262 numbered requirements, and every change went spec, then issue, then pull request.
 
 ## Challenges we ran into
 

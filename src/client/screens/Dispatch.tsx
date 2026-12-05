@@ -57,7 +57,7 @@ const Item = ({ c }: { c: DispatchChart }) => {
             <CoinIcon /> {fmt(copy.dispatch.salvage, { gold: c.salvage })}
           </p>
         )}
-        <DeleteChart chartId={c.chartId} className="self-start px-0" />
+        <DeleteChart chartId={c.chartId} className="self-start px-0!" />
       </div>
     </li>
   );

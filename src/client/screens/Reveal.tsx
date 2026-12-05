@@ -159,7 +159,7 @@ export const Reveal = ({
               {rated === null ? copy.reveal.rate : copy.reveal.rated}
             </p>
             {rated === null && (
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-2">
                 <Button onClick={() => void rate('true')}>
                   <Glyph glyph={COMPASS_GLYPH} size={20} /> {copy.reveal.true}
                 </Button>
@@ -167,7 +167,11 @@ export const Reveal = ({
                   <Glyph glyph={LANDMARK_GLYPHS.skullRock} size={20} />{' '}
                   {copy.reveal.cursed}
                 </Button>
-                <Button kind="quiet" onClick={() => setRated('skip')}>
+                <Button
+                  kind="quiet"
+                  className="col-span-full"
+                  onClick={() => setRated('skip')}
+                >
                   {copy.reveal.skip}
                 </Button>
               </div>

@@ -286,6 +286,30 @@ with sync_playwright() as pw:
             return loaded and walked and not logs, f"three.js chunk loaded: {loaded}; a tap walked the sailor: {walked}; console {logs[:2]}"
         check("J7", "3D island renders and taps walk", j7)
 
+        # UI-6.6: the ghosts toggle takes a 48 px tap, and its bar is as tall without it as with it.
+        def j12():
+            pg = as_user(page(), "qa_j12")
+            pg.goto(BASE + "/game.html"); pg.wait_for_timeout(900)
+            for n in ["Skip", "Today’s island →"]:
+                if btn(pg, n).count(): btn(pg, n).first.click(); pg.wait_for_timeout(700)
+            btn(pg, "Follow this chart").first.click(); pg.wait_for_timeout(2500)
+            g = pg.get_by_role("button", name=re.compile("^Ghosts: "))
+            if not g.count():
+                pg.close(); return False, "no ghosts toggle on the 3D hunt"
+            m = g.first.evaluate("""b => {
+                const r = b.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+                let hit = 0;  // pixel rows down the toggle's centre line where a tap lands on it
+                for (let y = Math.floor(cy - 40); y <= cy + 40; y++)
+                    if (document.elementFromPoint(cx, y + 0.5)?.closest('button') === b) hit++;
+                const bar = b.parentElement, cs = getComputedStyle(bar);
+                const inner = parseFloat(cs.minHeight) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+                return { hit, drawn: r.height, barMin: inner };
+            }""")
+            pg.close()
+            ok = m["hit"] >= 47 and m["barMin"] >= m["drawn"] - 0.5
+            return ok, f"tap area {m['hit']} px (drawn {m['drawn']:.0f} px); bar holds {m['barMin']:.0f} px without it"
+        check("J12", "Hunt toggle takes a 48 px tap; nothing jumps when it appears (UI-6.6)", j12)
+
         # UI-3.5: a browser without WebGL gets the 2D island, silently, and the hunt still works.
         def j9():
             nogl = pw.chromium.launch(**chrome(), args=["--no-sandbox", "--disable-3d-apis"])
