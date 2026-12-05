@@ -143,7 +143,7 @@ All `/api/*` routes get the user from Devvit's request context (`context.userId`
 
 | Key | Type | Content | TTL |
 |---|---|---|---|
-| `day:{d}` | hash | `postId, seed, modifier, name, shareCommentId` | 400 d (no player content; old posts and the Hall need it) |
+| `day:{d}` | hash | `postId` (`pending:{ms}` while a run posts, `deleted` after the post is deleted; DAY-1.9, DAY-1.10), `seed, modifier, name, namedBy, nameCommentId, goal, shareCommentId, captainSalt` (server only, never sent to a client; DAY-1.12) | 400 d (no player content; old posts and the Hall need it) |
 | `day:{d}:counts` | hash | `buried, found, hunts` | 40 d |
 | `chart:{c}` | hash | `day, authorId, authorName, pieces(json), chestX, chestY, depth, createdAt, hidden, shareCommentId` | 30 d |
 | `chart:{c}:stats` | hash | `attempts, finds, trueVotes, cursedVotes, reports` | 30 d |
@@ -165,7 +165,9 @@ All `/api/*` routes get the user from Devvit's request context (`context.userId`
 | `reports:queue` | zset | chartId → time | 30 d |
 | `postday:{postId}` | string | day | 40 d |
 | `sharecomment:{commentId}` | string | chartId | 30 d |
+| `namecomment:{commentId}` | string | day the reply named (COM-1.9) | 400 d, like `day:{d}` |
 | `flair:pending` | zset | userId → time | 8 d |
+| `flair:fails` | counter | daily runs in a row whose flair batch failed (COM-6.2) | 8 d |
 | `players:{d}` | zset | userId → time a hunt finished that UTC day (stats, SHIP-3.1) | 30 d |
 | `rl:{u}:{sec}` | counter | calls this second | 2 s |
 
@@ -216,17 +218,17 @@ Deterministic: same seed → same island on client and server.
 
 ## 9. Daily job (`/internal/jobs/daily`, cron `0 * * * *` UTC: hourly, DAY-1.8)
 
-Idempotent: `hSetNX day:{d} postId` guards creation.
-1. Compute today's seed (with overrides), modifier, name.
+Idempotent: `hSetNX day:{d} postId pending:{ms}` guards creation. A claim younger than 10 minutes means another run is posting, so the run posts nothing and logs it; an older claim (a run that died) is overwritten with a fresh claim and taken over (DAY-1.9).
+1. Compute today's seed (with overrides), modifier, name. Once stored, seed, modifier, name and goal are reused by any later attempt (DAY-1.6).
 2. `reddit.submitCustomPost({ subredditName, title: 'Isle of Maybe · Day N — <Island name>', entry: 'default', postData: { day, seed } })`.
-3. Submit and sticky a comment from the app: "🗺️ Chart shares for Day N go here. Reply to this comment to share your chart (from inside the game)." Store `stickyCommentId`.
-4. Bury today's 3 Old Captain chests and create their charts.
-5. (P1) Recompute tiers for users active yesterday; `setUserFlairBatch` in chunks of 100.
+3. Submit a comment from the app: "🗺️ Chart shares for Day N go here. Reply to this comment to share your chart (from inside the game)." Store `shareCommentId` first, then sticky it; a failed sticky only logs, so no second comment is posted (DAY-1.11).
+4. Bury today's 3 Old Captain chests and create their charts, with the day's server-only `captainSalt` mixed into their randomness, so they can't be computed from the public seed (DAY-1.12).
+5. (P1) Recompute tiers for users active yesterday; `setUserFlairBatch` in chunks of 100. A batch that fails 3 runs in a row is dropped (COM-6.2).
 6. Log a one-line summary.
 
 Fallbacks: `onAppInstall` runs steps 1–4 for today. Mod menu "Post today's island" and "Re-run daily job" call the same function.
 
-Deletion triggers: `onPostDelete` for a day post deletes that day's charts, stats and indexes; `onCommentDelete` clears `shareCommentId` on the chart that pointed to it.
+Deletion triggers: `onPostDelete` for a day post deletes that day's charts, stats and indexes and leaves `day:{d}` as a tombstone (`postId = deleted`): the scheduler and `onAppInstall` skip that day, and only the mod menu posts it again, from the frozen seed (DAY-1.10). `onCommentDelete` clears `shareCommentId` on the chart that pointed to it, and clears `namedBy` on the day a deleted reply named (COM-1.9).
 
 ## 10. Realtime (P1)
 - Channel `day-{YYYYMMDD}` (no `:` allowed in channel names).
