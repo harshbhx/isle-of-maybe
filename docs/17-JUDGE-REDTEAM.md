@@ -117,7 +117,7 @@ Remaining risks: frame rate on low-end phones in the Reddit app (mitigated by ad
 
 ## Pass 4: cold play-through on 1 Dec (phone and desktop)
 
-We pulled main (after the Golden Map, the explorer cut-away and the live website) and played it cold on the preview server at 390 × 844 with touch and 1440 × 900 with the keyboard, from the splash to the leaderboards, with screenshots of every step and the console open. A script does this now (`/home/claude/audit/audit.py` in the agent's workspace): splash, Practice Cove, Pick, hunt, three digs, the reveal, bury, chart, Ink check, result and boards.
+We pulled main (after the Golden Map, the explorer cut-away and the live website) and played it cold on the preview server at 390 × 844 with touch and 1440 × 900 with the keyboard, from the splash to the leaderboards, with screenshots of every step and the console open. A script does this now (an audit script outside the repo): splash, Practice Cove, Pick, hunt, three digs, the reveal, bury, chart, Ink check, result and boards.
 
 | # | Finding | Severity | Fix | Requirement | PR |
 |---|---|---|---|---|---|
@@ -279,4 +279,46 @@ After the fixes:
 - axe: 0 violations on all twelve screens.
 - The server battery: 58 of 58.
 - Both walkthroughs: no console errors apart from the headless GPU driver notes.
-- Game JavaScript: 267 KB gzip against the 450 KB budget. The paintings are separate files and are only fetched on wide screens.
+- Game JavaScript: 267 KB gzip against the 450 KB budget at the time (about 269 KB by 5 Dec). The paintings are separate files and are only fetched on wide screens.
+
+## Pass 13: launch day, live on Reddit (5 Dec)
+
+Day 1 posted itself on r/IsleOfMaybe at 00:00:11 UTC. Red team then attacked it from three sides:
+
+- **Live:** Day 1 played inside Reddit's expanded modal on the test sub (Windows Chrome, 1280 × 900), by mouse, tap and keyboard.
+- **Server:** a review of everything since pass 11 (the reset, Journeys, the hourly scheduler), with probe scripts.
+- **Claims:** every claim, policy and compliance line read against the code (README, Privacy, Terms, the Devpost story, the website).
+
+Blue team fixed what was real:
+
+| # | Finding | Fix | Requirement |
+|---|---|---|---|
+| J56 | A deleted island post wiped its day record, so the next hourly run posted the same day again, every hour | A deleted day keeps a tombstone with its frozen seed. The scheduler leaves it alone and only the moderator menu posts it again | DAY-1.10 |
+| J57 | The day claim had no lease: the hourly run and a moderator's "Post today's island" could both post Day N | The claim carries its time. A claim younger than 10 minutes is left to its owner, and an older one is taken over | DAY-1.9 |
+| J58 | If the sticky was posted but couldn't be distinguished, no id was saved, so every hour added another "chart shares" comment | The comment id is kept even when distinguishing fails | DAY-1.11 |
+| J59 | The Old Captain's chests came from the public seed, so anyone with the repo could compute them offline | Each day mixes in a random server-side secret that never leaves the server (from Day 2; Day 1 was already buried) | DAY-1.12 |
+| J60 | "Named by u/…" stayed after the naming reply was deleted | Deleting the reply clears the namer | COM-1.9 |
+| J61 | A flair batch that kept failing was retried every hour and blocked everyone behind it | After 3 failures in a row the batch is dropped with one log line | COM-6.2 |
+| J62 | A moderator's "Reset my progress" replay paid out again: their gold and board place, the crew goal, the chart author's gold, finds and trust, chart stats and worn paths | A replay shows the same result screen but adds nothing shared or lasting | COM-1.8 |
+| J63 | The cartographers board kept user ids forever, because its TTL was refreshed on every find | Members are pruned 30 days after their last credit | COM-1.5 |
+| J64 | The telemetry routes forwarded any action text to Reddit's analytics, and a malformed body got an HTML stack trace | Only the game's fixed event names pass, bodies are capped, and errors return a short JSON reply | DAY-9.7, DAY-9.8 |
+| J65 | With a hunt still running, the splash said "Hunt another chart (2 left)", then opened the old hunt | The button reads "Resume your hunt", or "See how your hunt ended" when the tide ended it while the game was closed | DAY-3.7 |
+| J66 | The share sheet said the comment would come from your account. Until Reddit approves the app, it comes from the app's account | The sheet, the sticky, the Terms and the copy deck say so | COM-2.1 |
+| J67 | Windows Chrome drew a wide scrollbar under the chart carousel in the Reddit modal | Hidden; the dots show position and swipe, wheel and keys still scroll | UI-6.5 |
+| J68 | Privacy, README, the site and llms.txt said "no analytics", but the app sends Games tab (Journeys) events to Reddit. The policy also left out flair, the day record, the flair queue and the Journeys session id | Rewritten as "no ads, trackers or third-party analytics", with a Journeys row, a flair line, the missing rows and a new effective date | SHIP (docs) |
+| J69 | Claims had drifted: test and requirement counts, "eleven passes, 50 findings", the Games tab "shows today as completed" (Reddit hasn't turned Journeys on), the 00:00 UTC post (now re-checked hourly), the moderator menu without Reset, "Ghosts: off", and a submission checklist still pointing at the test sub | Each line corrected | SHIP (docs) |
+| J70 | AI-tool names in public docs and a tool footer on PR and issue bodies | Removed (22 PR and issue bodies edited) | (process) |
+| J71 | Old posts stay playable for 30 days, but the per-day player record lasted 8, so from day 9 an old post gave fresh hunts on charts already hunted (paid again) and a second chest | The day record lasts as long as the day's charts | HUNT-2.6 |
+| J72 | Reddit's router answers 500 when a Journeys start brings back no journey id, and the SDK asks for a new start before every event, so each dig could log a failed request in the browser | After one empty start the game sends nothing more for that sitting | DAY-9.9 |
+
+Checked and left as is:
+- **The share comment's two lines:** Reddit's rich-text builder turns the blank line into two line breaks, so it shows as two lines.
+- **Keyboard after reopening a hunt:** keys reach the game once its frame has focus. Any tap or click inside the game gives it focus; one live run looked frozen only because its tap had landed on a blocked tile.
+- **The desktop gallery still** comes from the preview build with sample sailors. Its caption now says so.
+- **Cloudflare's bot-check script** on the website is security, not tracking. It can be turned off in Cloudflare (Security, Bots, JavaScript detections).
+
+After the fixes:
+- Unit tests: 251 passing.
+- QA: 22 of 22 automated browser checks; game JavaScript 269 KB gzip.
+- Day 1 posted on its own on the public sub. The hourly job logged `day 1 already posted` every hour with no errors.
+- Pull requests: https://github.com/harshbhx/isle-of-maybe/pull/319, https://github.com/harshbhx/isle-of-maybe/pull/322, https://github.com/harshbhx/isle-of-maybe/pull/323, https://github.com/harshbhx/isle-of-maybe/pull/325 and the docs pull request that adds this section.

@@ -19,7 +19,7 @@ You must be old enough to use Reddit (13 or older, or older where your country r
 ## 3. Your charts and shares
 - A chart is made only from the game's fixed stamps, a path, one X and, if you like, one phrase from a fixed list. There's no free text and no drawing.
 - You keep whatever rights you have in your chart. You let the app show it to other players, on the boards and in the Hall of Charts, for as long as it's kept (at most 30 days, or until you delete it).
-- Sharing is always your choice and happens only after a confirm sheet. A shared comment is a normal Reddit comment, under Reddit's rules, and you can delete it on Reddit.
+- Sharing is always your choice and happens only after a confirm sheet. A shared comment is a normal Reddit comment, under Reddit's rules. Until Reddit approves the app, it appears as the app's comment rather than yours, so to have one removed, send modmail to r/IsleOfMaybe; once it's posted from your account, you can delete it yourself.
 - You can delete your own chart in the game at any time ("Delete my chart").
 
 ## 4. Reports and moderation

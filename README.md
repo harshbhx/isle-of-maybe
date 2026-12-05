@@ -40,7 +40,7 @@ This card isn't a screenshot. The website's Worker draws it from the date with t
 
 <p align="center"><img src="docs/assets/readme/day.png" width="100%" alt="A dotted treasure path through seven stops: a new island at 00:00 UTC, pick a map, hunt for 150 seconds with 3 shovels, the reveal, bury yours, chart it, and tomorrow's Dispatch"></p>
 
-1. **A new island.** At 00:00 UTC a post appears with today's island: one seed, one of six biomes and a weekday twist, the same for everyone.
+1. **A new island.** At 00:00 UTC a post appears (the job re-checks hourly) with today's island: one seed, one of six biomes and a weekday twist, the same for everyone.
 2. **Pick a map.** Three charts: a **Trusted** one that other sailors rated well, a **Fresh** one nobody has tried, and the **Old Captain's**.
 3. **Hunt.** Walk and run freely (a thumbstick on phones, WASD on a computer). You have **150 seconds** before the sea climbs the beach in three waves, and **3 shovels**. Quicksand traps you, thicket slows you, and cliffs send you the long way round.
 4. **The reveal.** The chest bursts open, or you see where it really was against the map's X, and why you missed. Rate the chart **True map** or **Cursed map**.
@@ -56,7 +56,7 @@ Most daily games are you against a puzzle. This one is you against a stranger's 
 
 | You see                | Because                                                                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lantern-lit ghosts** | Other redditors hunting right now walk past with their u/name. "Ghosts: off" hides you both ways.                                       |
+| **Lantern-lit ghosts** | Other redditors hunting right now walk past with their u/name. Tap "Ghosts: on" to hide you both ways.                                  |
 | **Worn paths**         | Today's footsteps wear trails into the grass, once three or more hunts have crossed a spot. By evening you can see where everyone went. |
 | **Your hat**           | It shows your flair rank. Cartographer tiers run from Deckhand to Legend of the Isles, earned by maps that lead people to gold.         |
 | **A named island**     | The top reply under each day's sticky names tomorrow's island, and the dock sign carries the name.                                      |
@@ -91,21 +91,22 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 
 | Check                                                                        | Result                                                                                      |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Unit tests, each named by its requirement ID                                 | 204 passing                                                                                 |
+| Unit tests, each named by its requirement ID                                 | 251 passing                                                                                 |
 | [`tools/qa/attack_api.py`](tools/qa/attack_api.py): 58 attacks on the server | All refused: teleports, replays, races, parallel digs, oversized and malformed input, leaks |
 | [`tools/qa/walkthrough.py`](tools/qa/walkthrough.py): the whole loop         | Phone and desktop, no console errors                                                        |
 | [`tools/qa/a11y.py`](tools/qa/a11y.py): axe-core on every screen             | 0 violations; the whole loop plays by keyboard                                              |
 | [`tools/qa/splash_contrast.py`](tools/qa/splash_contrast.py)                 | Every line of the feed splash at 4.5:1 or better over the island art                        |
-| [Judge red team](docs/17-JUDGE-REDTEAM.md)                                   | 50 findings, each fixed with a spec, a test and a pull request                              |
+| [Judge red team](docs/17-JUDGE-REDTEAM.md)                                   | 13 passes, 72 findings, fixed with a spec, a test and a pull request (one kept on purpose)  |
 
-Everything is spec-driven: 245 numbered requirements in [`specs/`](specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
+Everything is spec-driven: 259 numbered requirements in [`specs/`](specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
 
 <details>
 <summary><b>For moderators</b></summary>
 
-- Install the app in your subreddit. A new island post appears every day at 00:00 UTC, with a sticky comment for chart shares and island names.
-- Mod menu: **Post today's island** (if a post is missing), **Review reported charts** (restore or delete), **Stats** (players, charts, find rate and return rates for the last 7 days), **Re-run daily job**.
+- Install the app in your subreddit. A new island post appears every day at 00:00 UTC (the job re-checks hourly), with a sticky comment for chart shares and island names. If you delete a day's post, the app doesn't post it again on its own; use **Post today's island**.
+- Mod menu: **Post today's island** (if a post is missing), **Review reported charts** (restore or delete), **Stats** (players, charts, find rate and return rates for the last 7 days), **Re-run daily job**, **Reset my progress** (on an island post: clears your own day there so you can play it again; a replay adds nothing to boards or totals).
 - App setting: **Crew goal** (finds per day that earn the next day a Lantern night; default 50).
+- The app sets each player's user flair to their cartographer tier when they reach a new one.
 - A chart with 3 reports is hidden until a moderator reviews it. Restoring it stops the same people hiding it again.
 - Island names from replies must be 3 to 24 letters, pass a banned-word list and must not have been removed. Remove a reply to stop it from winning.
 
@@ -117,8 +118,8 @@ Everything is spec-driven: 245 numbered requirements in [`specs/`](specs/README.
 - Charts are fixed stamps, a snapped path, one X and an optional phrase from a fixed list. Every chart shows its author.
 - Sharing a chart as a comment, challenging a friend and joining the crew are optional and always ask first. The game never posts as you on its own.
 - All player content expires after 30 days. You can delete your own chart at any time, from the result card or your Dispatch.
-- Ghosts show your username and tile to others on the same island while you hunt; "Ghosts: off" stops both. Worn paths are counts only.
-- No analytics, ads, trackers or outside requests. Full details: [Privacy Policy](PRIVACY.md) · [Terms of Use](TERMS.md).
+- Ghosts show your username and tile to others on the same island while you hunt; tapping "Ghosts: on" turns them off both ways. Worn paths are counts only.
+- No ads, trackers or third-party analytics, and no outside requests. The game tells Reddit's own Games tab when a sitting starts and how it ends (no names or positions). Full details: [Privacy Policy](PRIVACY.md) · [Terms of Use](TERMS.md).
 
 </details>
 
