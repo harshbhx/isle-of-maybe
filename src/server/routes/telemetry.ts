@@ -10,8 +10,8 @@ import { JOURNEY_ACTIONS } from '../../shared/journey.ts';
 export const TELEMETRY_BASE = '/api/telemetry';
 /** The game's bodies are under 200 bytes; anything near this is not from the game. */
 export const TELEMETRY_MAX_BODY = 2048;
-/** Journey ids are Reddit's own short tokens. */
-const MAX_JOURNEY_ID = 128;
+/** Journey ids are Reddit's own short tokens: 1 to 128 printable ASCII characters, no spaces (DAY-9.10). */
+const JOURNEY_ID = /^[!-~]{1,128}$/;
 
 /** What the SDK router answers for an event it didn't record. */
 export const NOT_RECORDED = {
@@ -37,7 +37,7 @@ export type Cleaned = { ok: true; body: Body } | { ok: false };
 const isRecord = (v: unknown): v is Body =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 const isId = (v: unknown): v is string =>
-  typeof v === 'string' && v.trim().length > 0 && v.length <= MAX_JOURNEY_ID;
+  typeof v === 'string' && JOURNEY_ID.test(v);
 const isAction = (v: unknown): v is string =>
   JOURNEY_ACTIONS.some((a) => a === v);
 const isNum = (v: unknown): v is number =>
@@ -133,12 +133,10 @@ const errors: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
     res.end();
     return;
   }
-  res
-    .status(status ?? 500)
-    .json({
-      error: status === null ? 'server_error' : 'bad_request',
-      ...NOT_RECORDED,
-    });
+  res.status(status ?? 500).json({
+    error: status === null ? 'server_error' : 'bad_request',
+    ...NOT_RECORDED,
+  });
 };
 
 /** The telemetry app: body cap, filter, Reddit's router (passed in), then the error answer. */
