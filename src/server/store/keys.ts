@@ -34,6 +34,8 @@ export const K = {
   boardCartographersAt: () => 'board:cartographers:at',
   reportsQueue: () => 'reports:queue',
   flairPending: () => 'flair:pending',
+  /** Daily runs in a row whose flair batch failed (COM-6.2). */
+  flairFails: () => 'flair:fails',
   hallCache: (d: string) => `cache:hall:${d}`,
   trustedCache: (d: string) => `cache:trusted:${d}`,
   shareComment: (commentId: string) => `sharecomment:${commentId}`,

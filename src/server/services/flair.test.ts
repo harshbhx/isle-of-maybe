@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { K } from '../store/keys.ts';
+import { TTL } from '../store/kv.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
 import {
   DAY,
@@ -74,4 +75,58 @@ test('COM-6.1 a flair failure keeps the queue and never breaks the daily job', a
   assert.equal(r.created, true);
   assert.equal(await kv.zCard(K.flairPending()), 1);
   assert.equal(await applyFlairs(kv, async () => {}), 1);
+});
+
+/** Queues n named players u0…u{n-1}. */
+const queuePlayers = async (kv: FakeKv, n: number): Promise<void> => {
+  for (let i = 0; i < n; i++) {
+    await kv.hSet(K.user(`t2_u${i}`), { name: `u${i}`, finds: '5' });
+    await queueFlair(kv, `t2_u${i}`, NOW + i);
+  }
+};
+
+test('COM-6.2 a batch that fails 3 runs in a row is dropped with one log line, and the queue moves on', async (t) => {
+  const kv = new FakeKv();
+  await queuePlayers(kv, 150);
+  const errors = t.mock.method(console, 'error', () => {});
+  const set: string[] = [];
+  // The first batch (u0…u99) always fails; the second (u100…u149) would go through.
+  const setFlairs = async (rows: FlairRow[]): Promise<void> => {
+    if (rows.some((r) => r.username === 'u0')) throw new Error('bad batch');
+    for (const r of rows) set.push(r.username);
+  };
+  assert.equal(await applyFlairs(kv, setFlairs), 0);
+  assert.equal(kv.ttl.get(K.flairFails()), TTL.flair);
+  assert.equal(await applyFlairs(kv, setFlairs), 0);
+  assert.equal(await kv.zCard(K.flairPending()), 150);
+  assert.equal(errors.mock.callCount(), 2);
+
+  assert.equal(await applyFlairs(kv, setFlairs), 50);
+  assert.equal(errors.mock.callCount(), 3);
+  assert.equal(
+    String(errors.mock.calls[2]?.arguments[0]),
+    'flair: dropped a batch of 100 after 3 failed runs'
+  );
+  assert.equal(set.length, 50);
+  assert.equal(set[0], 'u100');
+  assert.equal(await kv.zCard(K.flairPending()), 0);
+  assert.equal(await kv.get(K.flairFails()), undefined);
+});
+
+test('COM-6.2 a batch that goes through resets the failure count', async (t) => {
+  const kv = new FakeKv();
+  t.mock.method(console, 'error', () => {});
+  const failing = async (): Promise<void> => {
+    throw new Error('reddit down');
+  };
+  await queuePlayers(kv, 1);
+  await applyFlairs(kv, failing);
+  await applyFlairs(kv, failing);
+  assert.equal(await applyFlairs(kv, async () => {}), 1);
+  assert.equal(await kv.get(K.flairFails()), undefined);
+  // Two more failures after the reset are not three in a row: the new batch stays queued.
+  await queuePlayers(kv, 1);
+  await applyFlairs(kv, failing);
+  await applyFlairs(kv, failing);
+  assert.equal(await kv.zCard(K.flairPending()), 1);
 });

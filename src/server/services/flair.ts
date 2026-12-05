@@ -1,5 +1,6 @@
 // Tier flair (COM-6.1): a find that moves a cartographer into a new tier queues them; the daily
-// job sets flair for the queue in batches of at most 100. Flair is a bonus: failures only log.
+// job sets flair for the queue in batches of at most 100. Flair is a bonus: failures only log, and
+// a batch that keeps failing is dropped after 3 runs (COM-6.2).
 import { tierFor } from '../../shared/scoring.ts';
 import { serverCopy } from '../copy.ts';
 import { K } from '../store/keys.ts';
@@ -8,6 +9,8 @@ import { TTL, type Kv } from '../store/kv.ts';
 export const FLAIR_BATCH = 100;
 /** Enough for any realistic day; the rest waits for tomorrow. */
 export const FLAIR_MAX_BATCHES = 5;
+/** Runs in a row a batch may fail before it is dropped, so it can't block the queue (COM-6.2). */
+export const FLAIR_MAX_FAILS = 3;
 
 export type FlairRow = { username: string; text: string };
 export type SetFlairs = (rows: FlairRow[]) => Promise<void>;
@@ -42,14 +45,24 @@ export const applyFlairs = async (
         text: serverCopy.tierName[tierFor(Number(u[1] ?? 0) || 0)],
       });
     }
+    let set = true;
     try {
       if (rows.length > 0) await setFlairs(rows);
     } catch (e) {
-      console.error(`flair batch failed: ${String(e)}`);
-      return done;
+      const fails = await kv.incrBy(K.flairFails(), 1);
+      await kv.expire(K.flairFails(), TTL.flair);
+      if (fails < FLAIR_MAX_FAILS) {
+        console.error(`flair batch failed: ${String(e)}`);
+        return done;
+      }
+      console.error(
+        `flair: dropped a batch of ${ids.length} after ${fails} failed runs`
+      );
+      set = false;
     }
+    await kv.del(K.flairFails());
     await kv.zRem(K.flairPending(), ids);
-    done += rows.length;
+    if (set) done += rows.length;
   }
   return done;
 };
