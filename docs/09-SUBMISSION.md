@@ -6,7 +6,7 @@
 
 - [ ] App uploaded with the final version (`npm run deploy`)
 - [x] App listing link: `https://developers.reddit.com/apps/isle-of-maybe` (the app is registered and uploaded, not published; an earlier upload with the typo `sle-of-maybe` was renamed to `sle-of-maybe-old` and is unused)
-- [ ] Demo post link: today's island post in the test subreddit
+- [ ] Demo post link: today's island post in r/IsleOfMaybe
 - [x] Website live: https://isle-of-maybe.dualmindlab.tech, with Privacy at `/privacy` and Terms at `/terms` (these go in the app page's Website, Privacy policy and Terms fields, and in Devpost's "Try it out" links)
 - [ ] Subreddit is **public** and has **fewer than 200 members** (check the count on 8 Dec)
 - [ ] The judging subreddit is the **public r/IsleOfMaybe** (Harsh, 3 Dec). Put the exact app version (`npx devvit list installs`) and r/IsleOfMaybe in the Devpost form. Keep r/IsleOfMaybe_dev for testing only
@@ -19,7 +19,7 @@
 - [ ] (optional) Developer satisfaction survey (for the $200 Feedback award)
 - [ ] (optional) Nominate a helpful person for the Devvit Helper award if someone helped on Discord/r/Devvit
 - [ ] Note in the submission: built during the hackathon (new project)
-- [ ] Do **not** publish the app; keep it installed only in the test sub
+- [ ] Do **not** publish the app. It's installed in r/IsleOfMaybe (the public judging sub, live since 4 Dec) and the two private test subs
 
 ## 2. Devpost text
 
@@ -77,7 +77,7 @@ Before submitting, check that it still says what the game does today: the free-m
 
 1. Make sure today's island post exists and has activity (charts, finds) from testers: at least 5 player charts every day from 7 to 16 Dec, so Pick shows Trusted and Fresh charts, not only the Old Captain (`docs/17-JUDGE-REDTEAM.md` J6). Link judges to **today's** post.
 2. Set up r/IsleOfMaybe from `docs/18-SUBREDDIT-KIT.md` §3: description, banner and icon, rules, flair, welcome message and the pinned "How to play" post.
-3. Upload the Devpost images in the order in `docs/18-SUBREDDIT-KIT.md` §4.
+3. Upload the Devpost images in the order in [`docs/devpost/STORY.md`](devpost/STORY.md) (00 to 09, with its captions). The older gallery list in `docs/18-SUBREDDIT-KIT.md` §4 is retired.
 4. Check member count < 200.
 
 ## 5. Optional video (≤ 60 s, phone screen recording)

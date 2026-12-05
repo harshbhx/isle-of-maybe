@@ -141,7 +141,7 @@ test('SHIP-9.5 the at-a-glance numbers are stated in the policy text itself', ()
   for (const needle of [
     '30 days',
     '2 days',
-    'no analytics, ads, trackers',
+    'no ads, trackers or third-party analytics',
     'not stored',
   ])
     assert.ok(privacy.includes(needle), `PRIVACY.md says: ${needle}`);
