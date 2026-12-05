@@ -215,7 +215,7 @@ def write_srt(lay, shots):
             rows.append("\n".join([str(k), f"{stamp(a)} --> {stamp(a + ln)}", shots["captions"][c["caption"]], ""]))
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"isle-of-maybe-rough-{lay}.srt"
-    path.write_text("\n".join(rows), encoding="utf-8")
+    path.write_text("\n".join(rows), encoding="utf-8", newline="\n")
     print(f"{lay}: {path.name}, {k} captions")
 
 
