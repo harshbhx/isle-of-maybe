@@ -15,3 +15,4 @@
 - [x] T106 (#204) Delete my chart — COM-1.6
 - [x] T53d The shared chart comment opens with the day's result — COM-2.9
 - [x] T115 Moderator "Reset my progress" post menu item — COM-1.7
+- [x] T131 (#318) Share sheet says the comment shows as the app's until Reddit approves the app — COM-2.1

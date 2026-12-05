@@ -134,7 +134,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | Key | Text |
 |---|---|
 | share.title | Share your chart? |
-| share.body | This posts a comment from your account (u/{name}) under today's chart thread, with this image. |
+| share.body | This posts a comment with this image under today's chart thread. Until Reddit approves the app, it shows as the app's comment, not as u/{name}. |
 | share.comment | Hid a {depth} chest on {island}. Can you read my map? ({depth} = shallow / well-buried / deep; built on the server, COM-2.7) |
 | share.score | Day {n} · found {found} of {hunts} {hunts:chest\|chests} · Ink: {grade} (first line of the shared comment; the Ink part is left out before grading; COM-2.9) |
 | share.post | Post comment |
@@ -170,7 +170,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 
 ## Daily post and sticky comment (server)
 - Post title: `Isle of Maybe · Day {n} — {island}`
-- Sticky comment: `🗺️ Chart shares for Day {n} go here. Share yours from inside the game: it replies to this comment from your account.`
+- Sticky comment: `🗺️ Chart shares for Day {n} go here. Share yours from inside the game and it lands here as a reply.`
 
 ## Moderator review (server)
 | Key | Text |

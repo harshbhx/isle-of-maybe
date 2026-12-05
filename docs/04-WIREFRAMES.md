@@ -151,8 +151,9 @@ Submit disabled until X placed. Counter text: "4 of 6 stamps · 3 of 8 path step
 ## W10 · Share confirm (bottom sheet)
 ```
  Share your chart?
- This posts a comment from YOUR account (u/name) under today's
- chart thread, with this image:  [chart preview]
+ This posts a comment with this image under today's
+ chart thread (as the app's comment until Reddit
+ approves the app):  [chart preview]
  "Hid a deep chest on Gullrock. Can you read my map?"
         (Cancel)          [ Post comment ]
 ```

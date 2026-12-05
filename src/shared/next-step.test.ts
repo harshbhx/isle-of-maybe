@@ -23,3 +23,27 @@ test('DAY-3.7 with no hunts left the button opens the day', () => {
     k: 'day',
   });
 });
+
+test('DAY-3.7 an unfinished hunt makes the button say Resume, before hunts left', () => {
+  assert.deepEqual(
+    nextStep({
+      loggedIn: true,
+      huntsToday: 1,
+      huntsLeft: 2,
+      openHunt: { k: 'live' },
+    }),
+    { k: 'resume' }
+  );
+});
+
+test('DAY-3.7 a hunt the tide ended while away makes the button show how it ended', () => {
+  assert.deepEqual(
+    nextStep({
+      loggedIn: true,
+      huntsToday: 3,
+      huntsLeft: 0,
+      openHunt: { k: 'ended' },
+    }),
+    { k: 'ended' }
+  );
+});

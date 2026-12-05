@@ -26,6 +26,8 @@ export const copy = {
     first: 'Be the first to bury a chest today.',
     cta: 'Set sail',
     again: 'Hunt another chart ({n} left)',
+    resume: 'Resume your hunt',
+    ended: 'See how your hunt ended',
     seeDay: 'See your day',
     oldDay: 'This is Day {n}. Today’s island is Day {today} →',
     streak: '{n}-day streak',
@@ -219,7 +221,7 @@ export const copy = {
   },
   share: {
     title: 'Share your chart?',
-    body: 'This posts a comment from your account (u/{name}) under today’s chart thread, with this image.',
+    body: 'This posts a comment with this image under today’s chart thread. Until Reddit approves the app, it shows as the app’s comment, not as u/{name}.',
     post: 'Post comment',
     cancel: 'Cancel',
     done: 'Posted. Sailors can find it under today’s chart thread.',
