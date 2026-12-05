@@ -38,6 +38,7 @@ Scope: look, feel, structure and quality of every screen. Source: `docs/03-DESIG
 - **UI-6.2** THE client SHALL announce finds and misses in a live region and label every button.
 - **UI-6.3** THE client SHALL never rely on colour alone (landmarks by shape, depth by dots, ratings by icon + word).
 - **UI-6.4** THE hunt screen SHALL keep every control on screen from 280 px wide and with system text up to 200 %: its bars wrap instead of pushing Dig off the edge, the island keeps at least half the screen height (the bars scroll below it if they must), and the movement stick is sized in pixels so large text doesn't grow it.
+- **UI-6.5** A horizontal carousel (the narrow-screen chart pick) SHALL hide the native scrollbar, which Windows browsers draw wide inside the Reddit modal; its dots show the position and it still scrolls by swipe, wheel and keys.
 
 ## UI-7 Performance
 - **UI-7.1** THE splash entry SHALL stay ≤ 120 KB gzip (about 90 KB on 28 Nov, mostly React) and first-paint in ≤ 1.5 s on a throttled mid phone; THE game entry SHALL be ≤ 400 KB gzip including three.js, which SHALL load only in the game entry (never in the splash).

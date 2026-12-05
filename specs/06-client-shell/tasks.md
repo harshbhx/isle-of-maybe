@@ -18,3 +18,4 @@
 - [x] T66b The hunt fits 280 px screens and 200 % text — UI-6.4
 - [x] T116 Chart room: sea-chart frame, two-column spreads, drawn empty/error/loading states — UI-10.1 to UI-10.4
 - [x] T117 Reveal keeps a way back to your day while hunts remain — UI-4.5
+- [x] T132 (#318) Chart carousel hides the native scrollbar — UI-6.5
