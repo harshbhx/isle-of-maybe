@@ -2,7 +2,7 @@
 
 See `docs/05-ARCHITECTURE.md` §9 for the job steps.
 
-- `jobs/daily.ts` exports `runDaily(dayString, subredditName)`; cron handler, install trigger and both mod menu items call it.
+- `services/daily.ts` exports `runDaily(kv, port, nowMs, opts)` and `runScheduled(kv, port, nowMs)`. The hourly scheduler task and the install trigger call `runScheduled`, which posts nothing before Day 1 (DAY-1.7); both moderator menu items call `runDaily` directly.
 - Idempotency: `hSetNX day:{d} postId "pending:{ms}"` before creating; if it returns false, read the existing post id and only fill missing steps (sticky, captain charts). A claim younger than 10 minutes means another run is posting (post nothing); an older claim or a bare `pending` is overwritten with a fresh claim and taken over (DAY-1.9).
 - Deleted post: `onPostDelete` sets `day:{d}.postId = "deleted"` and drops `shareCommentId`, keeping seed, modifier, name, namedBy and goal. `runDaily(kv, port, now, { repostDeleted: true })` from the menu posts it again from those frozen fields; the scheduler and install trigger leave it (DAY-1.10).
 - Share sticky: the port posts the comment and returns its id with a `pin()` call; the job stores the id first, then pins. A failed pin logs one line (DAY-1.11).

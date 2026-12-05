@@ -125,6 +125,31 @@ test('DAY-9.7 only the game’s own action names pass, rebuilt without free-text
     );
 });
 
+test('DAY-9.10 a journey id passes only as 1 to 128 printable ASCII characters without spaces', () => {
+  const progress = (journeyId: unknown) =>
+    cleanTelemetry('progress', { journeyId, progress: 0.5 }).ok;
+  for (const id of ['j1', 'a1B2-c3_d4.e5:f6', 'x'.repeat(128), '!~'])
+    assert.equal(progress(id), true, id);
+  const nl = String.fromCharCode(10),
+    nul = String.fromCharCode(0);
+  for (const id of [
+    '',
+    ' ',
+    'two words',
+    'j1' + nl,
+    'j' + nul,
+    'café',
+    'x'.repeat(129),
+    7,
+    null,
+  ])
+    assert.equal(progress(id), false, JSON.stringify(id));
+  assert.equal(
+    cleanTelemetry('end', { journeyId: 'u/a b', complete: true }).ok,
+    false
+  );
+});
+
 test('DAY-9.7 a crafted event gets the quiet "not recorded" answer, never reaches the router, logs nothing', async (t) => {
   const lines = quiet(t);
   const { router, seen } = fakeRouter();
