@@ -32,6 +32,7 @@ Scope: look, feel, structure and quality of every screen. Source: `docs/03-DESIG
 ## UI-5 Motion and sound
 - **UI-5.1** THE client SHALL animate only `transform` and `opacity` in the DOM and SHALL replace movement with fades when `prefers-reduced-motion` is set; under reduced motion the 3D water and clouds SHALL hold still and the camera SHALL cut instead of easing.
 - **UI-5.2** (P2) WHERE sound is enabled by the player, THE client SHALL play generated dig, coin and quill sounds; sound SHALL be off by default.
+- **UI-5.3** WHILE the page is hidden (`document.hidden`), THE client SHALL play no sound. (Devvit view modes guide: mute on visibility change; issue #337.)
 
 ## UI-6 Accessibility
 - **UI-6.1** THE client SHALL make the whole loop playable by keyboard on desktop with visible focus.

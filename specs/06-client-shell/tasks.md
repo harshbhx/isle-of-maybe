@@ -20,3 +20,4 @@
 - [x] T117 Reveal keeps a way back to your day while hunts remain — UI-4.5
 - [x] T132 (#318) Chart carousel hides the native scrollbar — UI-6.5
 - [x] T137 (#333) Polish from the real-Reddit stills: hunt toggle tap size and no HUD jump, splash separators, reveal rating row, delete links, hunt gutters — UI-6.6
+- [ ] T140 (#337) No sound while the page is hidden — UI-5.3
