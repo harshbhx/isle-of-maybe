@@ -21,6 +21,8 @@ export const K = {
   userDay: (u: string, d: string) => `user:${u}:day:${d}`,
   userHunted: (u: string) => `user:${u}:hunted`,
   seen: (u: string, d: string) => `user:${u}:seen:${d}`,
+  /** Set by a moderator's reset (COM-1.7): their hunts that day are replays (COM-1.8). */
+  userReplay: (u: string, d: string) => `user:${u}:replay:${d}`,
   streak: (u: string, yyyy: number) => `user:${u}:streak:${yyyy}`,
   hunt: (h: string) => `hunt:${h}`,
   /** When a player last sent a ghost ping (ADV-6.6); expires after a minute. */
@@ -28,6 +30,8 @@ export const K = {
   boardGoldDay: (d: string) => `board:gold:${d}`,
   boardGoldWeek: (w: string) => `board:gold:${w}`,
   boardCartographers: () => 'board:cartographers',
+  /** Each cartographer's last find (ms), so idle ones leave the board after 30 days (COM-1.5). */
+  boardCartographersAt: () => 'board:cartographers:at',
   reportsQueue: () => 'reports:queue',
   flairPending: () => 'flair:pending',
   hallCache: (d: string) => `cache:hall:${d}`,

@@ -14,7 +14,13 @@ import {
   bob,
   postDay,
 } from '../testing/fixtures.ts';
-import { board, hall } from './boards.ts';
+import { TTL } from '../store/kv.ts';
+import {
+  CARTOGRAPHER_IDLE_MS,
+  addCartographerFind,
+  board,
+  hall,
+} from './boards.ts';
 import { weekKey } from './weeks.ts';
 
 const user = (i: number) => ({ id: `t2_u${i}`, name: `u${i}`, loggedIn: true });
@@ -107,6 +113,37 @@ test('COM-3.1 week and cartographer boards read their own keys', async () => {
     () => asBoardKind('secret'),
     (e: unknown) => e instanceof ApiError && e.code === 'bad_request'
   );
+});
+
+test('COM-1.5 the Cartographers board forgets an author whose last find is over 30 days old', async () => {
+  const kv = new FakeKv();
+  const carol = user(3);
+  const DAY_MS = 86_400_000;
+  // On the board from before last-find times were kept: their 30 days start at the next find.
+  await kv.zAdd(K.boardCartographers(), { member: 't2_legacy', score: 4 });
+  await addCartographerFind(kv, bob.id, NOW);
+  await addCartographerFind(kv, bob.id, NOW + DAY_MS);
+  await addCartographerFind(kv, carol.id, NOW + 20 * DAY_MS);
+  assert.equal(await kv.zScore(K.boardCartographers(), bob.id), 2);
+  assert.equal(await kv.zScore(K.boardCartographersAt(), 't2_legacy'), NOW);
+
+  // 31 days after bob's last find, the next find anywhere drops him and the legacy entry.
+  await addCartographerFind(
+    kv,
+    alice.id,
+    NOW + DAY_MS + CARTOGRAPHER_IDLE_MS + 1
+  );
+  for (const key of [K.boardCartographers(), K.boardCartographersAt()]) {
+    assert.deepEqual(
+      (await kv.zRange(key, 0, -1)).map((m) => m.member).sort(),
+      [alice.id, carol.id].sort(),
+      key
+    );
+    assert.equal(kv.ttl.get(key), TTL.board);
+  }
+  const r = await board(kv, 'cartographers', DAY, bob);
+  assert.equal(r.me, null);
+  assert.equal(r.rows.length, 2);
 });
 
 test('COM-4.2 / COM-4.3 / COM-4.4 the Hall shows past days, top 3, the cursed map, no chests, no hidden charts', async () => {

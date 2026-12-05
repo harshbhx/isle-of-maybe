@@ -19,6 +19,7 @@ import {
 import { initFor, markPracticed } from '../services/init.ts';
 import { rateChart } from '../services/rating.ts';
 import { reportChart, deleteOwnChart } from '../services/reports.ts';
+import { isReplay } from '../services/reset.ts';
 import { postShare, sharePreview, type SharePort } from '../services/share.ts';
 import { toApiError } from '../store/errors.ts';
 import {
@@ -77,6 +78,15 @@ export const createApi = (d: ApiDeps): Hono => {
   const api = new Hono();
   const { kv } = d;
 
+  /** A replay changed no counts, so it tells nobody (COM-1.8). */
+  const announceUnlessReplay = async (
+    actor: Actor,
+    kind: LiveKind
+  ): Promise<void> => {
+    const day = await d.postDay();
+    if (!(await isReplay(kv, actor.id, day))) await d.announce(day, kind);
+  };
+
   // Registered first so every route, reads included, counts toward 10 calls a second (HUNT-6.1).
   api.use('*', async (c, next) => {
     try {
@@ -129,14 +139,15 @@ export const createApi = (d: ApiDeps): Hono => {
   api.post('/hunt/dig', (c) =>
     handle(c, async () => {
       const b = await body(c);
+      const actor = d.actor();
       const r = await dig(
         kv,
-        d.actor(),
+        actor,
         reqString(b, 'huntId'),
         reqTile(b, 'at'),
         d.now()
       );
-      if (r.found) await d.announce(await d.postDay(), 'found');
+      if (r.found) await announceUnlessReplay(actor, 'found');
       return r;
     })
   );
@@ -205,9 +216,9 @@ export const createApi = (d: ApiDeps): Hono => {
   api.post('/bury', (c) =>
     handle(c, async () => {
       const at = reqTile(await body(c), 'at');
-      const day = await d.postDay();
-      const r = await buryChest(kv, d.actor(), day, at, d.now());
-      await d.announce(day, 'buried');
+      const actor = d.actor();
+      const r = await buryChest(kv, actor, await d.postDay(), at, d.now());
+      await announceUnlessReplay(actor, 'buried');
       return r;
     })
   );

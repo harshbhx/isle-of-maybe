@@ -153,13 +153,15 @@ All `/api/*` routes get the user from Devvit's request context (`context.userId`
 | `user:{u}` | hash | `name, gold, finds, tier, lastDay` | 30 d, refreshed on activity |
 | `user:{u}:day:{d}` | hash | `hunts, buried, chartId, chestX, chestY, usedCharts(json)` | 8 d |
 | `user:{u}:seen:{d}` | string (hex bit set) | 1,600 bits revealed-tile mask | 2 d |
+| `user:{u}:replay:{d}` | string | `1` after a moderator's reset: that day's hunts add nothing shared (COM-1.8) | 30 d |
 | `user:{u}:hunted` | hash | chartId → `found`/`missed` (rating gate) | 30 d |
 | `user:{u}:streak:{yyyy}` | string (bitfield) | one bit per day of year | 400 d* |
 | `chart:{c}:votes` | hash | userId → `true`/`cursed` | 30 d |
 | `chart:{c}:reporters` | hash | userId → 1 | 30 d |
 | `hunt:{id}` | hash | `userId, chartId, day, x, y, steps, shovels, done` | 2 d |
 | `board:gold:{d}` / `board:gold:w{isoWeek}` | zset | userId → gold | 30 d |
-| `board:cartographers` | zset | userId → all-time finds | 30 d, refreshed on every find |
+| `board:cartographers` | zset | userId → all-time finds | 30 d, refreshed on every find; members idle 30 d removed (COM-1.5) |
+| `board:cartographers:at` | zset | userId → time of their last find, to drop idle members | 30 d, same as the board |
 | `reports:queue` | zset | chartId → time | 30 d |
 | `postday:{postId}` | string | day | 40 d |
 | `sharecomment:{commentId}` | string | chartId | 30 d |
