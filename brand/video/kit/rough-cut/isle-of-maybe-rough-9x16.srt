@@ -1,0 +1,39 @@
+1
+00:00:02,150 --> 00:00:07,150
+A new island lands every day.
+
+2
+00:00:07,150 --> 00:00:11,900
+Pick a stranger’s map.
+
+3
+00:00:14,300 --> 00:00:21,223
+Follow it before the tide comes in.
+
+4
+00:00:21,223 --> 00:00:24,423
+Three shovels. Dig where the X says.
+
+5
+00:00:24,423 --> 00:00:29,923
+Is the map honest?
+
+6
+00:00:29,923 --> 00:00:35,223
+So close. Rate it: true or cursed.
+
+7
+00:00:35,223 --> 00:00:39,223
+Now bury your own chest.
+
+8
+00:00:39,223 --> 00:00:45,149
+Draw the map from memory.
+
+9
+00:00:45,149 --> 00:00:50,149
+The Ink check grades it.
+
+10
+00:00:50,149 --> 00:00:53,749
+Tomorrow: did strangers find it?
