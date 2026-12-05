@@ -2,11 +2,15 @@
 // island if it is 3–24 letters and spaces, isn't removed and passes the banned-word list.
 
 export type NameReply = {
+  /** The reply's comment id, kept so deleting it clears the credit (COM-1.9). */
+  id: string;
   author: string;
   body: string;
   score: number;
   removed: boolean;
 };
+
+export type PickedName = { name: string; by: string; commentId: string };
 
 /** Lower-case roots that disqualify a name anywhere inside it. Kept short; Reddit removal and
  *  AutoModerator catch the rest, and removed replies never count. */
@@ -60,16 +64,16 @@ export const cleanName = (body: string): string | null => {
 };
 
 /** Highest-scoring usable reply; ties go to the earlier reply (input order). */
-export const pickName = (
-  replies: readonly NameReply[]
-): { name: string; by: string } | null => {
-  let best: { name: string; by: string; score: number } | null = null;
+export const pickName = (replies: readonly NameReply[]): PickedName | null => {
+  let best: (PickedName & { score: number }) | null = null;
   for (const r of replies) {
     if (r.removed || r.author === '' || r.author === '[deleted]') continue;
     const name = cleanName(r.body);
     if (name === null) continue;
     if (best === null || r.score > best.score)
-      best = { name, by: r.author, score: r.score };
+      best = { name, by: r.author, commentId: r.id, score: r.score };
   }
-  return best === null ? null : { name: best.name, by: best.by };
+  return best === null
+    ? null
+    : { name: best.name, by: best.by, commentId: best.commentId };
 };

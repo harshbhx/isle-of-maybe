@@ -18,12 +18,25 @@ test('DAY-6.2 banned words, removed and deleted replies never win', () => {
   assert.equal(cleanName('Shit Island'), null);
   assert.equal(cleanName('Reddit Rock'), null);
   const r = pickName([
-    { author: 'a', body: 'Bad Word Fuck', score: 99, removed: false },
-    { author: 'b', body: 'Hidden Cove', score: 50, removed: true },
-    { author: '[deleted]', body: 'Ghost Bay', score: 40, removed: false },
-    { author: 'c', body: 'Salt Tooth', score: 12, removed: false },
-    { author: 'd', body: 'Crab Hollow', score: 12, removed: false },
+    {
+      id: 't1_a',
+      author: 'a',
+      body: 'Bad Word Fuck',
+      score: 99,
+      removed: false,
+    },
+    { id: 't1_b', author: 'b', body: 'Hidden Cove', score: 50, removed: true },
+    {
+      id: 't1_g',
+      author: '[deleted]',
+      body: 'Ghost Bay',
+      score: 40,
+      removed: false,
+    },
+    { id: 't1_c', author: 'c', body: 'Salt Tooth', score: 12, removed: false },
+    { id: 't1_d', author: 'd', body: 'Crab Hollow', score: 12, removed: false },
   ]);
-  assert.deepEqual(r, { name: 'Salt Tooth', by: 'c' });
+  // COM-1.9: the winner's comment id comes along, so deleting it can clear the credit.
+  assert.deepEqual(r, { name: 'Salt Tooth', by: 'c', commentId: 't1_c' });
   assert.equal(pickName([]), null);
 });

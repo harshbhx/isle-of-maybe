@@ -31,6 +31,7 @@ export const redditPort: DailyPort = {
     const comment = await reddit.getCommentById(commentId);
     const list = await comment.replies.all();
     return list.slice(0, 500).map((r) => ({
+      id: r.id,
       author: r.authorName,
       body: r.body,
       score: r.score,

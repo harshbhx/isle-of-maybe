@@ -37,5 +37,7 @@ export const K = {
   hallCache: (d: string) => `cache:hall:${d}`,
   trustedCache: (d: string) => `cache:trusted:${d}`,
   shareComment: (commentId: string) => `sharecomment:${commentId}`,
+  /** The reply that named an island → that day, so its deletion clears the credit (COM-1.9). */
+  nameComment: (commentId: string) => `namecomment:${commentId}`,
   rate: (u: string, sec: number) => `rl:${u}:${sec}`,
 } as const;

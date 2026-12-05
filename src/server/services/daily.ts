@@ -16,7 +16,11 @@ import { rngFor } from '../../shared/rng.ts';
 import { serverCopy } from '../copy.ts';
 import { K } from '../store/keys.ts';
 import { TTL, hSetOnce, hSetTtl, type Kv } from '../store/kv.ts';
-import { pickName, type NameReply } from '../../shared/naming.ts';
+import {
+  pickName,
+  type NameReply,
+  type PickedName,
+} from '../../shared/naming.ts';
 import { applyFlairs, type SetFlairs } from './flair.ts';
 import {
   POST_CLAIM,
@@ -210,7 +214,7 @@ const communityName = async (
   kv: Kv,
   port: DailyPort,
   yesterday: string
-): Promise<{ name: string; by: string } | null> => {
+): Promise<PickedName | null> => {
   const prev = await readDay(kv, yesterday);
   if (prev === null || prev.shareCommentId === '') return null;
   try {
@@ -221,7 +225,10 @@ const communityName = async (
   }
 };
 
-/** Name today's island once: yesterday's top reply, else the generated name (DAY-6.2). */
+/**
+ * Name today's island once: yesterday's top reply, else the generated name (DAY-6.2). The naming
+ * reply's id is kept with an index back to the day, so deleting it clears the credit (COM-1.9).
+ */
 const nameIsland = async (
   kv: Kv,
   port: DailyPort,
@@ -229,9 +236,19 @@ const nameIsland = async (
   generated: string
 ): Promise<string> => {
   const named = await communityName(kv, port, addDays(day, -1));
-  const name = named?.name ?? generated;
-  await hSetTtl(kv, K.day(day), { name, namedBy: named?.by ?? '' }, TTL.day);
-  return name;
+  if (named === null) {
+    await hSetTtl(kv, K.day(day), { name: generated, namedBy: '' }, TTL.day);
+    return generated;
+  }
+  await hSetTtl(
+    kv,
+    K.day(day),
+    { name: named.name, namedBy: named.by, nameCommentId: named.commentId },
+    TTL.day
+  );
+  await kv.set(K.nameComment(named.commentId), day);
+  await kv.expire(K.nameComment(named.commentId), TTL.day);
+  return named.name;
 };
 
 /**

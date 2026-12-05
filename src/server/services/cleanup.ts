@@ -1,5 +1,6 @@
-// Honouring deletions (COM-1.4, COM-2.5): a deleted island post takes its day's charts, stats and
-// indexes with it; a deleted share comment clears the chart's link so it can be shared again.
+// Honouring deletions (COM-1.4, COM-2.5, COM-1.9): a deleted island post takes its day's charts,
+// stats and indexes with it; a deleted share comment clears the chart's link so it can be shared
+// again; a deleted naming reply clears the island's "named by" credit.
 import { K } from '../store/keys.ts';
 import { TTL, hSetTtl, type Kv } from '../store/kv.ts';
 import { POST_DELETED } from './island.ts';
@@ -40,12 +41,28 @@ export const onPostDeleted = async (
   return ids.size;
 };
 
+/**
+ * A deleted reply that named an island takes its "named by" credit with it (COM-1.9). The name
+ * stays: it is already in the post title, which can't be edited.
+ */
+const forgetNamer = async (kv: Kv, commentId: string): Promise<boolean> => {
+  const day = await kv.get(K.nameComment(commentId));
+  if (day === undefined) return false;
+  if ((await kv.hGet(K.day(day), 'nameCommentId')) === commentId) {
+    await kv.hDel(K.day(day), ['namedBy', 'nameCommentId']);
+  }
+  await kv.del(K.nameComment(commentId));
+  return true;
+};
+
+/** Returns true when the comment was a chart share or a naming reply. */
 export const onCommentDeleted = async (
   kv: Kv,
   commentId: string
 ): Promise<boolean> => {
+  const named = await forgetNamer(kv, commentId);
   const chartId = await kv.get(K.shareComment(commentId));
-  if (chartId === undefined) return false;
+  if (chartId === undefined) return named;
   if ((await kv.hGet(K.chart(chartId), 'shareCommentId')) === commentId) {
     await kv.hDel(K.chart(chartId), ['shareCommentId']);
   }

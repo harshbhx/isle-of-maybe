@@ -9,7 +9,8 @@ import { ApiError } from '../store/errors.ts';
 import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
 import { DAY, alice } from '../testing/fixtures.ts';
-import { onPostDeleted } from './cleanup.ts';
+import { TTL } from '../store/kv.ts';
+import { onCommentDeleted, onPostDeleted } from './cleanup.ts';
 import { initFor } from './init.ts';
 import {
   CLAIM_LEASE_MS,
@@ -223,8 +224,20 @@ test("DAY-6.2 yesterday's top usable reply names today's island, with credit", a
     replies: async (id: string) => {
       asked.push(id);
       return [
-        { author: 'troll', body: 'Shit Rock', score: 90, removed: false },
-        { author: 'gull', body: 'gull  hollow', score: 30, removed: false },
+        {
+          id: 't1_troll',
+          author: 'troll',
+          body: 'Shit Rock',
+          score: 90,
+          removed: false,
+        },
+        {
+          id: 't1_gull',
+          author: 'gull',
+          body: 'gull  hollow',
+          score: 30,
+          removed: false,
+        },
       ];
     },
   };
@@ -507,4 +520,42 @@ test('DAY-1.12 the secret never reaches a client', async () => {
   const body = JSON.stringify(await initFor(kv, alice, DAY, NOW));
   assert.equal(body.includes('secret-a'), false);
   assert.equal(body.includes('captainSalt'), false);
+});
+
+test('COM-1.9 deleting the naming reply clears "named by" (the name stays) and the client shows no credit', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW - 86_400_000);
+  const day2 = {
+    ...fakePort(),
+    replies: async () => [
+      {
+        id: 't1_gull',
+        author: 'gull',
+        body: 'Gull Hollow',
+        score: 30,
+        removed: false,
+      },
+    ],
+  };
+  await runDaily(kv, day2, NOW);
+  assert.equal(await kv.hGet(K.day(DAY), 'nameCommentId'), 't1_gull');
+  assert.equal(await kv.get(K.nameComment('t1_gull')), DAY);
+  assert.equal(kv.ttl.get(K.nameComment('t1_gull')), TTL.day);
+
+  assert.equal(await onCommentDeleted(kv, 't1_someone_else'), false);
+  assert.equal((await readDay(kv, DAY))?.namedBy, 'gull');
+  assert.equal(await onCommentDeleted(kv, 't1_gull'), true);
+
+  const rec = await readDay(kv, DAY);
+  assert.equal(rec?.namedBy, '');
+  assert.equal(rec?.name, 'Gull Hollow');
+  assert.equal(await kv.hGet(K.day(DAY), 'nameCommentId'), undefined);
+  assert.equal(await kv.get(K.nameComment('t1_gull')), undefined);
+  // initFor maps '' to null, which the splash, hunt and result screens read as "no credit line".
+  const init = await initFor(kv, alice, DAY, NOW);
+  assert.equal(init.island.name, 'Gull Hollow');
+  assert.equal(init.island.namedBy, null);
+  // A later run doesn't bring the credit back.
+  await runDaily(kv, day2, NOW + 3_600_000);
+  assert.equal((await readDay(kv, DAY))?.namedBy, '');
 });

@@ -146,7 +146,10 @@ const idField = async (
   return typeof v === 'string' && v !== '' ? v : null;
 };
 
-/** COM-1.4: a deleted island post removes that day's charts, stats and indexes (DAY-1.10: the day stays as a tombstone). */
+/**
+ * COM-1.4: a deleted island post removes that day's charts, stats and indexes.
+ * DAY-1.10: the day record stays as a tombstone, so the scheduler doesn't post it again.
+ */
 internal.post('/triggers/post-delete', async (c) => {
   const postId = await idField(c.req.json(), 'postId');
   try {
@@ -164,7 +167,10 @@ internal.post('/triggers/post-delete', async (c) => {
   }
 });
 
-/** COM-2.5: a deleted share comment clears the chart's link to it. */
+/**
+ * COM-2.5: a deleted share comment clears the chart's link to it.
+ * COM-1.9: a deleted naming reply clears the island's "named by" credit.
+ */
 internal.post('/triggers/comment-delete', async (c) => {
   const commentId = await idField(c.req.json(), 'commentId');
   try {
