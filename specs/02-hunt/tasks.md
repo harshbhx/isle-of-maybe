@@ -14,3 +14,4 @@
 - [x] T46c A second dig on the same hole is refused and keeps the shovel — HUNT-4.8
 - [x] T23c A hunt the tide ended while the game was closed is counted and its reveal shown once — HUNT-2.5
 - [x] T46d A hunt survives its chart being removed mid-hunt — HUNT-4.9
+- [x] T134 (#324) The day record lasts as long as the day's charts, so an old post can't be replayed for gold — HUNT-2.6

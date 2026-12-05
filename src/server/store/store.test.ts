@@ -40,6 +40,10 @@ test('COM-1.5 player data expires within 30 days', () => {
     assert.ok(ttl <= 30 * 86_400);
 });
 
+test('HUNT-2.6 the day record lives as long as the day’s charts', () => {
+  assert.ok(TTL.userDay >= TTL.chart);
+});
+
 test('HUNT-6.2 guards reject malformed bodies', () => {
   assert.throws(() => reqBody([]), ApiError);
   assert.throws(() => reqBody(null), ApiError);
