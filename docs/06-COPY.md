@@ -215,6 +215,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | result.streak / result.total / result.noChest | Streak {n} / {n} gold total / No chest buried yet. |
 | share.already | Already shared under today's chart thread. |
 | dispatch.sampleTitle / dispatch.tier / dispatch.tierTop / dispatch.cta | Sample / {tier} · {finds} / {next} finds / {tier} · {finds} finds / Today's island → |
+| dispatch.flair | Your tier is also your flair in this community. (under the tier bar; the app sets your user flair to the tier, COM-6.3) |
 | boards.trusted / boards.empty / boards.you / boards.cursed / boards.back | Most trusted charts / Nobody here yet. Be the first. / You / Cursed Map of the Day / Back |
 | crew.label / crew.goal / crew.met | Crew goal / Crew goal: {found} of {target} chests found today / Crew goal met! Tomorrow is Lantern night. (DAY-8) |
 | practice.* | Practice Cove / A tiny island and a perfect map. 45 seconds. / Try it / Skip / You can read a map. Now the real island. |

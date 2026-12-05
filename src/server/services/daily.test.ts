@@ -16,6 +16,7 @@ import {
   CLAIM_LEASE_MS,
   captainChartId,
   dailySummary,
+  forgetOldNamers,
   runDaily,
   runScheduled,
   type DailyPort,
@@ -522,7 +523,36 @@ test('DAY-1.12 the secret never reaches a client', async () => {
   assert.equal(body.includes('captainSalt'), false);
 });
 
-test('COM-1.9 deleting the naming reply clears "named by" (the name stays) and the client shows no credit', async () => {
+test('COM-1.10 the daily job forgets who named an island 30 days on, keeps the name, and leaves younger days alone', async () => {
+  const kv = new FakeKv();
+  const at = (back: number) =>
+    new Date(Date.parse(DAY) - back * 86_400_000).toISOString().slice(0, 10);
+  const today = Date.parse(`${DAY}T00:00:05Z`);
+  for (const back of [29, 30, 33]) {
+    await kv.hSet(K.day(at(back)), {
+      name: `Isle ${back}`,
+      namedBy: `namer${back}`,
+      nameCommentId: `t1_n${back}`,
+    });
+    await kv.set(K.nameComment(`t1_n${back}`), at(back));
+  }
+  await forgetOldNamers(kv, today);
+  for (const back of [30, 33]) {
+    const rec = await kv.hGetAll(K.day(at(back)));
+    assert.equal(rec.namedBy, undefined, `day -${back}`);
+    assert.equal(rec.nameCommentId, undefined, `day -${back}`);
+    assert.equal(rec.name, `Isle ${back}`, `day -${back} keeps its name`);
+    assert.equal(await kv.get(K.nameComment(`t1_n${back}`)), undefined);
+  }
+  const young = await kv.hGetAll(K.day(at(29)));
+  assert.equal(young.namedBy, 'namer29');
+  assert.equal(await kv.get(K.nameComment('t1_n29')), at(29));
+  // Days with no record are fine, and a second pass changes nothing.
+  await forgetOldNamers(kv, today);
+  assert.equal((await kv.hGetAll(K.day(at(29)))).namedBy, 'namer29');
+});
+
+test('COM-1.9 deleting the naming reply clears the name and "named by", and the client shows the generated name with no credit', async () => {
   const kv = new FakeKv();
   await runDaily(kv, fakePort(), NOW - 86_400_000);
   const day2 = {
@@ -548,12 +578,15 @@ test('COM-1.9 deleting the naming reply clears "named by" (the name stays) and t
 
   const rec = await readDay(kv, DAY);
   assert.equal(rec?.namedBy, '');
-  assert.equal(rec?.name, 'Gull Hollow');
+  assert.equal(rec?.name, '');
   assert.equal(await kv.hGet(K.day(DAY), 'nameCommentId'), undefined);
   assert.equal(await kv.get(K.nameComment('t1_gull')), undefined);
   // initFor maps '' to null, which the splash, hunt and result screens read as "no credit line".
   const init = await initFor(kv, alice, DAY, NOW);
-  assert.equal(init.island.name, 'Gull Hollow');
+  assert.ok(rec);
+  const generated = generateIsland(rec.seed, rec.modifier).name;
+  assert.equal(init.island.name, generated);
+  assert.notEqual(init.island.name, 'Gull Hollow');
   assert.equal(init.island.namedBy, null);
   // A later run doesn't bring the credit back.
   await runDaily(kv, day2, NOW + 3_600_000);

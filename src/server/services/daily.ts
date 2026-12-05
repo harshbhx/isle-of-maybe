@@ -159,6 +159,23 @@ export const storeCaptainCharts = async (
  * The daily job: post today's island, then catch up on tier flair (COM-6.1). A run that finds
  * another run posting leaves the flair to that run too.
  */
+/** Days 30 to 33 back: a few spare days in case the scheduler missed a run (COM-1.10). */
+const NAMER_KEEP_DAYS = [30, 31, 32, 33];
+
+/**
+ * Who named an island is kept 30 days, not the day record's 400 (COM-1.5, COM-1.10). The name stays
+ * with the day so old posts still open.
+ */
+export const forgetOldNamers = async (kv: Kv, nowMs: number): Promise<void> => {
+  for (const back of NAMER_KEEP_DAYS) {
+    const day = addDays(utcDay(nowMs), -back);
+    const commentId = await kv.hGet(K.day(day), 'nameCommentId');
+    if (commentId !== undefined && commentId !== '')
+      await kv.del(K.nameComment(commentId));
+    await kv.hDel(K.day(day), ['namedBy', 'nameCommentId']);
+  }
+};
+
 export const runDaily = async (
   kv: Kv,
   port: DailyPort,
@@ -166,7 +183,10 @@ export const runDaily = async (
   opts: DailyOptions = {}
 ): Promise<DailyResult> => {
   const r = await postIsland(kv, port, nowMs, opts.repostDeleted === true);
-  if (r.skipped !== 'busy') await applyFlairs(kv, port.setFlairs);
+  if (r.skipped !== 'busy') {
+    await applyFlairs(kv, port.setFlairs);
+    await forgetOldNamers(kv, nowMs);
+  }
   return r;
 };
 
