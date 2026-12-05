@@ -45,6 +45,8 @@ export type DailyPort = {
   crewGoal: () => Promise<number>;
   /** Direct replies to a comment (DAY-6.2). */
   replies: (commentId: string) => Promise<NameReply[]>;
+  /** A fresh random secret, made on the server (DAY-1.12). */
+  newSecret: () => string;
 };
 
 export type DailyResult = {
@@ -71,22 +73,49 @@ export const CLAIM_LEASE_MS = 10 * 60_000;
 export const captainChartId = (day: string, i: number): string =>
   `cap-${day}-${i}`;
 
+/** captainChests buries one chest per depth class (ENG-6.2). */
+const CAPTAIN_CHARTS = 3;
+
+/**
+ * The day's secret for the captain's randomness: the seed is public and so is the code, so
+ * without it anyone could work out every captain chest (DAY-1.12). Made once, kept in day:{d}
+ * (never in DayRecord), so reruns bury the same chests.
+ */
+const captainSalt = async (
+  kv: Kv,
+  day: string,
+  newSecret: () => string
+): Promise<string> => {
+  const fresh = newSecret();
+  await hSetOnce(kv, K.day(day), 'captainSalt', fresh, TTL.day);
+  return (await kv.hGet(K.day(day), 'captainSalt')) ?? fresh;
+};
+
 /** Store today's three Old Captain chests and charts (ENG-6, DAY-1.3). Skips any that exist. */
 export const storeCaptainCharts = async (
   kv: Kv,
   day: string,
   seed: string,
-  modifier: Modifier
+  modifier: Modifier,
+  newSecret: () => string
 ): Promise<void> => {
+  const missing: number[] = [];
+  for (let i = 0; i < CAPTAIN_CHARTS; i++) {
+    if ((await kv.hGet(K.chart(captainChartId(day, i)), 'day')) === undefined)
+      missing.push(i);
+  }
+  // Days whose charts all exist (the hourly reruns, days before DAY-1.12) are left alone.
+  if (missing.length === 0) return;
+  const salt = await captainSalt(kv, day, newSecret);
   const island = islandOf({ seed, modifier });
-  const chests = captainChests(island, rngFor(`${seed}|captain`));
+  const chests = captainChests(island, rngFor(`${seed}|captain|${salt}`));
   for (const [i, chest] of chests.entries()) {
+    if (!missing.includes(i)) continue;
     const id = captainChartId(day, i);
-    if ((await kv.hGet(K.chart(id), 'day')) !== undefined) continue;
     const pieces = captainChart(
       island,
       chest.at,
-      rngFor(`${seed}|captain|${i}`)
+      rngFor(`${seed}|captain|${salt}|${i}`)
     );
     await hSetTtl(
       kv,
@@ -257,7 +286,13 @@ const postIsland = async (
       if (rec !== null) {
         if (rec.shareCommentId === '')
           await postShareSticky(kv, port, day, rec.postId);
-        await storeCaptainCharts(kv, day, rec.seed, rec.modifier);
+        await storeCaptainCharts(
+          kv,
+          day,
+          rec.seed,
+          rec.modifier,
+          port.newSecret
+        );
         return {
           day,
           dayNumber: n,
@@ -309,6 +344,6 @@ const postIsland = async (
   await kv.expire(K.postDay(postId), TTL.dayCounts);
 
   await postShareSticky(kv, port, day, postId);
-  await storeCaptainCharts(kv, day, island.seed, modifier);
+  await storeCaptainCharts(kv, day, island.seed, modifier, port.newSecret);
   return { day, dayNumber: n, postId, created: true, skipped: null };
 };

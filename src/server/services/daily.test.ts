@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { captainChests } from '../../shared/captain.ts';
 import { validateChart } from '../../shared/chart.ts';
 import { generateIsland } from '../../shared/island.ts';
+import { rngFor } from '../../shared/rng.ts';
 import { ApiError } from '../store/errors.ts';
 import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
@@ -56,8 +58,19 @@ const fakePort = (): DailyPort & {
     setFlairs: async () => {},
     replies: async () => [],
     crewGoal: async () => 50,
+    newSecret: () => 'secret-a',
   };
   return port;
+};
+
+/** Where the day's Old Captain chests are buried, in chart order. */
+const captainSpots = async (kv: FakeKv, day: string): Promise<string[]> => {
+  const out: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    const h = await kv.hGetAll(K.chart(captainChartId(day, i)));
+    out.push(`${h.chestX},${h.chestY}`);
+  }
+  return out;
 };
 
 test('DAY-1.1 creates one post for today with title and post data', async () => {
@@ -428,4 +441,70 @@ test('DAY-1.11 a working sticky is pinned once', async () => {
   await runDaily(kv, port, NOW);
   await runDaily(kv, port, NOW + 3_600_000);
   assert.deepEqual(port.pinned, ['t1_c1']);
+});
+
+test('DAY-1.12 the captain chests mix in a per-day server secret: same seed, other secret, other chests', async () => {
+  const a = new FakeKv();
+  const b = new FakeKv();
+  await runDaily(a, fakePort(), NOW);
+  await runDaily(b, { ...fakePort(), newSecret: () => 'secret-b' }, NOW);
+  const recA = await readDay(a, DAY);
+  assert.ok(recA !== null);
+  assert.equal(recA.seed, (await readDay(b, DAY))?.seed);
+  assert.equal(await a.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+  assert.equal(await b.hGet(K.day(DAY), 'captainSalt'), 'secret-b');
+  const spotsA = await captainSpots(a, DAY);
+  assert.notDeepEqual(spotsA, await captainSpots(b, DAY));
+  // The public seed alone (the old way) no longer gives the chests away.
+  const island = generateIsland(recA.seed, recA.modifier);
+  const fromSeed = captainChests(island, rngFor(`${recA.seed}|captain`)).map(
+    (c) => `${c.at.x},${c.at.y}`
+  );
+  assert.notDeepEqual(spotsA, fromSeed);
+});
+
+test('DAY-1.12 the secret is made once: reruns and a lost chart bury the same chests', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  const first = await captainSpots(kv, DAY);
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-b' },
+    NOW + 3_600_000
+  );
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+  await kv.del(K.chart(captainChartId(DAY, 1)));
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-c' },
+    NOW + 7_200_000
+  );
+  assert.deepEqual(await captainSpots(kv, DAY), first);
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+});
+
+test('DAY-1.12 a day whose captain charts already exist gets no secret and keeps its chests', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  // A day posted before DAY-1.12: charts stored, no secret in the record.
+  await kv.hDel(K.day(DAY), ['captainSalt']);
+  const before = await captainSpots(kv, DAY);
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-b' },
+    NOW + 3_600_000
+  );
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), undefined);
+  assert.deepEqual(await captainSpots(kv, DAY), before);
+});
+
+test('DAY-1.12 the secret never reaches a client', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  const rec = await readDay(kv, DAY);
+  assert.ok(rec !== null);
+  assert.equal(Object.keys(rec).includes('captainSalt'), false);
+  const body = JSON.stringify(await initFor(kv, alice, DAY, NOW));
+  assert.equal(body.includes('secret-a'), false);
+  assert.equal(body.includes('captainSalt'), false);
 });

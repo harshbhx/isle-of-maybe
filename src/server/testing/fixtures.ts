@@ -19,6 +19,8 @@ export const nullPort: DailyPort = {
   setFlairs: async () => {},
   replies: async () => [],
   crewGoal: async () => 50,
+  // Fixed, so tests bury the same captain chests on every run (DAY-1.12).
+  newSecret: () => 'test-secret',
 };
 
 export const postDay = async (kv: FakeKv, now = NOW): Promise<void> => {

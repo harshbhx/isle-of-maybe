@@ -1,5 +1,6 @@
 // Devvit implementation of the daily job's Reddit calls: create the island post, sticky the thread,
-// set tier flair.
+// set tier flair. Also the server-side random secret for the Old Captain (DAY-1.12).
+import { randomUUID } from 'node:crypto';
 import { context, reddit, settings } from '@devvit/web/server';
 import { isT1, isT3 } from '@devvit/web/shared';
 import type { DailyPort } from '../services/daily.ts';
@@ -39,4 +40,5 @@ export const redditPort: DailyPort = {
   setFlairs: async (rows) => {
     await reddit.setUserFlairBatch(context.subredditName, rows);
   },
+  newSecret: () => randomUUID(),
 };
