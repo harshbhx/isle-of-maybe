@@ -24,22 +24,34 @@ const NOW = Date.parse('2026-12-07T00:00:05Z'); // Monday, day 3
 const fakePort = (): DailyPort & {
   posts: string[];
   stickies: string[];
+  pinned: string[];
   failSticky: boolean;
+  failPin: boolean;
 } => {
   const posts: string[] = [];
   const stickies: string[] = [];
+  const pinned: string[] = [];
   const port = {
     posts,
     stickies,
+    pinned,
     failSticky: false,
+    failPin: false,
     createPost: async (title: string) => {
       posts.push(title);
       return `t3_post${posts.length}`;
     },
-    stickyComment: async (postId: string) => {
+    postComment: async (postId: string) => {
       if (port.failSticky) throw new Error('reddit down');
       stickies.push(postId);
-      return `t1_c${stickies.length}`;
+      const id = `t1_c${stickies.length}`;
+      return {
+        id,
+        pin: async () => {
+          if (port.failPin) throw new Error('distinguish failed');
+          pinned.push(id);
+        },
+      };
     },
     setFlairs: async () => {},
     replies: async () => [],
@@ -389,4 +401,31 @@ test('DAY-1.10 the next day treats a deleted yesterday as missing: weekday modif
   );
   assert.deepEqual(asked, []);
   assert.equal((await readDay(kv, DAY))?.modifier, 'clear');
+});
+
+test('DAY-1.11 a failed sticky keeps the comment id, logs one line and never posts a second share comment', async (t) => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  port.failPin = true;
+  const errors = t.mock.method(console, 'error', () => {});
+  const r = await runDaily(kv, port, NOW);
+  assert.equal(r.created, true);
+  assert.equal((await readDay(kv, DAY))?.shareCommentId, 't1_c1');
+  assert.equal(errors.mock.callCount(), 1);
+  assert.match(
+    String(errors.mock.calls[0]?.arguments[0]),
+    /^daily: sticky failed for day 3: /
+  );
+  for (const h of [1, 2, 3]) await runScheduled(kv, port, NOW + h * 3_600_000);
+  assert.deepEqual(port.stickies, ['t3_post1']);
+  assert.deepEqual(port.pinned, []);
+  assert.equal(errors.mock.callCount(), 1);
+});
+
+test('DAY-1.11 a working sticky is pinned once', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await runDaily(kv, port, NOW);
+  await runDaily(kv, port, NOW + 3_600_000);
+  assert.deepEqual(port.pinned, ['t1_c1']);
 });

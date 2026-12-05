@@ -26,13 +26,20 @@ import {
   readDay,
 } from './island.ts';
 
-/** The two Reddit calls the job needs, so tests can fake them. */
+/** The Reddit calls and settings the job needs, so tests can fake them. */
 export type DailyPort = {
   createPost: (
     title: string,
     postData: { day: string; seed: string; modifier: string }
   ) => Promise<string>;
-  stickyComment: (postId: string, text: string) => Promise<string>;
+  /**
+   * Posts an app comment and hands back its id with `pin`, which distinguishes and stickies it.
+   * Two steps so the id is stored before the sticky call can fail (DAY-1.2, DAY-1.11).
+   */
+  postComment: (
+    postId: string,
+    text: string
+  ) => Promise<{ id: string; pin: () => Promise<void> }>;
   setFlairs: SetFlairs;
   /** The subreddit's crew goal setting (DAY-8.1). */
   crewGoal: () => Promise<number>;
@@ -198,6 +205,26 @@ const nameIsland = async (
   return name;
 };
 
+/**
+ * Post the day's share thread and store its id at once, then sticky it. A failed sticky only
+ * logs: the id is kept, so no later run posts a second share comment (DAY-1.2, DAY-1.11).
+ */
+const postShareSticky = async (
+  kv: Kv,
+  port: DailyPort,
+  day: string,
+  postId: string
+): Promise<void> => {
+  const n = dayNumber(day);
+  const comment = await port.postComment(postId, serverCopy.shareSticky(n));
+  await hSetTtl(kv, K.day(day), { shareCommentId: comment.id }, TTL.day);
+  try {
+    await comment.pin();
+  } catch (e) {
+    console.error(`daily: sticky failed for day ${n}: ${String(e)}`);
+  }
+};
+
 const filled = (v: string | null | undefined): v is string =>
   v !== null && v !== undefined && v !== '';
 
@@ -228,13 +255,8 @@ const postIsland = async (
     } else if (!held.startsWith(POST_CLAIM)) {
       const rec = await readDay(kv, day);
       if (rec !== null) {
-        if (rec.shareCommentId === '') {
-          const sticky = await port.stickyComment(
-            rec.postId,
-            serverCopy.shareSticky(n)
-          );
-          await hSetTtl(kv, K.day(day), { shareCommentId: sticky }, TTL.day);
-        }
+        if (rec.shareCommentId === '')
+          await postShareSticky(kv, port, day, rec.postId);
         await storeCaptainCharts(kv, day, rec.seed, rec.modifier);
         return {
           day,
@@ -286,9 +308,7 @@ const postIsland = async (
   await kv.set(K.postDay(postId), day);
   await kv.expire(K.postDay(postId), TTL.dayCounts);
 
-  const sticky = await port.stickyComment(postId, serverCopy.shareSticky(n));
-  await hSetTtl(kv, K.day(day), { shareCommentId: sticky }, TTL.day);
-
+  await postShareSticky(kv, port, day, postId);
   await storeCaptainCharts(kv, day, island.seed, modifier);
   return { day, dayNumber: n, postId, created: true, skipped: null };
 };

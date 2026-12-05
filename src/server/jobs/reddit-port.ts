@@ -14,15 +14,15 @@ export const redditPort: DailyPort = {
     });
     return post.id;
   },
-  stickyComment: async (postId, text) => {
+  postComment: async (postId, text) => {
     if (!isT3(postId)) throw new Error(`not a post id: ${postId}`);
     const comment = await reddit.submitComment({
       id: postId,
       text,
       runAs: 'APP',
     });
-    await comment.distinguish(true);
-    return comment.id;
+    // The job stores the id before it calls pin, so a failed sticky can't lose it (DAY-1.11).
+    return { id: comment.id, pin: () => comment.distinguish(true) };
   },
   crewGoal: async () => (await settings.get<number>('crewGoal')) ?? 50,
   replies: async (commentId) => {

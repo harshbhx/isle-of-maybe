@@ -15,7 +15,7 @@ export const anon: Actor = { id: 'anon:loid1', name: null, loggedIn: false };
 
 export const nullPort: DailyPort = {
   createPost: async () => 't3_day',
-  stickyComment: async () => 't1_sticky',
+  postComment: async () => ({ id: 't1_sticky', pin: async () => {} }),
   setFlairs: async () => {},
   replies: async () => [],
   crewGoal: async () => 50,

@@ -32,7 +32,7 @@ const now = clock();
 const day = utcDay(now);
 const port0 = {
   createPost: async () => 't3_preview',
-  stickyComment: async () => 't1_sticky',
+  postComment: async () => ({ id: 't1_sticky', pin: async () => {} }),
   setFlairs: async () => {},
   replies: async () => [],
   crewGoal: async () => 50,
