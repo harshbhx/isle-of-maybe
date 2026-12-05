@@ -48,7 +48,8 @@ export const Splash = () => {
   );
 
   const mine = init?.dispatch.charts[0];
-  const next: NextStep = init === null ? { k: 'sail' } : nextStep(init.user);
+  const next: NextStep =
+    init === null ? { k: 'sail' } : nextStep(init.user, init.isToday);
   // Today's coastline on parchment: a static SVG, no canvas and no input (UI-1.2). Shape only.
   const seed = init?.island.seed;
   const modifier = init?.island.modifier;
@@ -214,9 +215,11 @@ export const Splash = () => {
             ? copy.splash.resume
             : next.k === 'ended'
               ? copy.splash.ended
-              : next.k === 'day'
-                ? copy.splash.seeDay
-                : copy.splash.cta}
+              : next.k === 'chart'
+                ? copy.splash.chart
+                : next.k === 'day'
+                  ? copy.splash.seeDay
+                  : copy.splash.cta}
       </button>
     </main>
   );

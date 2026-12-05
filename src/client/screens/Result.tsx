@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { msUntilNextDay } from '../../shared/day.ts';
 import { liveChannel } from '../../shared/live.ts';
 import { resultLine } from '../../shared/result-line.ts';
+import { unfinishedChart } from '../../shared/next-step.ts';
 import { useApp } from '../app-context.ts';
 import {
   Button,
@@ -44,6 +45,8 @@ export const Result = () => {
   );
 
   const chest = u.chest;
+  // Only today's chest can still get its chart: the server refuses charts on old days (CHART-3.5).
+  const unsent = unfinishedChart(u, init.isToday);
   const grade = chest?.grade ?? app.myChest?.grade ?? null;
   const line = resultLine(
     {
@@ -147,11 +150,11 @@ export const Result = () => {
         )}
       </Card>
       <div className="flex flex-col gap-2">
-        {u.buried && u.chartId === null && chest !== null && (
+        {unsent !== null && (
           <Button
             kind="gold"
             onClick={() =>
-              app.go({ k: 'chart', at: chest.at, depth: chest.depth })
+              app.go({ k: 'chart', at: unsent.at, depth: unsent.depth })
             }
           >
             {copy.chart.title}

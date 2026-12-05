@@ -14,6 +14,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | splash.first | Be the first to bury a chest today. |
 | splash.cta | Set sail |
 | splash.again / splash.seeDay | Hunt another chart ({n} left) / See your day (DAY-3.7: a player who has hunted today) |
+| splash.resume / splash.ended | Resume your hunt / See how your hunt ended (DAY-3.7: a hunt left open, before the labels above) |
+| splash.chart | Finish your chart (DAY-3.7, CHART-3.5: chest buried today, chart not sent yet; after an open hunt, before the others) |
 | splash.oldDay | This is Day {n}. Today's island is Day {today} → |
 
 ## Modifiers

@@ -61,7 +61,9 @@ The game is not directed at children under 13, and it does not knowingly collect
 Data is stored only on Reddit's Developer Platform. The server decides every outcome, and the client is never trusted with hidden information. If a security problem ever affected your data, we would tell Reddit and post a notice in r/IsleOfMaybe.
 
 ## Changes
-If this policy changes, the new version will be posted at this same address with a new effective date, and the change will be noted in r/IsleOfMaybe.
+If this policy changes, the new version will be posted at this same address with a new effective date, and each change is recorded below with its date.
+
+- **5 December 2026:** Added the game events sent to Reddit's Games tab (Reddit's Journeys) and the id for the current sitting that Reddit's Journeys code keeps in your browser's local storage. Added the flair queue (user ids waiting for a new tier flair, kept at most 8 days). Added your day record (hunts played, maps used, your chest and chart, an unfinished hunt), kept for 30 days.
 
 ## Contact
 Modmail to r/IsleOfMaybe, or https://github.com/harshbhx/isle-of-maybe/issues.

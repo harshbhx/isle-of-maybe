@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type { InitResponse } from '../shared/api.ts';
 import { generateIsland } from '../shared/island.ts';
+import { unfinishedChart } from '../shared/next-step.ts';
 import {
   AppContext,
   type App as AppValue,
@@ -94,6 +95,8 @@ export const App = () => {
           flag.get('sampleSeen') === null;
         // A hunt left mid-way comes back first: its tide is still rising (HUNT-2.4).
         const open = next.user.openHunt;
+        // Then a chest buried today with no chart yet: its editor, or nobody can ever hunt it (CHART-3.5).
+        const unsent = unfinishedChart(next.user, next.isToday);
         if (open?.k === 'live')
           setScreen({
             k: 'hunt',
@@ -114,7 +117,9 @@ export const App = () => {
             holes: open.holes,
             trail: [],
           });
-        } else if (challenge === null && !next.user.practiced)
+        } else if (challenge === null && unsent !== null)
+          setScreen({ k: 'chart', at: unsent.at, depth: unsent.depth });
+        else if (challenge === null && !next.user.practiced)
           setScreen({ k: 'practice' });
         else if (challenge === null && (news || sample))
           setScreen({ k: 'dispatch' });

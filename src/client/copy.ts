@@ -28,6 +28,7 @@ export const copy = {
     again: 'Hunt another chart ({n} left)',
     resume: 'Resume your hunt',
     ended: 'See how your hunt ended',
+    chart: 'Finish your chart',
     seeDay: 'See your day',
     oldDay: 'This is Day {n}. Today’s island is Day {today} →',
     streak: '{n}-day streak',
