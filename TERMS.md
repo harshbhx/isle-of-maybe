@@ -1,6 +1,6 @@
 # Isle of Maybe: Terms of Use
 
-**Effective date:** 28 November 2026
+**Effective date:** 5 December 2026
 **App:** Isle of Maybe, a daily treasure-map game inside Reddit posts (Reddit Developer Platform).
 **Developer:** Harsh Bhanushali (u/GrassJunior7078). This is an independent app, not made or endorsed by Reddit.
 **Contact:** modmail to r/IsleOfMaybe, or https://github.com/harshbhx/isle-of-maybe/issues.
@@ -29,7 +29,7 @@ Use the in-game Report button for broken or mean charts. Three reports hide a ch
 While you hunt, other players on the same island may see you as a ghost with your username. You can turn ghosts off both ways with "Ghosts: on" in the hunt's header. The island also shows worn paths made from counts of today's hunts. These never show any one player's route. See the [Privacy Policy](PRIVACY.md).
 
 ## 6. Availability and changes
-The game is provided as is and as available, and it may change, pause or end. Each island is generated for its day and isn't regenerated once posted. These terms may be updated. The new version will be posted at this address with a new date and noted in r/IsleOfMaybe.
+The game is provided as is and as available, and it may change, pause or end. Each island is generated for its day and isn't regenerated once posted. These terms may be updated. The new version will be posted at this address with a new date, and each change is listed on this page with its date.
 
 ## 7. No warranty, limited liability
 To the extent the law allows, the game comes with no warranties of any kind, and the developer is not liable for indirect or consequential losses arising from playing it. Nothing in these terms limits rights you have under laws that can't be waived.
@@ -39,3 +39,6 @@ Isle of Maybe's name, logo, art and code are original work by the developer. It 
 
 ## 9. Contact
 Modmail to r/IsleOfMaybe, or https://github.com/harshbhx/isle-of-maybe/issues.
+
+## 10. Changes
+- **5 December 2026:** Sharing: until Reddit approves the app, a shared chart appears as the app's comment rather than yours, and modmail to r/IsleOfMaybe removes it. Changes to these terms are now listed here with their date.
