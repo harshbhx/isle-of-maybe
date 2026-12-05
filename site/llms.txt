@@ -20,5 +20,5 @@
 ## Source and policies
 
 - [Source code on GitHub](https://github.com/harshbhx/isle-of-maybe) (BSD-3-Clause), with numbered specs, tests and a public red-team log.
-- [Privacy](https://isle-of-maybe.dualmindlab.tech/privacy) and [Terms](https://isle-of-maybe.dualmindlab.tech/terms). No analytics, ads or trackers.
+- [Privacy](https://isle-of-maybe.dualmindlab.tech/privacy) and [Terms](https://isle-of-maybe.dualmindlab.tech/terms). No ads, trackers or third-party analytics; the game sends only Games tab events to Reddit itself.
 - Made by Harsh Bhanushali. An independent game; not made or endorsed by Reddit.

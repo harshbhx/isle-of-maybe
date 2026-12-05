@@ -69,7 +69,7 @@ export const STATS = {
   privacy: [
     ['30 days', 'Nearly all game data expires on its own'],
     ['2 days', 'Hunt and seen-tile records'],
-    ['0', 'Ads, trackers or analytics'],
+    ['0', 'Ads, trackers or third-party analytics'],
     ['Not stored', 'Ghost positions: sent live, then gone'],
   ],
   terms: [
