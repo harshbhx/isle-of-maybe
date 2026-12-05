@@ -51,7 +51,7 @@ The PNGs in each `png/` folder are transparent, at 64 to 1024 px for the mark an
 | `gifs` | Find the chest, a hunt, drawing a chart, the onboarding walkthrough (Practice Cove's coach), the rising tide (a time-lapse of one hunt) and a tour of the six biomes, captured from the real game. 900×600, each under 5 MB |
 | `screens` | Five annotated screens: the loop, the chart editor, tomorrow, desktop, fair play |
 | `biomes` | The six daily biomes (Tropical, Volcanic, Autumn, Mangrove, Frost, Coral) and a six-up sheet |
-| `video` | The 1500×1000 trailer (MP4) |
+| `video` | The 1500×1000 trailer (MP4), and `video/kit`: the launch video kit (real Reddit footage, stills, sounds, cards, captions, rough cuts; start with its README) |
 | `patterns` | Waves and the torn paper edge used in the app |
 
 ## Colours
