@@ -1,5 +1,6 @@
 // Devvit implementation of the daily job's Reddit calls: create the island post, sticky the thread,
-// set tier flair.
+// set tier flair. Also the server-side random secret for the Old Captain (DAY-1.12).
+import { randomUUID } from 'node:crypto';
 import { context, reddit, settings } from '@devvit/web/server';
 import { isT1, isT3 } from '@devvit/web/shared';
 import type { DailyPort } from '../services/daily.ts';
@@ -14,15 +15,15 @@ export const redditPort: DailyPort = {
     });
     return post.id;
   },
-  stickyComment: async (postId, text) => {
+  postComment: async (postId, text) => {
     if (!isT3(postId)) throw new Error(`not a post id: ${postId}`);
     const comment = await reddit.submitComment({
       id: postId,
       text,
       runAs: 'APP',
     });
-    await comment.distinguish(true);
-    return comment.id;
+    // The job stores the id before it calls pin, so a failed sticky can't lose it (DAY-1.11).
+    return { id: comment.id, pin: () => comment.distinguish(true) };
   },
   crewGoal: async () => (await settings.get<number>('crewGoal')) ?? 50,
   replies: async (commentId) => {
@@ -30,6 +31,7 @@ export const redditPort: DailyPort = {
     const comment = await reddit.getCommentById(commentId);
     const list = await comment.replies.all();
     return list.slice(0, 500).map((r) => ({
+      id: r.id,
       author: r.authorName,
       body: r.body,
       score: r.score,
@@ -39,4 +41,5 @@ export const redditPort: DailyPort = {
   setFlairs: async (rows) => {
     await reddit.setUserFlairBatch(context.subredditName, rows);
   },
+  newSecret: () => randomUUID(),
 };

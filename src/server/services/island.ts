@@ -31,13 +31,23 @@ const MODIFIERS: readonly Modifier[] = [
 export const asModifier = (v: string | undefined): Modifier =>
   MODIFIERS.find((m) => m === v) ?? 'clear';
 
+/** `postId` while a run is posting the day: `pending:{ms}` (DAY-1.9; bare `pending` is legacy). */
+export const POST_CLAIM = 'pending';
+/** `postId` of a day whose post was deleted; only the moderator menu posts it again (DAY-1.10). */
+export const POST_DELETED = 'deleted';
+
+/** True when `postId` names a real post, not a claim or a tombstone. */
+export const isPosted = (postId: string | undefined): postId is string =>
+  postId !== undefined &&
+  postId !== POST_DELETED &&
+  !postId.startsWith(POST_CLAIM);
+
 export const readDay = async (
   kv: Kv,
   day: string
 ): Promise<DayRecord | null> => {
   const h = await kv.hGetAll(K.day(day));
-  if (h.seed === undefined || h.postId === undefined || h.postId === 'pending')
-    return null;
+  if (h.seed === undefined || !isPosted(h.postId)) return null;
   return {
     day,
     postId: h.postId,

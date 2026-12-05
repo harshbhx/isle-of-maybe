@@ -15,10 +15,12 @@ export const anon: Actor = { id: 'anon:loid1', name: null, loggedIn: false };
 
 export const nullPort: DailyPort = {
   createPost: async () => 't3_day',
-  stickyComment: async () => 't1_sticky',
+  postComment: async () => ({ id: 't1_sticky', pin: async () => {} }),
   setFlairs: async () => {},
   replies: async () => [],
   crewGoal: async () => 50,
+  // Fixed, so tests bury the same captain chests on every run (DAY-1.12).
+  newSecret: () => 'test-secret',
 };
 
 export const postDay = async (kv: FakeKv, now = NOW): Promise<void> => {

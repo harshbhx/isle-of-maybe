@@ -96,11 +96,18 @@ test('COM-1.4 deleting the island post removes its charts, stats and indexes', a
   for (const k of kv.data.keys()) {
     assert.equal(
       /^chart:|^charts:|^day:|^postday:|^sharecomment:/.test(k) &&
-        k !== K.shareComment('t1_share'),
+        k !== K.shareComment('t1_share') &&
+        k !== K.day(DAY),
       false,
       k
     );
   }
+  // DAY-1.10: only the frozen day record stays, as a tombstone, with its expiry.
+  const tomb = await kv.hGetAll(K.day(DAY));
+  assert.equal(tomb.postId, 'deleted');
+  assert.equal(tomb.shareCommentId, undefined);
+  assert.ok(tomb.seed !== undefined);
+  assert.equal(kv.ttl.get(K.day(DAY)), TTL.day);
   assert.equal(await kv.zCard(K.reportsQueue()), 0);
   assert.deepEqual((await board(kv, 'trusted', DAY, alice)).rows, []);
   assert.deepEqual((await hall(kv, '2026-12-08')).days, []);

@@ -18,3 +18,7 @@
 - [x] T130 (#318) Splash says "Resume your hunt" (or "See how your hunt ended") when a hunt is unfinished — DAY-3.7
 - [x] T128 (#321) Telemetry routes accept only the game's own events — DAY-9.7
 - [x] T129 (#321) Telemetry errors return short JSON; the client stops after a refused start — DAY-9.8, DAY-9.9
+- [x] T120 (#320) Claim lease: a fresh `pending:{ms}` claim means another run is posting; a stale one is taken over — DAY-1.9
+- [x] T121 (#320) A deleted island post leaves a tombstone: the scheduler doesn't post it again, the menu does — DAY-1.10
+- [x] T122 (#320) The share comment id is saved before the sticky call, so a failed sticky never posts a second comment — DAY-1.11
+- [x] T123 (#320) A per-day server secret in the Old Captain's chests — DAY-1.12

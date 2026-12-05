@@ -18,3 +18,5 @@
 - [x] T131 (#318) Share sheet says the comment shows as the app's until Reddit approves the app — COM-2.1
 - [x] T126 (#321) A moderator's reset replay adds nothing shared — COM-1.8
 - [x] T127 (#321) The Cartographers board forgets players after 30 days — COM-1.5
+- [x] T124 (#320) Deleting the naming reply clears the "named by" credit — COM-1.9
+- [x] T125 (#320) A flair batch that fails 3 runs in a row is dropped, so the queue moves on — COM-6.2

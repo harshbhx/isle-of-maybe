@@ -6,5 +6,5 @@
 - Challenge: `showShareSheet({ title, text: copy.challenge.text, data: JSON.stringify({ type: 'challenge', chartId }) })`; receiver reads `getShareData()` and passes `chartId` to the picker (validated server-side).
 - Boards: zsets `board:gold:{d}`, `board:gold:w{week}`, `board:cartographers`, `charts:{d}:trust`; own rank via `zRank` + `zScore`.
 - Realtime: `realtime.send('day-' + yyyymmdd, msg)`; client `connectRealtime` in splash and result card only (not during the hunt).
-- Flair: `reddit.setUserFlairBatch(sub, [{ username, text }])`.
-- Delete triggers: `onPostDelete` → look up `day:{d}` by postId index (`postday:{postId}` → d); `onCommentDelete` → `sharecomment:{commentId}` → chartId.
+- Flair: `reddit.setUserFlairBatch(sub, [{ username, text }])`. A failed batch increments `flair:fails` (8 d); at 3 the batch is dropped and the counter cleared; a success clears it too (COM-6.2).
+- Delete triggers: `onPostDelete` → look up `day:{d}` by postId index (`postday:{postId}` → d); `onCommentDelete` → `sharecomment:{commentId}` → chartId, and `namecomment:{commentId}` → d, which clears `day:{d}.namedBy` when `day:{d}.nameCommentId` matches (COM-1.9).

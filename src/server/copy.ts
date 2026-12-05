@@ -35,6 +35,9 @@ export const serverCopy = {
   toastAlready: (n: number) =>
     `Day ${n} already exists. Filled in anything missing.`,
   toastFailed: 'Could not post today’s island. Check the app logs.',
+  /** DAY-1.9: another run holds a fresh claim on the day. */
+  toastBusy: (n: number) =>
+    `Day ${n} is being posted by another run. Check again in a few minutes.`,
   /** Moderator "Reset my progress" (COM-1.7). */
   resetDone: (chartDeleted: boolean) =>
     chartDeleted

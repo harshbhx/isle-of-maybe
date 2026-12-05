@@ -34,8 +34,12 @@ export const K = {
   boardCartographersAt: () => 'board:cartographers:at',
   reportsQueue: () => 'reports:queue',
   flairPending: () => 'flair:pending',
+  /** Daily runs in a row whose flair batch failed (COM-6.2). */
+  flairFails: () => 'flair:fails',
   hallCache: (d: string) => `cache:hall:${d}`,
   trustedCache: (d: string) => `cache:trusted:${d}`,
   shareComment: (commentId: string) => `sharecomment:${commentId}`,
+  /** The reply that named an island → that day, so its deletion clears the credit (COM-1.9). */
+  nameComment: (commentId: string) => `namecomment:${commentId}`,
   rate: (u: string, sec: number) => `rl:${u}:${sec}`,
 } as const;

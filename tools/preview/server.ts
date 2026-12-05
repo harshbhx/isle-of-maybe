@@ -3,6 +3,7 @@
 //   npm run build && npm run preview:local   →   http://localhost:5180/game.html
 //   PREVIEW_DAY=2026-12-09 npm run preview:local   →   the same, as if it were that UTC day (screenshots)
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomUUID } from 'node:crypto';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
@@ -32,10 +33,11 @@ const now = clock();
 const day = utcDay(now);
 const port0 = {
   createPost: async () => 't3_preview',
-  stickyComment: async () => 't1_sticky',
+  postComment: async () => ({ id: 't1_sticky', pin: async () => {} }),
   setFlairs: async () => {},
   replies: async () => [],
   crewGoal: async () => 50,
+  newSecret: () => randomUUID(),
 };
 
 // Yesterday's island with a chart by "you", so the Dispatch and the Hall have something to show.

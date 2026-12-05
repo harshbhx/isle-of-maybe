@@ -1,14 +1,21 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { captainChests } from '../../shared/captain.ts';
 import { validateChart } from '../../shared/chart.ts';
 import { generateIsland } from '../../shared/island.ts';
+import { rngFor } from '../../shared/rng.ts';
+import { ApiError } from '../store/errors.ts';
 import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
 import { DAY, alice } from '../testing/fixtures.ts';
+import { TTL } from '../store/kv.ts';
+import { onCommentDeleted, onPostDeleted } from './cleanup.ts';
 import { initFor } from './init.ts';
 import {
+  CLAIM_LEASE_MS,
   captainChartId,
+  dailySummary,
   runDaily,
   runScheduled,
   type DailyPort,
@@ -20,28 +27,51 @@ const NOW = Date.parse('2026-12-07T00:00:05Z'); // Monday, day 3
 const fakePort = (): DailyPort & {
   posts: string[];
   stickies: string[];
+  pinned: string[];
   failSticky: boolean;
+  failPin: boolean;
 } => {
   const posts: string[] = [];
   const stickies: string[] = [];
+  const pinned: string[] = [];
   const port = {
     posts,
     stickies,
+    pinned,
     failSticky: false,
+    failPin: false,
     createPost: async (title: string) => {
       posts.push(title);
       return `t3_post${posts.length}`;
     },
-    stickyComment: async (postId: string) => {
+    postComment: async (postId: string) => {
       if (port.failSticky) throw new Error('reddit down');
       stickies.push(postId);
-      return `t1_c${stickies.length}`;
+      const id = `t1_c${stickies.length}`;
+      return {
+        id,
+        pin: async () => {
+          if (port.failPin) throw new Error('distinguish failed');
+          pinned.push(id);
+        },
+      };
     },
     setFlairs: async () => {},
     replies: async () => [],
     crewGoal: async () => 50,
+    newSecret: () => 'secret-a',
   };
   return port;
+};
+
+/** Where the day's Old Captain chests are buried, in chart order. */
+const captainSpots = async (kv: FakeKv, day: string): Promise<string[]> => {
+  const out: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    const h = await kv.hGetAll(K.chart(captainChartId(day, i)));
+    out.push(`${h.chestX},${h.chestY}`);
+  }
+  return out;
 };
 
 test('DAY-1.1 creates one post for today with title and post data', async () => {
@@ -194,8 +224,20 @@ test("DAY-6.2 yesterday's top usable reply names today's island, with credit", a
     replies: async (id: string) => {
       asked.push(id);
       return [
-        { author: 'troll', body: 'Shit Rock', score: 90, removed: false },
-        { author: 'gull', body: 'gull  hollow', score: 30, removed: false },
+        {
+          id: 't1_troll',
+          author: 'troll',
+          body: 'Shit Rock',
+          score: 90,
+          removed: false,
+        },
+        {
+          id: 't1_gull',
+          author: 'gull',
+          body: 'gull  hollow',
+          score: 30,
+          removed: false,
+        },
       ];
     },
   };
@@ -263,4 +305,257 @@ test('DAY-8.1 the crew goal comes from the setting, clamped, with 50 by default'
   assert.equal((await readDay(kv2, DAY))?.goal, 50);
   const init = await initFor(kv2, alice, DAY, NOW);
   assert.equal(init.tomorrow.modifier, 'twins');
+});
+
+test('DAY-1.9 a run that finds a fresh claim posts nothing and says another run is posting', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await kv.hSet(K.day(DAY), { postId: `pending:${NOW - 60_000}` });
+  const sched = await runScheduled(kv, port, NOW);
+  assert.ok(sched !== null);
+  assert.equal(sched.skipped, 'busy');
+  assert.equal(sched.created, false);
+  assert.equal(sched.postId, '');
+  assert.equal(dailySummary(sched), 'day 3 is being posted by another run');
+  // The moderator menu is held off the same way.
+  const menu = await runDaily(kv, port, NOW, { repostDeleted: true });
+  assert.equal(menu.skipped, 'busy');
+  assert.equal(port.posts.length, 0);
+  assert.equal(port.stickies.length, 0);
+  assert.equal(await readDay(kv, DAY), null);
+});
+
+test('DAY-1.9 the scheduler and the menu at the same moment make one post', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  const [a, b] = await Promise.all([
+    runScheduled(kv, port, NOW),
+    runDaily(kv, port, NOW + 2, { repostDeleted: true }),
+  ]);
+  assert.deepEqual([a?.skipped, b?.skipped].sort(), ['busy', null].sort());
+  assert.equal(port.posts.length, 1);
+  assert.equal(port.stickies.length, 1);
+});
+
+test('DAY-1.9 a stale claim or a legacy bare "pending" is taken over with a fresh claim first', async () => {
+  for (const held of [`pending:${NOW - CLAIM_LEASE_MS - 1}`, 'pending']) {
+    const kv = new FakeKv();
+    const port = fakePort();
+    await kv.hSet(K.day(DAY), { postId: held });
+    const claimAtPost: (string | undefined)[] = [];
+    const r = await runDaily(
+      kv,
+      {
+        ...port,
+        createPost: async (title, data) => {
+          claimAtPost.push(await kv.hGet(K.day(DAY), 'postId'));
+          return port.createPost(title, data);
+        },
+      },
+      NOW
+    );
+    assert.equal(r.created, true, held);
+    assert.equal(r.skipped, null, held);
+    assert.deepEqual(claimAtPost, [`pending:${NOW}`], held);
+    assert.equal((await readDay(kv, DAY))?.postId, 't3_post1', held);
+  }
+});
+
+test('DAY-1.10 a deleted post leaves a tombstone: the scheduler posts nothing, the menu reposts the same island', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await runDaily(kv, port, NOW);
+  const before = await readDay(kv, DAY);
+  assert.ok(before !== null);
+  await onPostDeleted(kv, before.postId);
+
+  const tomb = await kv.hGetAll(K.day(DAY));
+  assert.equal(tomb.postId, 'deleted');
+  assert.equal(tomb.shareCommentId, undefined);
+  assert.equal(tomb.seed, before.seed);
+  assert.equal(tomb.modifier, before.modifier);
+  assert.equal(tomb.name, before.name);
+  assert.equal(tomb.goal, String(before.goal));
+  assert.equal(await readDay(kv, DAY), null);
+  await assert.rejects(initFor(kv, alice, DAY, NOW), ApiError);
+
+  for (const h of [1, 2, 23]) {
+    const r = await runScheduled(kv, port, NOW + h * 3_600_000);
+    assert.equal(r?.skipped, 'deleted');
+    assert.equal(
+      r === null ? '' : dailySummary(r),
+      'day 3 was deleted; post it again from the menu'
+    );
+  }
+  assert.equal(port.posts.length, 1);
+
+  const menu = await runDaily(kv, port, NOW + 3_600_000, {
+    repostDeleted: true,
+  });
+  assert.equal(menu.created, true);
+  assert.equal(menu.postId, 't3_post2');
+  assert.deepEqual(port.posts, [port.posts[0], port.posts[0]]);
+  const after = await readDay(kv, DAY);
+  assert.equal(after?.seed, before.seed);
+  assert.equal(after?.name, before.name);
+  assert.equal(after?.shareCommentId, 't1_c2');
+  assert.equal(await kv.get(K.postDay('t3_post2')), DAY);
+  assert.equal(await kv.zCard(K.chartsCaptain(DAY)), 3);
+  const later = await runScheduled(kv, port, NOW + 2 * 3_600_000);
+  assert.equal(later?.created, false);
+  assert.equal(port.posts.length, 2);
+});
+
+test('DAY-1.10 the next day treats a deleted yesterday as missing: weekday modifier, no naming', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW - 86_400_000);
+  const y = await readDay(kv, '2026-12-06');
+  assert.ok(y !== null);
+  await kv.hSet(K.dayCounts('2026-12-06'), { found: '999' });
+  await onPostDeleted(kv, y.postId);
+  const asked: string[] = [];
+  await runDaily(
+    kv,
+    {
+      ...fakePort(),
+      replies: async (id) => {
+        asked.push(id);
+        return [];
+      },
+    },
+    NOW
+  );
+  assert.deepEqual(asked, []);
+  assert.equal((await readDay(kv, DAY))?.modifier, 'clear');
+});
+
+test('DAY-1.11 a failed sticky keeps the comment id, logs one line and never posts a second share comment', async (t) => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  port.failPin = true;
+  const errors = t.mock.method(console, 'error', () => {});
+  const r = await runDaily(kv, port, NOW);
+  assert.equal(r.created, true);
+  assert.equal((await readDay(kv, DAY))?.shareCommentId, 't1_c1');
+  assert.equal(errors.mock.callCount(), 1);
+  assert.match(
+    String(errors.mock.calls[0]?.arguments[0]),
+    /^daily: sticky failed for day 3: /
+  );
+  for (const h of [1, 2, 3]) await runScheduled(kv, port, NOW + h * 3_600_000);
+  assert.deepEqual(port.stickies, ['t3_post1']);
+  assert.deepEqual(port.pinned, []);
+  assert.equal(errors.mock.callCount(), 1);
+});
+
+test('DAY-1.11 a working sticky is pinned once', async () => {
+  const kv = new FakeKv();
+  const port = fakePort();
+  await runDaily(kv, port, NOW);
+  await runDaily(kv, port, NOW + 3_600_000);
+  assert.deepEqual(port.pinned, ['t1_c1']);
+});
+
+test('DAY-1.12 the captain chests mix in a per-day server secret: same seed, other secret, other chests', async () => {
+  const a = new FakeKv();
+  const b = new FakeKv();
+  await runDaily(a, fakePort(), NOW);
+  await runDaily(b, { ...fakePort(), newSecret: () => 'secret-b' }, NOW);
+  const recA = await readDay(a, DAY);
+  assert.ok(recA !== null);
+  assert.equal(recA.seed, (await readDay(b, DAY))?.seed);
+  assert.equal(await a.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+  assert.equal(await b.hGet(K.day(DAY), 'captainSalt'), 'secret-b');
+  const spotsA = await captainSpots(a, DAY);
+  assert.notDeepEqual(spotsA, await captainSpots(b, DAY));
+  // The public seed alone (the old way) no longer gives the chests away.
+  const island = generateIsland(recA.seed, recA.modifier);
+  const fromSeed = captainChests(island, rngFor(`${recA.seed}|captain`)).map(
+    (c) => `${c.at.x},${c.at.y}`
+  );
+  assert.notDeepEqual(spotsA, fromSeed);
+});
+
+test('DAY-1.12 the secret is made once: reruns and a lost chart bury the same chests', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  const first = await captainSpots(kv, DAY);
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-b' },
+    NOW + 3_600_000
+  );
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+  await kv.del(K.chart(captainChartId(DAY, 1)));
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-c' },
+    NOW + 7_200_000
+  );
+  assert.deepEqual(await captainSpots(kv, DAY), first);
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), 'secret-a');
+});
+
+test('DAY-1.12 a day whose captain charts already exist gets no secret and keeps its chests', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  // A day posted before DAY-1.12: charts stored, no secret in the record.
+  await kv.hDel(K.day(DAY), ['captainSalt']);
+  const before = await captainSpots(kv, DAY);
+  await runDaily(
+    kv,
+    { ...fakePort(), newSecret: () => 'secret-b' },
+    NOW + 3_600_000
+  );
+  assert.equal(await kv.hGet(K.day(DAY), 'captainSalt'), undefined);
+  assert.deepEqual(await captainSpots(kv, DAY), before);
+});
+
+test('DAY-1.12 the secret never reaches a client', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW);
+  const rec = await readDay(kv, DAY);
+  assert.ok(rec !== null);
+  assert.equal(Object.keys(rec).includes('captainSalt'), false);
+  const body = JSON.stringify(await initFor(kv, alice, DAY, NOW));
+  assert.equal(body.includes('secret-a'), false);
+  assert.equal(body.includes('captainSalt'), false);
+});
+
+test('COM-1.9 deleting the naming reply clears "named by" (the name stays) and the client shows no credit', async () => {
+  const kv = new FakeKv();
+  await runDaily(kv, fakePort(), NOW - 86_400_000);
+  const day2 = {
+    ...fakePort(),
+    replies: async () => [
+      {
+        id: 't1_gull',
+        author: 'gull',
+        body: 'Gull Hollow',
+        score: 30,
+        removed: false,
+      },
+    ],
+  };
+  await runDaily(kv, day2, NOW);
+  assert.equal(await kv.hGet(K.day(DAY), 'nameCommentId'), 't1_gull');
+  assert.equal(await kv.get(K.nameComment('t1_gull')), DAY);
+  assert.equal(kv.ttl.get(K.nameComment('t1_gull')), TTL.day);
+
+  assert.equal(await onCommentDeleted(kv, 't1_someone_else'), false);
+  assert.equal((await readDay(kv, DAY))?.namedBy, 'gull');
+  assert.equal(await onCommentDeleted(kv, 't1_gull'), true);
+
+  const rec = await readDay(kv, DAY);
+  assert.equal(rec?.namedBy, '');
+  assert.equal(rec?.name, 'Gull Hollow');
+  assert.equal(await kv.hGet(K.day(DAY), 'nameCommentId'), undefined);
+  assert.equal(await kv.get(K.nameComment('t1_gull')), undefined);
+  // initFor maps '' to null, which the splash, hunt and result screens read as "no credit line".
+  const init = await initFor(kv, alice, DAY, NOW);
+  assert.equal(init.island.name, 'Gull Hollow');
+  assert.equal(init.island.namedBy, null);
+  // A later run doesn't bring the credit back.
+  await runDaily(kv, day2, NOW + 3_600_000);
+  assert.equal((await readDay(kv, DAY))?.namedBy, '');
 });
