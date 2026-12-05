@@ -6,3 +6,4 @@
 - [x] T50 Ink check overlay and grade — CHART-3.4
 - [x] T68 Margin note: one optional phrase from a fixed list — CHART-2.7
 - [x] T24b Server-side bury gate: finished hunt first — CHART-1.7 (#95)
+- [ ] T136 Reopen on an unfinished chart — CHART-3.5, DAY-3.7 (#330)
