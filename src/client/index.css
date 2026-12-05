@@ -115,6 +115,15 @@
 }
 
 /* Paper card: sun-bleached, cut paper, not a pill. The top edge is torn with one shared mask. */
+/* The chart carousel scrolls by swipe, wheel and keys; its dots show where you are, so the
+   native bar (drawn wide in Windows Chrome) is hidden (UI-6.5). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .parchment {
   background-color: var(--color-paper);
   color: var(--color-ink);

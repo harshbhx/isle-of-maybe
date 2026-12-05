@@ -188,7 +188,7 @@ export const Pick = () => {
         <Hint k="pick" />
       </div>
       <div
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] pb-2 md:grid md:grid-cols-3 md:overflow-visible md:px-4"
+        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] pb-2 md:grid md:grid-cols-3 md:overflow-visible md:px-4"
         onScroll={(e) => {
           const el = e.currentTarget;
           setIndex(

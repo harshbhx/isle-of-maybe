@@ -210,9 +210,13 @@ export const Splash = () => {
       >
         {next.k === 'again'
           ? fmt(copy.splash.again, { n: next.left })
-          : next.k === 'day'
-            ? copy.splash.seeDay
-            : copy.splash.cta}
+          : next.k === 'resume'
+            ? copy.splash.resume
+            : next.k === 'ended'
+              ? copy.splash.ended
+              : next.k === 'day'
+                ? copy.splash.seeDay
+                : copy.splash.cta}
       </button>
     </main>
   );
