@@ -18,7 +18,7 @@ export const CrewGoal = ({
   return (
     <div className="flex flex-col gap-1">
       <div
-        className={`h-2 w-full overflow-hidden rounded-full ${tone === 'night' ? 'bg-lagoon-2' : 'bg-paper-2'}`}
+        className={`h-2 w-full overflow-hidden rounded-full ${tone === 'night' ? 'bg-foam/15' : 'bg-paper-2'}`}
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={target}

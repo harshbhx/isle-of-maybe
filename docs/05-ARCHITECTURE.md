@@ -143,7 +143,7 @@ All `/api/*` routes get the user from Devvit's request context (`context.userId`
 
 | Key | Type | Content | TTL |
 |---|---|---|---|
-| `day:{d}` | hash | `postId` (`pending:{ms}` while a run posts, `deleted` after the post is deleted; DAY-1.9, DAY-1.10), `seed, modifier, name, namedBy, nameCommentId, goal, shareCommentId, captainSalt` (server only, never sent to a client; DAY-1.12) | 400 d (no player content; old posts and the Hall need it) |
+| `day:{d}` | hash | `postId` (`pending:{ms}` while a run posts, `deleted` after the post is deleted; DAY-1.9, DAY-1.10), `seed, modifier, name, namedBy, nameCommentId, goal, shareCommentId, captainSalt` (server only, never sent to a client; DAY-1.12) | 400 d (old posts and the Hall need it; the namer's credit is cleared after 30 days, COM-1.10, or when the naming reply is deleted, COM-1.9) |
 | `day:{d}:counts` | hash | `buried, found, hunts` | 40 d |
 | `chart:{c}` | hash | `day, authorId, authorName, pieces(json), chestX, chestY, depth, createdAt, hidden, shareCommentId` | 30 d |
 | `chart:{c}:stats` | hash | `attempts, finds, trueVotes, cursedVotes, reports` | 30 d |

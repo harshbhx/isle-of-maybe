@@ -14,7 +14,8 @@ export const setSound = (v: boolean): void => {
 };
 
 const audio = (): AudioContext | null => {
-  if (!on) return null;
+  // Silent while the post is hidden, as Devvit's view-modes guide asks (UI-5.3).
+  if (!on || document.hidden) return null;
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();

@@ -42,14 +42,14 @@ export const onPostDeleted = async (
 };
 
 /**
- * A deleted reply that named an island takes its "named by" credit with it (COM-1.9). The name
- * stays: it is already in the post title, which can't be edited.
+ * A deleted reply that named an island takes its name and its "named by" credit with it (COM-1.9);
+ * the game then shows the generated name. A post title already made from it can't be edited.
  */
 const forgetNamer = async (kv: Kv, commentId: string): Promise<boolean> => {
   const day = await kv.get(K.nameComment(commentId));
   if (day === undefined) return false;
   if ((await kv.hGet(K.day(day), 'nameCommentId')) === commentId) {
-    await kv.hDel(K.day(day), ['namedBy', 'nameCommentId']);
+    await kv.hDel(K.day(day), ['name', 'namedBy', 'nameCommentId']);
   }
   await kv.del(K.nameComment(commentId));
   return true;

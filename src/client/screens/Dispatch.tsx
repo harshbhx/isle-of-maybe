@@ -144,6 +144,8 @@ export const Dispatch = ({
                   next: tier.next.at,
                 })}
           </p>
+          {/* The app sets your user flair to the tier, so say so where the tier is (COM-6.3). */}
+          <p className="text-xs text-ink-soft">{copy.dispatch.flair}</p>
         </div>
         <Button kind="gold" onClick={onDone}>
           {copy.dispatch.cta}

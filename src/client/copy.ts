@@ -253,6 +253,7 @@ export const copy = {
     sampleTitle: 'Sample',
     tier: '{tier} · {finds} / {next} finds',
     tierTop: '{tier} · {finds} {finds:find|finds}',
+    flair: 'Your tier is also your flair in this community.',
     cta: 'Today’s island →',
   },
   tier: {
