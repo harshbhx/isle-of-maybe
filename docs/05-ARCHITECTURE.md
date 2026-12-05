@@ -151,7 +151,7 @@ All `/api/*` routes get the user from Devvit's request context (`context.userId`
 | `charts:{d}:attempts` | zset | chartId → attempts (for "fresh") | 30 d |
 | `charts:{d}:captain` | zset | captain chart ids | 30 d |
 | `user:{u}` | hash | `name, gold, finds, tier, lastDay` | 30 d, refreshed on activity |
-| `user:{u}:day:{d}` | hash | `hunts, buried, chartId, chestX, chestY, usedCharts(json)` | 8 d |
+| `user:{u}:day:{d}` | hash | `hunts, buried, chartId, chestX, chestY, usedCharts(json)` | 30 d (as long as the day's charts, HUNT-2.6) |
 | `user:{u}:seen:{d}` | string (hex bit set) | 1,600 bits revealed-tile mask | 2 d |
 | `user:{u}:replay:{d}` | string | `1` after a moderator's reset: that day's hunts add nothing shared (COM-1.8) | 30 d |
 | `user:{u}:hunted` | hash | chartId → `found`/`missed` (rating gate) | 30 d |
