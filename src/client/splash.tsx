@@ -187,9 +187,21 @@ export const Splash = () => {
         {copy.splash.how.map((step, i) => (
           <li key={step} className="flex min-w-0 items-center gap-1.5">
             {i > 0 && (
-              <span aria-hidden className="text-sun">
-                ›
-              </span>
+              // Drawn, not the font's › (Bricolage's is comma-sized and reads as one).
+              <svg
+                aria-hidden
+                width="7"
+                height="12"
+                viewBox="0 0 7 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 text-sun"
+              >
+                <path d="M1.5 1.5 5.5 6l-4 4.5" />
+              </svg>
             )}
             <span aria-hidden className="shrink-0 text-sun">
               {i === 0 ? (

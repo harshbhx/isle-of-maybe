@@ -609,7 +609,10 @@ export const Hunt = ({ start, chart }: Props) => {
       {/* Scrolls only when very large text makes the bars taller than the screen allows. */}
       <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
         <SrTitle>{island.name}</SrTitle>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1 text-sm">
+        {/* As tall as the ghosts toggle, so the island does not jump when it appears; the toggle's tap
+            area reaches up to the bar's edge (above it would be clipped) and down into the island, 48 px in all;
+            its offsets start inside the 1 px border (UI-6.6). */}
+        <div className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1 text-sm">
           <span
             className="inline-flex gap-0.5"
             role="img"
@@ -627,7 +630,7 @@ export const Hunt = ({ start, chart }: Props) => {
               type="button"
               aria-pressed={ghostsOn}
               onClick={() => setGhostsOn((v) => !v)}
-              className="ml-auto min-h-8 rounded-full border border-seafoam/50 px-2.5 text-xs text-seafoam"
+              className="relative z-10 ml-auto min-h-8 rounded-full border border-seafoam/50 px-2.5 text-xs text-seafoam before:absolute before:inset-x-0 before:-top-[5px] before:-bottom-[13px] before:content-['']"
             >
               {ghostsOn ? copy.hunt.ghostsOn : copy.hunt.ghostsOff}
             </button>
@@ -685,7 +688,7 @@ export const Hunt = ({ start, chart }: Props) => {
             type="button"
             onClick={() => setChartOpen(true)}
             aria-label={copy.hunt.chartOpen}
-            className="parchment absolute right-2 top-2 w-[min(6rem,26vw)] p-1 sm:w-[min(8rem,26vw)] lg:hidden"
+            className="parchment absolute right-3 top-2 w-[min(6rem,26vw)] p-1 sm:w-[min(8rem,26vw)] lg:hidden"
           >
             <ChartView
               island={island}
@@ -695,7 +698,7 @@ export const Hunt = ({ start, chart }: Props) => {
               label={by}
             />
           </button>
-          <div className="absolute left-2 right-[calc(min(6rem,26vw)+1rem)] top-2 flex max-h-[calc(100%-1rem)] flex-col gap-2 overflow-y-auto sm:right-[calc(min(8rem,26vw)+1rem)] lg:right-2">
+          <div className="absolute left-3 right-[calc(min(6rem,26vw)+1.25rem)] top-2 flex max-h-[calc(100%-1rem)] flex-col gap-2 overflow-y-auto sm:right-[calc(min(8rem,26vw)+1.25rem)] lg:right-3">
             {/* One hint at a time (UI-4.4): walking retires the walk hint, then digging is next. */}
             {walked ? (
               // "You have 3 shovels" is wrong after the first dig, so the hint retires then.

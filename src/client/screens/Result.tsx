@@ -146,7 +146,7 @@ export const Result = () => {
         <Teaser seed={init.tomorrow.seed} modifier={init.tomorrow.modifier} />
         {/* Last and quiet: removing your chart is always there, never the first thing you see. */}
         {u.chartId !== null && (
-          <DeleteChart chartId={u.chartId} className="self-end" />
+          <DeleteChart chartId={u.chartId} className="self-end px-0!" />
         )}
       </Card>
       <div className="flex flex-col gap-2">
