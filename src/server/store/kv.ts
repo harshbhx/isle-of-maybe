@@ -33,7 +33,9 @@ export const TTL = {
   dayCounts: 40 * DAY_S,
   chart: 30 * DAY_S,
   user: 30 * DAY_S,
-  userDay: 8 * DAY_S,
+  // As long as the day's charts: the hunt count, hunted marks and chest live here, and old posts
+  // stay playable, so a shorter life would hand out fresh hunts and a second chest (HUNT-2.6).
+  userDay: 30 * DAY_S,
   /** A reset day stays a replay while any of its charts can still be hunted (COM-1.8). */
   replay: 30 * DAY_S,
   seen: 2 * DAY_S,
