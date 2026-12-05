@@ -16,3 +16,5 @@
 - [x] T53d The shared chart comment opens with the day's result — COM-2.9
 - [x] T115 Moderator "Reset my progress" post menu item — COM-1.7
 - [x] T131 (#318) Share sheet says the comment shows as the app's until Reddit approves the app — COM-2.1
+- [x] T126 (#321) A moderator's reset replay adds nothing shared — COM-1.8
+- [x] T127 (#321) The Cartographers board forgets players after 30 days — COM-1.5

@@ -16,3 +16,5 @@
 - [x] T118 (#314) No automatic post before launch: the scheduler and install trigger wait for Day 1 — DAY-1.7
 - [x] T119 (#316) Hourly daily job, so a dropped midnight run is made up within the hour — DAY-1.8
 - [x] T130 (#318) Splash says "Resume your hunt" (or "See how your hunt ended") when a hunt is unfinished — DAY-3.7
+- [x] T128 (#321) Telemetry routes accept only the game's own events — DAY-9.7
+- [x] T129 (#321) Telemetry errors return short JSON; the client stops after a refused start — DAY-9.8, DAY-9.9

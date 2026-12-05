@@ -9,7 +9,7 @@ import type {
 } from '../../shared/api.ts';
 import { LAUNCH_DAY, addDays, dayNumber } from '../../shared/day.ts';
 import { K } from '../store/keys.ts';
-import { TTL, type Kv } from '../store/kv.ts';
+import { TTL, zIncrTtl, type Kv } from '../store/kv.ts';
 import type { Actor } from './actor.ts';
 import { readChart, readStats, toPublic, type StoredChart } from './charts.ts';
 import { islandOf, readDay } from './island.ts';
@@ -21,6 +21,42 @@ export const CURSED_MIN_ATTEMPTS = 5;
 export const HALL_DAYS = 14;
 /** How far down a chart index we look when filtering. */
 const SCAN = 200;
+
+/** Cartographers idle this long leave the all-time board (COM-1.5). */
+export const CARTOGRAPHER_IDLE_MS = 30 * 86_400_000;
+
+/**
+ * Count a find for a chart's author on the all-time Cartographers board (COM-3.1). The board is
+ * one key that every find keeps alive, so it also keeps each author's last find beside it and drops
+ * anyone whose last find is more than 30 days old (COM-1.5, PRIVACY.md).
+ */
+export const addCartographerFind = async (
+  kv: Kv,
+  authorId: string,
+  nowMs: number
+): Promise<void> => {
+  const board = K.boardCartographers();
+  const at = K.boardCartographersAt();
+  // Members from before the last-find times existed start their 30 days now.
+  if ((await kv.zCard(at)) === 0) {
+    const old = await kv.zRange(board, 0, -1);
+    if (old.length > 0)
+      await kv.zAdd(
+        at,
+        ...old.map((m) => ({ member: m.member, score: nowMs }))
+      );
+  }
+  await zIncrTtl(kv, board, authorId, 1, TTL.board);
+  await kv.zAdd(at, { member: authorId, score: nowMs });
+  await kv.expire(at, TTL.board);
+  const idle = (
+    await kv.zRange(at, 0, nowMs - CARTOGRAPHER_IDLE_MS, { by: 'score' })
+  ).map((m) => m.member);
+  if (idle.length > 0) {
+    await kv.zRem(board, idle);
+    await kv.zRem(at, idle);
+  }
+};
 
 const nameOf = async (kv: Kv, userId: string): Promise<string> =>
   (await kv.hGet(K.user(userId), 'name')) ?? '';

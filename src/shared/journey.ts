@@ -1,22 +1,25 @@
-// The journey rules (DAY-9.3 to DAY-9.6), apart from the SDK so they can be tested: one journey
+// The journey rules (DAY-9.3 to DAY-9.6, DAY-9.9), apart from the SDK so they can be tested: one journey
 // per sitting, progress that only moves forward, a fixed list of action names, and nothing that blocks play.
 
-/** The only action names that leave the app (DAY-9.4). */
-export type JourneyAction =
-  | 'dig'
-  | 'hunt_end'
-  | 'give_up'
-  | 'bury'
-  | 'chart_submitted'
-  | 'share'
-  | 'challenge'
-  | 'boards';
+/** The only action names that leave the app (DAY-9.4); the server forwards no others (DAY-9.7). */
+export const JOURNEY_ACTIONS = [
+  'dig',
+  'hunt_end',
+  'give_up',
+  'bury',
+  'chart_submitted',
+  'share',
+  'challenge',
+  'boards',
+] as const;
+export type JourneyAction = (typeof JOURNEY_ACTIONS)[number];
 
 /** The slice of the SDK's browser telemetry client the game uses (@devvit/analytics). */
 export type JourneyClient = {
   getActiveJourneyId(): string | undefined;
   appReady(): Promise<unknown>;
-  startJourney(): Promise<unknown>;
+  /** `journeyId` is '' when Reddit started no journey. */
+  startJourney(): Promise<{ journeyId: string }>;
   progress(input: { progress: number; action?: string }): Promise<unknown>;
   interaction(input: { action: string }): Promise<unknown>;
   endJourney(input: {
@@ -28,9 +31,14 @@ export type JourneyClient = {
 export const createJourneys = (tel: () => JourneyClient) => {
   // Calls run one after another, so "start" has its id before any progress or end uses it.
   let queue: Promise<unknown> = Promise.resolve();
+  // Reddit started no journey (DAY-9.9): this app version isn't recorded, so stop for this open.
+  // Otherwise the SDK asks for a new start before every event, and its router answers each with a 500.
+  let refused = false;
   const send = (call: () => Promise<unknown>): void => {
     // Telemetry must never block or break play (DAY-9.6): blocked storage or a refused call is fine.
-    queue = queue.then(call).catch(() => undefined);
+    queue = queue
+      .then(() => (refused ? undefined : call()))
+      .catch(() => undefined);
   };
 
   const active = (): boolean => {
@@ -77,7 +85,9 @@ export const createJourneys = (tel: () => JourneyClient) => {
       running = true;
       // Decided in the queue, after any earlier end has gone out; a reload keeps its journey.
       send(async () => {
-        if (!active()) await tel().startJourney();
+        if (active()) return;
+        const { journeyId } = await tel().startJourney();
+        if (journeyId === '') refused = true;
       });
     },
 

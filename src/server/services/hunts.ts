@@ -59,7 +59,9 @@ import {
 } from './charts.ts';
 import { requireDay } from './island.ts';
 import { addSeen } from './seen.ts';
+import { addCartographerFind } from './boards.ts';
 import { queueFlair } from './flair.ts';
+import { isReplay } from './reset.ts';
 import { markStreak } from './streak.ts';
 import { weekKey } from './weeks.ts';
 import { recordTrail } from './wear.ts';
@@ -340,18 +342,21 @@ const endHunt = async (
         shortestSteps(island, chart.chest)
       )
     : 0;
+  // A moderator replaying a reset day (COM-1.8) gets the same reveal and their own day record,
+  // and nothing shared or lasting: no counts, boards, wallet, author reward or worn path.
+  const shared = !(actor.loggedIn && (await isReplay(kv, actor.id, hunt.day)));
 
   // The crowd's paths (ADV-6.4): this hunt's tiles, counted once each.
-  if (hunt.trail !== undefined)
+  if (shared && hunt.trail !== undefined)
     await recordTrail(kv, hunt.day, seenFromHex(hunt.trail));
 
   // Chart stats and rankings (HUNT-4.4, HUNT-4.5). A removed chart stays removed (HUNT-4.9).
-  if (live) {
+  if (shared && live) {
     await hIncrTtl(kv, K.chartStats(chart.id), 'attempts', 1, TTL.chart);
     if (found)
       await hIncrTtl(kv, K.chartStats(chart.id), 'finds', 1, TTL.chart);
   }
-  if (live && !chart.captain) {
+  if (shared && live && !chart.captain) {
     await kv.zAdd(K.chartsTrust(hunt.day), {
       member: chart.id,
       score: trustScore(await readStats(kv, chart.id)),
@@ -359,14 +364,16 @@ const endHunt = async (
     await kv.expire(K.chartsTrust(hunt.day), TTL.chart);
     await zIncrTtl(kv, K.chartsAttempts(hunt.day), chart.id, 1, TTL.chart);
   }
-  await hIncrTtl(kv, K.dayCounts(hunt.day), 'hunts', 1, TTL.dayCounts);
-  await kv.zAdd(K.dayPlayers(utcDay(nowMs)), {
-    member: actor.id,
-    score: nowMs,
-  });
-  await kv.expire(K.dayPlayers(utcDay(nowMs)), TTL.players);
-  if (found)
-    await hIncrTtl(kv, K.dayCounts(hunt.day), 'found', 1, TTL.dayCounts);
+  if (shared) {
+    await hIncrTtl(kv, K.dayCounts(hunt.day), 'hunts', 1, TTL.dayCounts);
+    await kv.zAdd(K.dayPlayers(utcDay(nowMs)), {
+      member: actor.id,
+      score: nowMs,
+    });
+    await kv.expire(K.dayPlayers(utcDay(nowMs)), TTL.players);
+    if (found)
+      await hIncrTtl(kv, K.dayCounts(hunt.day), 'found', 1, TTL.dayCounts);
+  }
 
   if (actor.loggedIn) {
     // Unlocks burying on this island (CHART-1.7).
@@ -395,7 +402,7 @@ const endHunt = async (
     await markStreak(kv, actor.id, nowMs);
     if (actor.name !== null)
       await hSetTtl(kv, K.user(actor.id), { name: actor.name }, TTL.user);
-    if (gold > 0) {
+    if (shared && gold > 0) {
       await hIncrTtl(kv, K.user(actor.id), 'gold', gold, TTL.user);
       await zIncrTtl(kv, K.boardGoldDay(hunt.day), actor.id, gold, TTL.board);
       await zIncrTtl(
@@ -407,7 +414,7 @@ const endHunt = async (
       );
     }
   }
-  if (live && found && !chart.captain) {
+  if (shared && live && found && !chart.captain) {
     const pay = salvage(chart.depth);
     const finds = await hIncrTtl(
       kv,
@@ -419,7 +426,7 @@ const endHunt = async (
     if (tierFor(finds) !== tierFor(finds - 1))
       await queueFlair(kv, chart.authorId, nowMs);
     await hIncrTtl(kv, K.user(chart.authorId), 'gold', pay, TTL.user);
-    await zIncrTtl(kv, K.boardCartographers(), chart.authorId, 1, TTL.board);
+    await addCartographerFind(kv, chart.authorId, nowMs);
   }
 
   const result: Reveal = {

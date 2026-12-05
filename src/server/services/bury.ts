@@ -17,6 +17,7 @@ import { K } from '../store/keys.ts';
 import { TTL, hIncrTtl, hSetOnce, hSetTtl, type Kv } from '../store/kv.ts';
 import type { Actor } from './actor.ts';
 import { requireDay } from './island.ts';
+import { isReplay } from './reset.ts';
 import { hasSeen, readSeen, readSeenHex } from './seen.ts';
 
 const requireLogin = (actor: Actor): void => {
@@ -73,7 +74,9 @@ export const buryChest = async (
     { chestX: String(at.x), chestY: String(at.y) },
     TTL.userDay
   );
-  await hIncrTtl(kv, K.dayCounts(day), 'buried', 1, TTL.dayCounts);
+  // A replay's chest is real (its chart can be hunted) but isn't counted again (COM-1.8).
+  if (!(await isReplay(kv, actor.id, day)))
+    await hIncrTtl(kv, K.dayCounts(day), 'buried', 1, TTL.dayCounts);
   return { at, depth: depthClass(at, island.landmarks) };
 };
 

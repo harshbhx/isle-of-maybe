@@ -9,7 +9,7 @@ const progressOf = (calls: readonly Call[]): unknown[] =>
   calls.filter((c) => c.k === 'progress').map((c) => c.body?.progress);
 
 /** A fake SDK client that records every call, in order. */
-const fake = (opts: { failAll?: boolean } = {}) => {
+const fake = (opts: { failAll?: boolean; refuseStart?: boolean } = {}) => {
   const calls: Call[] = [];
   let id: string | undefined;
   const ok = async <T>(
@@ -25,8 +25,10 @@ const fake = (opts: { failAll?: boolean } = {}) => {
     getActiveJourneyId: () => id,
     appReady: () => ok('appReady', undefined, {}),
     startJourney: async () => {
-      const r = await ok('start', undefined, { journeyId: 'j1' });
-      id = 'j1';
+      // A refused start comes back without an id, as the SDK returns it (DAY-9.9).
+      const journeyId = opts.refuseStart === true ? '' : 'j1';
+      const r = await ok('start', undefined, { journeyId });
+      if (journeyId !== '') id = journeyId;
       return r;
     },
     progress: (b) => ok('progress', b, {}),
@@ -154,4 +156,22 @@ test('DAY-9.6 only fixed action names and numbers leave the app; failures never 
   }
   // Even with every call failing, the queue carried on to the end.
   assert.ok(calls.some((c) => c.k === 'interaction'));
+});
+
+test('DAY-9.9 after a start that brings back no journey, nothing more is sent this open', async () => {
+  const { client, calls } = fake({ refuseStart: true });
+  const j = createJourneys(() => client);
+  j.appReady();
+  j.huntStarted();
+  j.dug(1);
+  j.huntEnded({ found: true, gold: 90, gaveUp: false }, true);
+  j.did('boards');
+  j.huntStarted();
+  j.buried();
+  j.chartSubmitted();
+  await settle();
+  assert.deepEqual(
+    calls.map((c) => c.k),
+    ['appReady', 'start']
+  );
 });
