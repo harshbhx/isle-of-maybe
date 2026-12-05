@@ -60,3 +60,4 @@ Scope: everything needed to submit, be judged and be featurable. Source: Devpost
 
 - **SHIP-6.1** (P1) A public video under 60 seconds recorded on a phone.
 - **SHIP-6.2** (P1) The developer satisfaction survey completed.
+- **SHIP-6.3** (P1) THE repository SHALL hold a video kit in `brand/video/kit/` that lets someone without Reddit access cut the launch video: real Reddit footage of the whole loop (phone-sized and desktop), stills, the game's own sounds as WAV, title and end cards, captions, the shot list as data, a rough cut built by a script, and a brief with the honesty rules (where the footage came from, real numbers only, no Reddit logos, no AI credits).
