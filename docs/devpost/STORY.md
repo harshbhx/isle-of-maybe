@@ -26,6 +26,8 @@ Paste-ready text for the Devpost project page (project 1323868). It is written a
 
 **Built with:** devvit, devvit-web, react, typescript, three.js, webgl, hono, redis, canvas, svg, vite, tailwindcss
 
+**Video (YouTube, public):** https://youtu.be/sLRKAzt3_8g. Put it in the Devpost "Video demo link" field. It must be the cut under one minute; the long tour can go in the story as a second link.
+
 **Try it out links** (Devpost shows these as buttons): r/IsleOfMaybe (`https://www.reddit.com/r/IsleOfMaybe/`), the website (`https://isle-of-maybe.dualmindlab.tech`), the Atlas (`https://isle-of-maybe.dualmindlab.tech/atlas`) and the source (`https://github.com/harshbhx/isle-of-maybe`).
 
 **Devpost Updates** (the project page's Updates tab; few entries use it, and judges see it): post one short update a day during judging, for example:
