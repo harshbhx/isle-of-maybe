@@ -21,4 +21,4 @@
 - [x] T132 (#318) Chart carousel hides the native scrollbar — UI-6.5
 - [x] T137 (#333) Polish from the real-Reddit stills: hunt toggle tap size and no HUD jump, splash separators, reveal rating row, delete links, hunt gutters — UI-6.6
 - [x] T140 (#337) No sound while the page is hidden — UI-5.3
-- [ ] T146 (#347) Submit always reachable, Pick's button above the fold on short phones, header fits the island name — UI-6.7
+- [x] T146 (#347) Submit always reachable, Pick's button above the fold on short phones, header fits the island name — UI-6.7
