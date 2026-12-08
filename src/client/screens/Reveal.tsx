@@ -16,6 +16,7 @@ import { copy, fmt } from '../copy.ts';
 import type { Marker } from '../island/draw.ts';
 import { IslandCanvas } from '../island/IslandCanvas.tsx';
 import { post } from '../lib/api.ts';
+import { openPost } from '../lib/platform.ts';
 import { play } from '../lib/sound.ts';
 import { reducedMotion } from '../island/walker.ts';
 import { walkedTrail } from '../../shared/trail.ts';
@@ -100,11 +101,13 @@ export const Reveal = ({
         })
       : miss.headline;
   const u = init.user;
+  // Chests are buried on today's island only, so an older post points there (CHART-1.5).
+  const today = init.todayPost;
   const next =
-    u.loggedIn && !u.buried
+    init.isToday && !u.buried
       ? { label: copy.reveal.buryCta, go: () => app.go({ k: 'bury' }) }
-      : !u.loggedIn && !u.buried
-        ? { label: copy.reveal.buryCta, go: () => app.go({ k: 'bury' }) }
+      : !init.isToday && !u.buried && today !== null
+        ? { label: copy.reveal.buryToday, go: () => openPost(today.postId) }
         : u.huntsLeft > 0
           ? { label: copy.reveal.again, go: () => app.go({ k: 'pick' }) }
           : { label: copy.reveal.results, go: () => app.go({ k: 'result' }) };

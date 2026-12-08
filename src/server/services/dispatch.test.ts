@@ -30,6 +30,39 @@ test('DAY-4.1 finishing hunts sets one bit per UTC day, in a key that expires', 
   assert.ok(kv.data.has(K.streak(alice.id, 2026)));
 });
 
+test('DAY-4.1 a hunt the tide ended while the game was closed counts for the day it ended', async () => {
+  const kv = new FakeKv();
+  const d1 = DAY;
+  const d2 = addDays(DAY, 1);
+  const d3 = addDays(DAY, 2);
+  for (const d of [d1, d2, d3]) await postDay(kv, Date.parse(`${d}T00:00:11Z`));
+  const { startHunt, giveUp } = await import('./hunts.ts');
+  await startHunt(
+    kv,
+    alice,
+    d1,
+    `cap-${d1}-0`,
+    'h1',
+    Date.parse(`${d1}T12:00:00Z`)
+  );
+  await giveUp(kv, alice, 'h1', Date.parse(`${d1}T12:01:00Z`));
+  // Day 2: a hunt started and left; the tide ends it at 12:02:30 that day.
+  await startHunt(
+    kv,
+    alice,
+    d2,
+    `cap-${d2}-0`,
+    'h2',
+    Date.parse(`${d2}T12:00:00Z`)
+  );
+  // Day 3: reopening day 2's post ends that hunt now (HUNT-2.5), but it counts for day 2.
+  await initFor(kv, alice, d2, Date.parse(`${d3}T09:00:00Z`));
+  assert.equal(
+    await readStreak(kv, alice.id, Date.parse(`${d3}T09:00:01Z`)),
+    2
+  );
+});
+
 test('DAY-4.2 the streak reads last year’s key on 1 January', async () => {
   const kv = new FakeKv();
   const jan2 = Date.parse('2027-01-02T09:00:00Z');

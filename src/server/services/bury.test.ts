@@ -7,7 +7,7 @@ import { ApiError } from '../store/errors.ts';
 import { asPiece, optNote } from '../store/guards.ts';
 import { K } from '../store/keys.ts';
 import { FakeKv } from '../testing/fake-kv.ts';
-import { DAY, NOW, alice, anon, postDay } from '../testing/fixtures.ts';
+import { DAY, NOW, alice, anon, bob, postDay } from '../testing/fixtures.ts';
 import { buryChest, seenFor, submitChart } from './bury.ts';
 import { pickCharts, readChart } from './charts.ts';
 import { requireDay } from './island.ts';
@@ -92,15 +92,38 @@ test('CHART-1.4 bury only on a seen, walkable, non-dock, non-landmark tile, once
   );
 });
 
-test('CHART-1.5 burying or charting on an old post is refused', async () => {
+test('CHART-1.5 burying on an old post is refused, and charting two days on', async () => {
   const { kv, spot } = await setup();
   const tomorrow = NOW + 86_400_000;
   await assert.rejects(
     buryChest(kv, alice, DAY, spot, tomorrow),
     (e: unknown) => code('conflict')(e) && String(e).includes('not_today')
   );
+  await buryChest(kv, alice, DAY, spot, NOW);
   await assert.rejects(
-    submitChart(kv, alice, DAY, chartFor(spot), 'c1', tomorrow),
+    submitChart(kv, alice, DAY, chartFor(spot), 'c1', NOW + 2 * 86_400_000),
+    (e: unknown) => code('conflict')(e) && String(e).includes('not_today')
+  );
+});
+
+test('CHART-3.7 a chest buried before 00:00 UTC still gets its chart on the next UTC day', async () => {
+  const { kv, spot } = await setup();
+  await buryChest(kv, alice, DAY, spot, NOW);
+  const justAfterMidnight =
+    Date.parse(`${DAY}T00:00:00Z`) + 86_400_000 + 40_000;
+  const res = await submitChart(
+    kv,
+    alice,
+    DAY,
+    chartFor(spot),
+    'c1',
+    justAfterMidnight
+  );
+  assert.equal(res.chartId, 'c1');
+  assert.equal(await kv.hGet(K.chart('c1'), 'day'), DAY);
+  // No chest, no chart: yesterday's post still needs a chest buried there.
+  await assert.rejects(
+    submitChart(kv, bob, DAY, chartFor(spot), 'c2', justAfterMidnight),
     code('conflict')
   );
 });

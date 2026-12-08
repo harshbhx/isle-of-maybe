@@ -98,6 +98,8 @@ export const initFor = async (
   const today = utcDay(nowMs);
   const counts = await kv.hGetAll(K.dayCounts(day));
   const user = await userState(kv, actor, day, nowMs, island);
+  // Once the next day is posted, the teaser shows that island, not a live estimate (DAY-7.2).
+  const posted = await readDay(kv, addDays(day, 1));
   return {
     day,
     dayNumber: dayNumber(day),
@@ -116,10 +118,17 @@ export const initFor = async (
       hunts: num(counts.hunts),
     },
     goal: rec.goal,
-    tomorrow: {
-      seed: seedFor(addDays(day, 1)),
-      modifier: nextModifier(addDays(day, 1), num(counts.found), rec.goal),
-    },
+    tomorrow:
+      posted !== null
+        ? { seed: posted.seed, modifier: posted.modifier }
+        : {
+            seed: seedFor(addDays(day, 1)),
+            modifier: nextModifier(
+              addDays(day, 1),
+              num(counts.found),
+              rec.goal
+            ),
+          },
     user,
     dispatch: await dispatchFor(kv, actor, today, user.finds),
   };

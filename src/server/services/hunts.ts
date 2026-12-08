@@ -399,7 +399,13 @@ const endHunt = async (
       { [chart.id]: found ? 'found' : 'missed' },
       TTL.chart
     );
-    await markStreak(kv, actor.id, nowMs);
+    // The day the hunt ended: a hunt the tide ended while the game was closed counts for that day,
+    // not the day it is reopened (DAY-4.1).
+    const endedMs =
+      hunt.start === null
+        ? nowMs
+        : Math.min(nowMs, hunt.start + HUNT_SECONDS * 1000);
+    await markStreak(kv, actor.id, endedMs);
     if (actor.name !== null)
       await hSetTtl(kv, K.user(actor.id), { name: actor.name }, TTL.user);
     if (shared && gold > 0) {

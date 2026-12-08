@@ -98,7 +98,10 @@ export const Bury = () => {
     } catch (e) {
       sending.current = false;
       setBusy(false);
-      if (e instanceof ApiFailure && e.code === 'conflict') {
+      if (e instanceof ApiFailure && e.message.includes('not_today')) {
+        // Never a silent dead end on an older post (CHART-1.5).
+        setErr(copy.bury.notToday);
+      } else if (e instanceof ApiFailure && e.code === 'conflict') {
         await app.refresh();
         app.go({ k: 'result' });
       } else
