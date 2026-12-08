@@ -115,6 +115,24 @@
       { "clip": "g04-islands-9x16", "in": 0.0, "out": 8.0, "speed": 1.6, "caption": "tomorrow-island", "label": "game" },
       { "clip": "c01-proof.mp4", "in": 0.0, "out": 14.6, "label": "none", "fade": true },
       { "card": "end", "dur": 4.5, "sting": 0.15 }
+    ],
+    "16x9-short": [
+      { "clip": "p10-chart", "in": 9.9, "out": 11.0, "caption": "hook", "sfx": [{ "at": 10.17, "sound": "game-quill" }] },
+      { "clip": "p08-reveal-so-close", "in": 0.3, "out": 1.5, "caption": "maybe" },
+      { "card": "title", "dur": 2.2, "drift": true, "xf": "dip", "xfd": 0.5 },
+      { "clip": "d01-desktop-feed", "in": 2.2, "out": 6.7, "caption": "feed-desktop", "blurTop": 58, "xf": "dip", "xfd": 0.5 },
+      { "clip": "p02-pick", "in": 1.0, "out": 8.6, "speed": 2.2, "caption": "pick-map", "xf": "wipe", "xfd": 0.5 },
+      { "clip": "g03-tide-16x9", "in": 0.0, "out": 5.0, "caption": "tide", "label": "game", "xf": "cut" },
+      { "clip": "g05-ghosts-16x9", "in": 1.0, "out": 4.6, "caption": "ghosts", "label": "game", "xf": "fade", "xfd": 0.35 },
+      { "clip": "p06-walk-dig-smug", "in": 2.4, "out": 5.8, "caption": "shovels", "sfx": [{ "at": 2.83, "sound": "game-dig" }], "xf": "push", "xfd": 0.45 },
+      { "clip": "g02-find-16x9", "in": 2.0, "out": 7.4, "caption": "found", "label": "game", "sfx": [{ "at": 4.5, "sound": "game-dig" }, { "at": 5.0, "sound": "game-coin" }], "xf": "cut" },
+      { "clip": "p09-bury", "in": 0.2, "out": 4.2, "speed": 1.2, "caption": "bury-yours", "sfx": [{ "at": 3.6, "sound": "game-dig" }], "xf": "push", "xfd": 0.45 },
+      { "clip": "p10-chart", "in": 3.4, "out": 11.4, "speed": 1.7, "caption": "chart-way", "sfx": [{ "at": 5.1, "sound": "game-quill" }, { "at": 6.57, "sound": "game-quill" }, { "at": 7.3, "sound": "game-quill" }, { "at": 8.03, "sound": "game-quill" }, { "at": 10.17, "sound": "game-quill" }], "xf": "cut" },
+      { "clip": "p11-ink-check", "in": 1.6, "out": 4.6, "caption": "graded", "sfx": [{ "at": 3.4, "sound": "game-dig" }], "xf": "cut" },
+      { "clip": "p12-result", "in": 0.0, "out": 3.6, "caption": "tomorrow-yours", "xf": "fade", "xfd": 0.35 },
+      { "clip": "p13-share-sheet", "in": 0.6, "out": 3.0, "caption": "share", "xf": "cut" },
+      { "clip": "c01-proof.mp4", "in": 1.3, "out": 7.9, "speed": 1.25, "label": "none", "fade": true, "xf": "dip", "xfd": 0.5 },
+      { "card": "end", "dur": 4.0, "sting": 0.15, "drift": true, "xf": "dip", "xfd": 0.6 }
     ]
   }
 }
