@@ -24,6 +24,7 @@ Scope: burying your chest and drawing a chart from memory. Source: PRD §5.5–5
 - **CHART-3.1** WHEN a chart is submitted, THE server SHALL validate it (ENG-5.1), store it with author attribution, and add it to today's trust and attempts indexes.
 - **CHART-3.2** THE server SHALL accept one chart per player per day, only after that player buried today.
 - **CHART-3.3** WHEN a chart is stored, THE server SHALL return its Ink check (ENG-5.2).
+- **CHART-3.6** WHEN the Ink check grade is not Sharp but the X is within 1 pace of the chest, THE client SHALL say the X is spot on and how far the landmark stamps wandered on average, instead of "Your X is 0 paces off". (Issue #340.)
 - **CHART-3.4** THE client SHALL overlay the chart on the true island for 3 seconds, then show the grade and the line from `06-COPY.md` (`ink.*`).
 - **CHART-3.5** WHEN a player who buried a chest today but hasn't submitted its chart opens the game on today's post, THE client SHALL open the chart editor for that chest, so it never stays buried with no chart to follow. An unfinished hunt (HUNT-2.4, HUNT-2.5) still opens first, and a share link's chart (HUNT-1.4) is still offered first.
 

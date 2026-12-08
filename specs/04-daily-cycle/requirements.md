@@ -22,6 +22,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 
 ## DAY-3 Splash
 - **DAY-3.1** THE client SHALL show on the inline splash: day number, island name, modifier line, today's buried/found counts, the player's streak, and one "Set sail" button.
+- **DAY-3.8** WHEN no chest has been found yet today, THE splash and the day card SHALL say "none found yet" instead of "0 found", and THE day card SHALL hide the gold total while it is 0, so an empty count never reads as an empty game. (Issue #340.)
 - **DAY-3.2** WHERE the player has a chart from an earlier day, THE splash SHALL show its finds so far.
 - **DAY-3.3** WHEN the post isn't today's island, THE splash SHALL show a link to today's post.
 - **DAY-3.4** THE splash SHALL always show a one-line description of the game (`splash.pitch`) and the day's calendar date, and SHALL make today's coastline (shape only, no landmarks) its largest element, at every inline size from 320 px tall without scrolling.

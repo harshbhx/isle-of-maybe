@@ -23,3 +23,4 @@
 - [x] T121 (#320) A deleted island post leaves a tombstone: the scheduler doesn't post it again, the menu does — DAY-1.10
 - [x] T122 (#320) The share comment id is saved before the sticky call, so a failed sticky never posts a second comment — DAY-1.11
 - [x] T123 (#320) A per-day server secret in the Old Captain's chests — DAY-1.12
+- [ ] T142 (#340) No bare zeros on the splash and day card; the Ink check says why when the X was right — DAY-3.8, CHART-3.6
