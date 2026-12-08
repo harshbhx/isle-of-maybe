@@ -30,6 +30,10 @@ export const toast = (text: string): void => {
   }
 };
 
+/** Open another of the game's posts, such as today's island from an older day (DAY-3.3, CHART-1.5). */
+export const openPost = (postId: string): void =>
+  go(`https://www.reddit.com/comments/${postId.replace(/^t3_/, '')}`);
+
 export const go = (url: string): void => {
   try {
     navigateTo(url);

@@ -142,6 +142,7 @@ export const copy = {
     skip: 'Skip',
     rated: 'Thanks for rating.',
     buryCta: 'Bury your chest',
+    buryToday: 'Bury yours on today’s island →',
     again: 'Hunt another chart',
     results: 'See results',
     chartX: 'Chart’s X',
@@ -161,6 +162,8 @@ export const copy = {
     loginCta: 'Log in',
     browse: 'Just browse',
     pickTile: 'Tap a tile you’ve walked near.',
+    notToday:
+      'Chests are buried on today’s island. Open it from the banner at the top.',
   },
   chart: {
     title: 'Chart it',

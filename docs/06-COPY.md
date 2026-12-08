@@ -205,11 +205,13 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | hunt.confirmGiveup | Give up and see where the chest was? |
 | reveal.rated | Thanks for rating. |
 | reveal.buryCta / reveal.again / reveal.results | Bury your chest / Hunt another chart / See results |
+| reveal.buryToday | Bury yours on today's island → (after a hunt on an older post; opens today's post, CHART-1.5) |
 | reveal.chartX / reveal.chest | Chart's X / Chest (map legend) |
 | boards.title | Leaderboards |
 | boards.about.* | One line under the tabs saying what each board ranks (Gold found today; Gold found since Monday; Finds on your charts, all time; Today’s charts with 3 or more hunts, by trust; The best charts of past days) |
 | reveal.yourPath | Your path (map legend, HUNT-4.6) |
 | bury.loginCta / bury.browse / bury.pickTile | Log in / Just browse / Tap a tile you've walked near. |
+| bury.notToday | Chests are buried on today's island. Open it from the banner at the top. (a bury refused as not today, CHART-1.5) |
 | chart.note / chart.noNote | Margin note / No note (phrases: `src/shared/notes.ts`, CHART-2.7) |
 | chart.undo / chart.clear / chart.remove / chart.stamps | Undo / Clear / Remove / Stamps |
 | ink.continue | Continue |

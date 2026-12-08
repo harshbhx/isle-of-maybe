@@ -288,6 +288,24 @@ test('DAY-8.2 meeting the crew goal makes the next island Lantern night, and it 
   assert.equal((await readDay(kv, DAY))?.modifier, 'lanterns');
 });
 
+test('DAY-7.2 once tomorrow is posted, an older post shows that island, not a live estimate', async () => {
+  const kv = new FakeKv();
+  await runDaily(
+    kv,
+    { ...fakePort(), crewGoal: async () => 5 },
+    NOW - 86_400_000
+  );
+  await kv.hSet(K.dayCounts('2026-12-06'), { found: '4' });
+  await runDaily(kv, fakePort(), NOW); // the next day posts without Lantern night
+  const posted = await readDay(kv, DAY);
+  assert.notEqual(posted?.modifier, 'lanterns');
+  // A fifth find on the old post after midnight would flip a live estimate to Lantern night.
+  await kv.hSet(K.dayCounts('2026-12-06'), { found: '5' });
+  const old = await initFor(kv, alice, '2026-12-06', NOW + 60_000);
+  assert.equal(old.tomorrow.modifier, posted?.modifier);
+  assert.equal(old.tomorrow.seed, posted?.seed);
+});
+
 test('DAY-8.1 the crew goal comes from the setting, clamped, with 50 by default', async () => {
   const kv = new FakeKv();
   await runDaily(kv, { ...fakePort(), crewGoal: async () => 1 }, NOW);

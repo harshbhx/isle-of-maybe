@@ -6,7 +6,7 @@ import type {
   SeenResponse,
 } from '../../shared/api.ts';
 import { inkCheck, validateChart } from '../../shared/chart.ts';
-import { utcDay } from '../../shared/day.ts';
+import { addDays, utcDay } from '../../shared/day.ts';
 import { depthClass } from '../../shared/depth.ts';
 import { walkable } from '../../shared/path.ts';
 import type { NoteId } from '../../shared/notes.ts';
@@ -28,6 +28,14 @@ const requireLogin = (actor: Actor): void => {
 const requireToday = (day: string, nowMs: number): void => {
   if (day !== utcDay(nowMs))
     throw new ApiError('conflict', 'not_today: bury on today’s island');
+};
+
+/** Burying is today-only, but a chest buried just before 00:00 UTC can still get its chart on the
+ * next UTC day (CHART-3.7); the "bury your chest first" check below still applies. */
+const requireChartDay = (day: string, nowMs: number): void => {
+  const today = utcDay(nowMs);
+  if (day !== today && day !== addDays(today, -1))
+    throw new ApiError('conflict', 'not_today: chart on today’s island');
 };
 
 /** The player's seen mask for the bury screen (CHART-1.2). */
@@ -91,7 +99,7 @@ export const submitChart = async (
   note: NoteId | null = null
 ): Promise<ChartSubmitResponse> => {
   requireLogin(actor);
-  requireToday(day, nowMs);
+  requireChartDay(day, nowMs);
   const check = validateChart(pieces);
   if (!check.ok) throw new ApiError('bad_request', check.reason);
   const { island } = await requireDay(kv, day);

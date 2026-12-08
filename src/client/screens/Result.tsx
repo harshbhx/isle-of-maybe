@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 import { msUntilNextDay } from '../../shared/day.ts';
 import { liveChannel } from '../../shared/live.ts';
 import { resultLine } from '../../shared/result-line.ts';
-import { unfinishedChart } from '../../shared/next-step.ts';
+import { chartDay, unfinishedChart } from '../../shared/next-step.ts';
 import { useApp } from '../app-context.ts';
 import {
   Button,
@@ -45,8 +45,8 @@ export const Result = () => {
   );
 
   const chest = u.chest;
-  // Only today's chest can still get its chart: the server refuses charts on old days (CHART-3.5).
-  const unsent = unfinishedChart(u, init.isToday);
+  // Today's chest, or yesterday's just after midnight, can still get its chart (CHART-3.5, CHART-3.7).
+  const unsent = unfinishedChart(u, chartDay(init.day, init.today));
   const grade = chest?.grade ?? app.myChest?.grade ?? null;
   const line = resultLine(
     {

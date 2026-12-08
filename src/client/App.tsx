@@ -9,7 +9,7 @@ import {
 } from 'react';
 import type { InitResponse } from '../shared/api.ts';
 import { generateIsland } from '../shared/island.ts';
-import { unfinishedChart } from '../shared/next-step.ts';
+import { chartDay, unfinishedChart } from '../shared/next-step.ts';
 import {
   AppContext,
   type App as AppValue,
@@ -22,7 +22,7 @@ import { SoundToggle } from './components/SoundToggle.tsx';
 import { copy, fmt } from './copy.ts';
 import { ApiFailure, get, post } from './lib/api.ts';
 import { flag } from './lib/hints.ts';
-import { go as navigate, shareData } from './lib/platform.ts';
+import { openPost, shareData } from './lib/platform.ts';
 import { preload3D } from './island/preload.ts';
 
 import { Boards } from './screens/Boards.tsx';
@@ -36,10 +36,6 @@ import { Result } from './screens/Result.tsx';
 import { Reveal } from './screens/Reveal.tsx';
 import { journeys } from './journeys.ts';
 import { SeaChartBackdrop } from './components/art.tsx';
-
-/** Today's post, from an older day's post (DAY-3.3, W12). */
-const openPost = (postId: string): void =>
-  navigate(`https://www.reddit.com/comments/${postId.replace(/^t3_/, '')}`);
 
 /** A share link's payload is untrusted; only a well-formed challenge is kept (COM-2.4, HUNT-1.4). */
 const readChallenge = (): { chartId: string } | null => {
@@ -96,7 +92,10 @@ export const App = () => {
         // A hunt left mid-way comes back first: its tide is still rising (HUNT-2.4).
         const open = next.user.openHunt;
         // Then a chest buried today with no chart yet: its editor, or nobody can ever hunt it (CHART-3.5).
-        const unsent = unfinishedChart(next.user, next.isToday);
+        const unsent = unfinishedChart(
+          next.user,
+          chartDay(next.day, next.today)
+        );
         if (open?.k === 'live')
           setScreen({
             k: 'hunt',

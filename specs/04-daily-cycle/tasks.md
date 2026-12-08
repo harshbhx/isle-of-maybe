@@ -24,3 +24,4 @@
 - [x] T122 (#320) The share comment id is saved before the sticky call, so a failed sticky never posts a second comment — DAY-1.11
 - [x] T123 (#320) A per-day server secret in the Old Captain's chests — DAY-1.12
 - [x] T142 (#340) No bare zeros on the splash and day card; the Ink check says why when the X was right — DAY-3.8, CHART-3.6
+- [x] T144 (#343) Old posts: bury links to today's island, a chart can be finished after midnight, tide-ended streaks, posted tomorrow — CHART-1.5, CHART-3.7, DAY-4.1, DAY-7.2

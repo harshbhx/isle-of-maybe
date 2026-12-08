@@ -31,7 +31,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 - **DAY-3.7** WHERE a signed-in player has already hunted today, THE splash button SHALL name what opens next instead of "Set sail": "Hunt another chart ({n} left)" while hunts remain, otherwise "See your day". WHILE the player has an unfinished hunt whose clock still runs, the button SHALL say "Resume your hunt"; WHEN the tide ended it while the game was closed, "See how your hunt ended". Otherwise, WHILE the player's chest is buried today with no chart yet (CHART-3.5), the button SHALL say "Finish your chart". The game opens on that same screen.
 
 ## DAY-4 Streaks
-- **DAY-4.1** WHEN a player finishes a hunt, THE server SHALL set that UTC day's bit in the player's yearly streak bitfield.
+- **DAY-4.1** WHEN a player finishes a hunt, THE server SHALL set the bit for the UTC day the hunt ended in the player's yearly streak bitfield; for a hunt the tide ended while the game was closed, that is the day the tide ran out, not the day it is reopened. (Issue #343.)
 - **DAY-4.2** THE server SHALL compute the current streak as consecutive set days ending today or yesterday, across year boundaries.
 
 ## DAY-5 Dispatch
@@ -44,6 +44,7 @@ Scope: one island a day, posting, modifiers, streaks, Dispatch, and the communit
 
 ## DAY-7 Tomorrow teaser (P1)
 - **DAY-7.1** THE client SHALL show tomorrow's coastline silhouette (shape only, no landmarks) on the result card with a countdown to 00:00 UTC in the player's local time.
+- **DAY-7.2** WHEN the next day's island has already been posted, THE teaser on an older post SHALL show that posted island and modifier, not an estimate from a live find count. (Issue #343.)
 
 ## DAY-8 Crew goal (P2)
 - **DAY-8.1** THE server SHALL show a daily community target of finds (default 50, configurable), with a progress bar on splash and result card.
