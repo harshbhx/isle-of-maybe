@@ -140,7 +140,13 @@ export const Splash = () => {
               {counts !== null &&
                 (counts.buried > 0 ? (
                   <p className="tabular" aria-live="polite">
-                    {fmt(copy.splash.counts, counts)}
+                    {/* No bare zero before the first find (DAY-3.8). */}
+                    {fmt(
+                      counts.found > 0
+                        ? copy.splash.counts
+                        : copy.splash.countsNone,
+                      counts
+                    )}
                   </p>
                 ) : (
                   <p>{copy.splash.first}</p>
