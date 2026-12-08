@@ -90,18 +90,6 @@ Notes for the editor:
 - Two slots don't match their source length: shot 10 is 4.0 s of `p09` in 3.0 s (play it at ×1.33, so the Bury it here tap at 3.6 s stays in), and shot 13 is 3.6 s of `p12` in 4.0 s (hold its last frame 0.4 s).
 - The end card keeps "An independent game. Not made or endorsed by Reddit." (`cards/end-9x16.png`); the new line sits above it.
 
-YouTube title:
-
-> X marks the spot. Maybe. · Isle of Maybe, a daily treasure hunt on Reddit
-
-Description:
-
-> Isle of Maybe is a daily treasure hunt inside Reddit posts. A new island lands every day, the same one for everyone. Pick a stranger's map, follow it before the tide comes in, and dig: three shovels. Then bury your own chest and draw the way there from memory. Tomorrow you find out if strangers found it.
->
-> Play today's island in r/IsleOfMaybe.
->
-> Filmed on Reddit's mobile website; shots marked "Captured from the game" come from the game build. Music and sounds made for this video, in code. An independent game, not made or endorsed by Reddit.
-
 ## Devpost cut (52 s, 16:9)
 
 This is the file for the Devpost video field (SHIP-6.6): the rule is "less than one minute", and judges may stop at 60 s. Render it with `python3 tools/video/rough_cut.py 16x9-short --final`; the cut list is `16x9-short` in `shots.json`. The find lands at about 25 s, and the whole loop is in: the feed, pick, hunt, tide, ghosts, the find, bury, chart, Ink check, tomorrow, five seconds of the proof chapter, the end card.
@@ -127,9 +115,51 @@ The proof chapter is a getdesign.md video template ("SaaS Tech Stack Launch", `w
 
 The cut stays under the same honesty rules: Reddit footage keeps its label, game captures say "Captured from the game", the ghost names in `g05` are made-up test names, and the music is only the kit's own. `thumbnail-1280x720.png` (made by `python3 tools/assets/proof.py` from a frame of `g02`) is the YouTube thumbnail.
 
-YouTube title:
+## YouTube text (paste as is)
+
+Set both videos to **Public**. Audience: not made for kids. Altered or synthetic content: **No** (real footage and game captures; the music was made in code). Nothing in the text mentions AI; keep it that way.
+
+### The 52 s Devpost cut
+
+Title:
 
 > Isle of Maybe: a daily treasure hunt on Reddit. X marks the spot. Maybe.
+
+Description:
+
+> A new treasure island lands in a Reddit post every day, the same one for everyone. Pick a map a stranger drew from memory, follow it before the tide comes in, and dig: you get three shovels. Then bury your own chest and draw the way to it from memory. Tomorrow you find out whether strangers found it.
+>
+> Play today's island: https://www.reddit.com/r/IsleOfMaybe/
+> Website: https://isle-of-maybe.dualmindlab.tech
+> Source: https://github.com/harshbhx/isle-of-maybe
+>
+> Made for Reddit's Game of the Day Hackathon 2026.
+>
+> Shots marked "Filmed on Reddit's mobile website" were captured in a private test community. Shots marked "Captured from the game" come from the game build. The music and sounds were made for this video, in code. An independent game, not made or endorsed by Reddit.
+
+Tags: isle of maybe, reddit game, devvit, daily game, treasure hunt, browser game, three.js, game of the day hackathon, indie game
+
+Thumbnail: `thumbnail-1280x720.png`. Captions: upload `rough-cut/isle-of-maybe-rough-16x9-short.srt`.
+
+### The 1:49 full tour
+
+Title:
+
+> Isle of Maybe, the full tour: pick, hunt, find, bury, chart
+
+Description: the same paragraphs as above, with these chapters added (each is at least 10 s, as YouTube needs):
+
+> 0:00 X marks the spot
+> 0:04 A new island every day
+> 0:20 Pick a stranger's map
+> 0:31 Beat the tide
+> 0:45 Ghosts, then the find
+> 1:04 Bury yours and chart it
+> 1:25 Tomorrow, a new island
+> 1:30 We tried to break it
+> 1:44 Play today's island
+
+Thumbnail: `thumbnail-1280x720.png`. Captions: upload `rough-cut/isle-of-maybe-rough-16x9-long.srt`.
 
 ## Specs
 
