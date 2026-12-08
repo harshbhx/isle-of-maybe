@@ -13,6 +13,10 @@ It runs inside a Reddit post, and it was made for Reddit's Game of the Day Hacka
 | ![The explorer runs through grass and rocks while the mist lifts around them](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/walk.gif) | ![A chest bursts out of the sand in a shaft of light and coins rain down](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/find.gif) | ![Landmark stamps, a dotted path from the dock and a red X are drawn on a parchment chart](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/chart.gif) |
 | The mist lifts where you go                                                                                                                                              | Three shovels, one chest                                                                                                                                             | Stamps, a path and one X                                                                                                                                                               |
 
+The real thing on Reddit's mobile website, from picking a map to tomorrow's island:
+
+![Six phone screens from the game inside a Reddit post: pick a chart, hunt on the island, the reveal, bury your chest, chart it from memory, tomorrow's island. Filmed on Reddit's mobile website in a private test community.](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/reddit-screens.jpg)
+
 ## Today's island, live
 
 [![Today's Isle of Maybe island: its coastline as an inked chart, with the day number and biome](https://isle-of-maybe.dualmindlab.tech/today.svg)](https://isle-of-maybe.dualmindlab.tech/atlas)
@@ -34,6 +38,13 @@ This card isn't a screenshot. The website's Worker draws it from the date with t
 7. **Tomorrow.** Your **Dispatch** says how many sailors tried your chart, how many found your chest, and the salvage gold that earned you.
 
 You get 3 hunts a day and one chest. New here? **Practice Cove** teaches the whole thing in under a minute.
+
+| The tide                                                                                                                                                            | Ghosts                                                                                                                                                                                     | The Ink check                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The sea climbing a beach in the 3D island as the hunt clock runs down](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/tide.gif) | ![Other hunters glowing past as lanterns with test names while the explorer walks the island](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/ghosts.gif) | ![The Ink check grading a drawn chart on a phone](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/ink.gif) |
+| 150 seconds, then the sea climbs                                                                                                                                    | Other hunters glow past (made-up test names)                                                                                                                                               | Your map is graded on the spot                                                                                                              |
+
+_Tide and ghosts are captured from the game build; the Ink check is filmed on Reddit's mobile website._
 
 ## An island full of people
 
@@ -62,6 +73,8 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 - **Replayed, not trusted.** The client sends steps, in order, as four-way tiles. The server re-walks each one, enforces the time it takes (running, quicksand, thicket), and checks the tide at the earliest moment you could have been there.
 - **The chest stays home.** No response carries a chest's position or an author's id until your hunt ends. The attack battery in this repo scans every response for them.
 - **Nothing to type.** Charts are structured data (fixed stamps, a snapped path, one X), so they're safe to show strangers and the game can grade them. There's no free text or drawing anywhere. Even the share image is drawn on the server.
+
+![Architecture: a splash and an expanded game in the Reddit post talk to a Hono server on Devvit, which keeps state in Redis, posts through the Reddit API, sends ghosts over Realtime and runs the daily job from the scheduler. The src/shared rules run on both sides, and the website Worker uses the same island generator.](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/architecture.png)
 
 ### Built with
 
