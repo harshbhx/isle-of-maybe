@@ -8,6 +8,8 @@ Everything needed to cut the launch video without signing in to Reddit: real Red
 2. Make it better. Keep the beats, the order and the honesty rules. Change the timing, the zooms and the music as you like.
 3. Export to the specs below, upload with the `.srt` captions, and keep the files you exported.
 
+For the tighter 51-second cut that opens on the hook, shows Days 1 to 4 and puts a find in the middle, follow [Edit plan v2](#edit-plan-v2-51-s-916) instead. The rough cuts still follow the first story.
+
 Mux a rough cut with any full ffmpeg:
 
 ```
@@ -49,6 +51,50 @@ The 16:9 cut swaps the first two shots for desktop Reddit (`d01-desktop-feed`, `
 
 Optional voice-over, one line per beat if you want a voice (about 120 words a minute fits): "Every day, a new island washes up on Reddit. Pick a stranger’s map. Follow it before the tide comes in. Three shovels. Dig where the X says. Was the map honest? So close: two paces. Now it’s your turn. Bury your chest where you walked, and draw the map from memory. Stamps, a path, one X. The Ink check grades it. Tomorrow you find out if strangers found it. Isle of Maybe: play today’s island in r/IsleOfMaybe."
 
+## Edit plan v2 (51 s, 9:16)
+
+Hook first, then proof that a new island lands every day (Days 1 to 4 in the real feed), then one hunt with the find in the middle. In and out points are in each clip's own clock; the caption ids are in `shots.json` (`captions`). `rough_cut.py` doesn't render this plan yet: the cut lists in `shots.json` are still the first story.
+
+**Reddit** below means the usual label, "Filmed on Reddit’s mobile website · private test community" (r/isle_of_maybe_dev). **Game** means "Captured from the game".
+
+| # | Time (s) | Shot | Label | Caption |
+|---|---|---|---|---|
+| 1 | 0.0–1.0 | `stills/s10-chart-drawn`, push in | Reddit | X marks the spot. (`hook`) |
+| 2 | 1.0–2.2 | `p08-reveal-so-close` 0.3–1.5 | Reddit | Maybe. (`maybe`) |
+| 3 | 2.2–3.4 | `p04-walk` 8.7–9.2, then `p05-dig-just-sand` 0.0–0.7 | Reddit | |
+| 4 | 3.4–8.6 | `f01-feed-days-1-4`: Day 4 down to Day 1 (1.0–9.4 at ×1.6 fits) | Reddit | A new island lands every day. Same one for everyone. (`days`) |
+| 5 | 8.6–11.4 | `p02-pick` 1.0–8.6 at ×2.7 | Reddit | Pick a map to follow. (`pick-map`) |
+| 6 | 11.4–15.0 | `p04-walk` 0.6–5.3 at ×1.3 | Reddit | 150 seconds before the tide. (`tide`) |
+| 7 | 15.0–18.2 | `p06-walk-dig-smug` 2.4–6.2 at ×1.2 | Reddit | Three shovels. (`shovels`) |
+| 8 | 18.2–22.0 | `p08-reveal-so-close` 1.8–5.6 | Reddit | So close. Rate it: true or cursed. (`rate`) |
+| 9 | 22.0–28.5 | `g01-find-9x16`, the find (1.6–8.1 fits) | **Game** | Find it, and it bursts out in gold. (`found`) |
+| 10 | 28.5–31.5 | `p09-bury` 0.2–4.2 | Reddit | Now bury yours. Deep pays ×3. (`bury-yours`) |
+| 11 | 31.5–36.3 | `p10-chart` 3.4–11.4 at ×1.67 | Reddit | Draw the way from memory. (`chart-way`) |
+| 12 | 36.3–39.1 | `p11-ink-check` 1.6–4.4 | Reddit | Graded on the spot. (`graded`) |
+| 13 | 39.1–43.1 | `p12-result` 0.0–3.6 | Reddit | Tomorrow: did strangers find yours? (`tomorrow-yours`) |
+| 14 | 43.1–45.7 | `p13-share-sheet` 0.6–3.2 | Reddit | Share it in the day’s thread. (`share`) |
+| 15 | 45.7–51.0 | End card: "Today you trust a stranger’s map. Tomorrow they trust yours." / Play today’s island · r/IsleOfMaybe | | |
+
+Notes for the editor:
+
+- Shot 4 shows Reddit's own top bar: soften it as in the first cut (`blurTop` about 150 source pixels, like `p01`).
+- Shot 9 is the only game capture. Swap the footage label to "Captured from the game" (`cards/label-game-9x16.png`) for exactly its length, and back after.
+- Caption plates for the new ids are in `cards/captions/` (`hook-9x16.png` and so on); shot 8 reuses `rate`.
+- Two slots don't match their source length: shot 10 is 4.0 s of `p09` in 3.0 s (play it at ×1.33, so the Bury it here tap at 3.6 s stays in), and shot 13 is 3.6 s of `p12` in 4.0 s (hold its last frame 0.4 s).
+- The end card keeps "An independent game. Not made or endorsed by Reddit." (`cards/end-9x16.png`); the new line sits above it.
+
+YouTube title:
+
+> X marks the spot. Maybe. · Isle of Maybe, a daily treasure hunt on Reddit
+
+Description:
+
+> Isle of Maybe is a daily treasure hunt inside Reddit posts. A new island lands every day, the same one for everyone. Pick a stranger's map, follow it before the tide comes in, and dig: three shovels. Then bury your own chest and draw the way there from memory. Tomorrow you find out if strangers found it.
+>
+> Play today's island in r/IsleOfMaybe.
+>
+> Filmed on Reddit's mobile website; shots marked "Captured from the game" come from the game build. Music and sounds made for this video, in code. An independent game, not made or endorsed by Reddit.
+
 ## Specs
 
 | | Main | Alternate |
@@ -67,7 +113,8 @@ These are not optional.
 
 - **Say where the footage is from.** It's Reddit's mobile website, filmed in a phone-sized browser on a laptop, in the private test community r/isle_of_maybe_dev (desktop shots: r/IsleOfMaybe_dev). The label "Filmed on Reddit’s mobile website · private test community" stays on screen over footage. Don't call it a phone recording. SHIP-6.1 asks for a video recorded on a phone. If Harsh records his phone's screen playing the same beats, swap his clips in (same names in `shots.json`); until then this is a screen capture.
 - **Real numbers only.** The counts in the footage are real test-community numbers ("1 chest buried", "0 of 50 chests found today"). Don't add player counts, ratings, download numbers or quotes nobody said.
-- **No find shot from Reddit.** Every filmed hunt missed (the best was 2 paces off), and the video says so. If you want a chest-found moment, film it from the game build with the film harness (below), and label it "Captured from the game", not Reddit.
+- **No find shot from Reddit.** Every filmed hunt missed (the best was 2 paces off), and the video says so. The chest-found moment comes from the game build: `g01` and `g02` were filmed with the film harness (below). Label them, and every other `g` clip, "Captured from the game", not Reddit.
+- **Only real days.** The test community also holds pre-launch "Day -N" test posts. Never show one: `f01` and `s17` to `s20` stop at Day 1.
 - **No Reddit logos or Snoo** in anything we make. Shots that show Reddit's own top bar have it softened (`blurTop` in `shots.json`). Keep it that way, and never put our mark next to Reddit's. The end card says "An independent game. Not made or endorsed by Reddit."
 - **No AI credits** anywhere: not in the video, the description, the captions or the file names.
 - **Music:** only the files in `audio/`. The game itself has no music. The sea bed, the theme and the sting were made for this video by `tools/video/sfx.py`, from code, so there's nothing to license. Don't add stock or third-party music.
@@ -76,7 +123,7 @@ These are not optional.
 
 ### `clips/`: real Reddit footage (VP9 WebM, no audio)
 
-Phone clips are 1080×2400 at 30 fps, captured with Chrome's own screencast at device resolution (Pixel 7 size, 412×915 CSS px at 2.625×). Desktop clips are 1600×900 at 25 fps. All from Saturday 5 December 2026, Day 1, "Saffronrock".
+Phone clips are 1080×2400 at 30 fps, captured with Chrome's own screencast at device resolution (Pixel 7 size, 412×915 CSS px at 2.625×). Desktop clips are 1600×900 at 25 fps. All from Saturday 5 December 2026, Day 1, "Saffronrock", except `f01` (Tuesday 8 December 2026, the feed with Days 1 to 4). Label: "Filmed on Reddit’s mobile website · private test community".
 
 | File | Length | What it shows |
 |---|---|---|
@@ -95,10 +142,23 @@ Phone clips are 1080×2400 at 30 fps, captured with Chrome's own screencast at d
 | `p13-share-sheet` | 5.4 s | Share your chart? The exact comment and image, then Cancel (nothing was posted) |
 | `d01-desktop-feed` | 14.1 s | Desktop Reddit: the island post in the r/IsleOfMaybe_dev feed, scrolling |
 | `d02-desktop-modal` | 15.4 s | Desktop: the game opens over the feed, Dispatch, Pick, the hunt starts |
+| `f01-feed-days-1-4` | 10.7 s | The r/isle_of_maybe_dev feed, newest first: Day 4 "Monsoonrock", Day 3 "Tamarindmouth", Day 2 "Ternwick", Day 1 "Saffronrock", each a different island. Holds on Day 4 (1.2 s), scrolls down (1.2 s to 9.2 s), holds on Day 1 and stops there; nothing below Day 1 is in frame. The page can't paint at device resolution in real time, so the scroll was set for each frame (30 a second) and each frame is the page as Chrome painted it at that point. Reddit's top bar is in frame (soften it). 3.9 MB |
+
+### `clips/`: captured from the game (VP9 WebM, no audio)
+
+Filmed from the game build with the film harness (`tools/assets/film`): the real 3D island, explorer, cinematic and tide code, driven by a script, not played on Reddit. Label every one "Captured from the game". All at 30 fps, on the real island for each UTC day; 9:16 is 1080×1920, 16:9 is 1920×1080.
+
+| File | Length | Size | What it shows |
+|---|---|---|---|
+| `g01-find-9x16` | 8.6 s | 1.7 MB | Day 1, Saffronrock: the explorer walks up to the hut (arrives 2.5 s), digs (2.7 s), and the found cinematic plays (4.3 s): the chest bursts out with coins and a light, plaque "The Old Captain", the explorer celebrates |
+| `g02-find-16x9` | 8.6 s | 3.1 MB | The same find in 16:9 (arrives 2.5 s, digs 2.8 s, chest at 4.3 s) |
+| `g03-tide-16x9` | 6.0 s | 1.7 MB | Saffronrock's dock and beach while the tide rises from 0 to 2.5 (of 3): the beach goes under and pools fill inland |
+| `g04-islands-9x16` | 8.0 s | 3.8 MB | Days 1 to 4 from above, 2 s each with a slow push: Saffronrock (5 Dec), Ternwick (6 Dec), Tamarindmouth (7 Dec), Monsoonrock (8 Dec) |
+| `g05-ghosts-16x9` | 7.0 s | 2.7 MB | The explorer walks while three ghosts with made-up names (u/deckhand_1 to 3) walk nearby |
 
 ### `stills/`: crisp frames (JPEG)
 
-`s01` to `s13` are 1080×2400 frames from the same take as the phone clips. `s14-leaderboards` is from an earlier take. `s15-desktop-feed` and `s16-desktop-hunt` are 1600×900. Use them for thumbnails, holds and push-ins.
+`s01` to `s13` are 1080×2400 frames from the same take as the phone clips. `s14-leaderboards` is from an earlier take. `s15-desktop-feed` and `s16-desktop-hunt` are 1600×900. `s17-day1-card` to `s20-day4-card` are each day's post in the r/isle_of_maybe_dev feed (8 December 2026), cropped to the post at device resolution (1082×1712): the app line, the title and the splash card with that day's island, Day 1 "Saffronrock" to Day 4 "Monsoonrock". Label them like the Reddit clips. Use them for thumbnails, holds and push-ins.
 
 ### `audio/` (48 kHz, 16-bit, mono)
 
@@ -115,7 +175,7 @@ The game sounds are ported recipe for recipe from `src/client/lib/sound.ts`, so 
 
 ### `cards/`
 
-`title-*.png`, `end-*.png` and `bg-*.png` for both layouts, `label-*.png` (the footage label), and `captions/<id>-<layout>.png`: transparent caption plates in the game's hint style (parchment, ink, the red ✦), one per caption in `shots.json`. Fonts are the game's own (Fraunces and Bricolage Grotesque, SIL OFL), from npm `@fontsource`.
+`title-*.png`, `end-*.png` and `bg-*.png` for both layouts, `label-*.png` (the footage label), `label-game-*.png` ("Captured from the game", for the `g` clips), and `captions/<id>-<layout>.png`: transparent caption plates in the game's hint style (parchment, ink, the red ✦), one per caption in `shots.json`. Fonts are the game's own (Fraunces and Bricolage Grotesque, SIL OFL), from npm `@fontsource`.
 
 ### `shots.json` and `rough-cut/`
 

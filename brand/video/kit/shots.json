@@ -12,7 +12,19 @@
     "bury": "Now bury your own chest.",
     "chart": "Draw the map from memory.",
     "ink": "The Ink check grades it.",
-    "tomorrow": "Tomorrow: did strangers find it?"
+    "tomorrow": "Tomorrow: did strangers find it?",
+    "hook": "X marks the spot.",
+    "maybe": "Maybe.",
+    "days": "A new island lands every day. Same one for everyone.",
+    "pick-map": "Pick a map to follow.",
+    "tide": "150 seconds before the tide.",
+    "shovels": "Three shovels.",
+    "found": "Find it, and it bursts out in gold.",
+    "bury-yours": "Now bury yours. Deep pays ×3.",
+    "chart-way": "Draw the way from memory.",
+    "graded": "Graded on the spot.",
+    "tomorrow-yours": "Tomorrow: did strangers find yours?",
+    "share": "Share it in the day’s thread."
   },
   "audio": {
     "bed": { "file": "video-sea-bed-loop-16s.wav", "gain": 0.55 },
