@@ -2,6 +2,8 @@
 
     python3 tools/video/rough_cut.py [9x16] [9x16-v2] [16x9] [16x9-long] [--srt-only | --audio-only | --final]
 
+A shot may name how it joins the one before it ("xf": "fade", "dip", "wipe", "push" or "cut", with "xfd" seconds);
+a card may drift slowly ("drift": true). Shots that name nothing join exactly as before.
 A shot is a raw clip, a card, or a chapter ("clip": "c01-proof.mp4", "label": "none", "fade": true): a finished film
 from chapters/ that cross-fades with its neighbours and keeps no sound of its own, so only the kit's own sounds play.
 
@@ -110,6 +112,52 @@ def size_of(cut):
     return cut.split("-")[0]
 
 
+def ease(a):
+    """Smoothstep: a transition leaves and arrives gently, never with a snap."""
+    return a * a * (3 - 2 * a)
+
+
+def overlap(cuts, i):
+    """Seconds shot i overlaps the one before it. Cards and chapters cross-fade; `xf` picks another way to join."""
+    if i == 0:
+        return 0.0
+    c = cuts[i]
+    if c.get("xf") == "cut":
+        return 0.0
+    soft = lambda x: "card" in x or x.get("fade")
+    if c.get("xf") or soft(c) or soft(cuts[i - 1]):
+        return c.get("xfd", XF)
+    return 0.0
+
+
+def blend(kind, out_f, in_f, a, dip):
+    """The picture part-way (0..1) through a transition from out_f to in_f."""
+    if kind == "dip":  # through the sea colour: out, then in
+        return out_f * (1 - 2 * a) + dip * 2 * a if a < 0.5 else dip * (2 - 2 * a) + in_f * (2 * a - 1)
+    if kind == "wipe":  # a soft edge travels left to right
+        w = in_f.shape[1]
+        feather = 160
+        m = np.clip((a * (w + feather) - np.arange(w)) / feather, 0, 1)[None, :, None].astype(np.float32)
+        return out_f * (1 - m) + in_f * m
+    if kind == "push":  # the new shot slides in and the old one leaves, a little darker
+        w = in_f.shape[1]
+        s = int(round(a * w))
+        if s <= 0:
+            return out_f
+        out = np.empty_like(in_f)
+        out[:, : w - s] = out_f[:, s:] * (1 - 0.3 * a)
+        out[:, w - s:] = in_f[:, :s]
+        return out
+    return out_f * (1 - a) + in_f * a
+
+
+def drifted(img, k):
+    """A still pushed in by up to 3% so a held card never looks frozen."""
+    h, w = img.shape[:2]
+    m = cv2.getRotationMatrix2D((w / 2, h / 2), 0, 1 + 0.03 * k)
+    return cv2.warpAffine(img, m, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
 def render(cut, shots, ff):
     lay = size_of(cut)
     W, H = SIZES[lay]
@@ -123,10 +171,11 @@ def render(cut, shots, ff):
 
     starts, lens, total = timeline(cuts)
     n = int(math.ceil(total * fps))
+    dip = bg[5, 5]
 
     def shot_frame(i, c, local, cache):
         if "card" in c:
-            return cards[c["card"]]
+            return drifted(cards[c["card"]], min(1.0, local / c["dur"])) if c.get("drift") else cards[c["card"]]
         if i not in cache:
             # Phone takes (p..) and the phone feed (f..) go in the phone frame; so do 9:16 game captures on a 16:9 canvas.
             phone = c["clip"][0] in "pf" or (lay == "16x9" and c["clip"].endswith("-9x16"))
@@ -202,8 +251,10 @@ def render(cut, shots, ff):
         frame = shot_frame(i, cuts[i], t - starts[i], caches[i])
         if len(live) > 1:
             j = live[0]
-            a = min(1.0, (t - starts[i]) / XF)
-            frame = frame * a + shot_frame(j, cuts[j], t - starts[j], caches[j]) * (1 - a)
+            a = min(1.0, (t - starts[i]) / overlap(cuts, i))
+            kind = cuts[i].get("xf")
+            back = shot_frame(j, cuts[j], t - starts[j], caches[j])
+            frame = blend(kind or "fade", back, frame, ease(a) if kind else a, dip)
         ok, jpg = cv2.imencode(".jpg", np.clip(frame, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
         p.stdin.write(jpg.tobytes())
     p.stdin.close()
@@ -219,9 +270,7 @@ def timeline(cuts):
     """Each shot's start and length; cards overlap their neighbours by XF."""
     starts, lens, t = [], [], 0.0
     for i, c in enumerate(cuts):
-        soft = lambda x: "card" in x or x.get("fade")  # cards and chapters cross-fade with their neighbours
-        if i > 0 and (soft(c) or soft(cuts[i - 1])):
-            t -= XF
+        t -= overlap(cuts, i)  # cards, chapters and shots with an `xf` overlap the one before
         ln = c["dur"] if "card" in c else (c["out"] - c["in"]) / c.get("speed", 1.0)
         starts.append(t)
         lens.append(ln)

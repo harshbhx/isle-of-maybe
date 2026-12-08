@@ -102,6 +102,12 @@ Description:
 >
 > Filmed on Reddit's mobile website; shots marked "Captured from the game" come from the game build. Music and sounds made for this video, in code. An independent game, not made or endorsed by Reddit.
 
+## Devpost cut (52 s, 16:9)
+
+This is the file for the Devpost video field (SHIP-6.6): the rule is "less than one minute", and judges may stop at 60 s. Render it with `python3 tools/video/rough_cut.py 16x9-short --final`; the cut list is `16x9-short` in `shots.json`. The find lands at about 25 s, and the whole loop is in: the feed, pick, hunt, tide, ghosts, the find, bury, chart, Ink check, tomorrow, five seconds of the proof chapter, the end card.
+
+Shots join in four named ways, set with `xf` (and `xfd` seconds) on the shot that comes after: `fade`, `dip` (through the sea colour), `wipe` and `push`. They are used by role, not on every cut: a dip opens and closes a chapter (title, feed, proof, end card), the wipe leaves Reddit for the game, a push starts each act, a short fade joins two shots of the same footage, and the hits (the dig, the find, the chart, the Ink check) are plain cuts. Cards can drift in 3% with `"drift": true`. Cut lists that name none of this render exactly as before.
+
 ## Long cut (about 1:50, 16:9)
 
 For YouTube and the app page, where the one-minute walkthrough on the Devpost form is not the limit (SHIP-6.4). Render it with `python3 tools/video/rough_cut.py 16x9-long`; the cut list is `16x9-long` in `shots.json`, with `isle-of-maybe-rough-16x9-long.webm`, `.wav`, `.srt` and `.mp4` written next to the other rough cuts.

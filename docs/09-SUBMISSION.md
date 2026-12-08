@@ -95,7 +95,7 @@ Before submitting, check that it still says what the game does today: the free-m
 
 Record on a phone (the intended device). Lowest resolution for drafts, full quality for the final.
 
-The kit also holds a long cut (about 1:50, SHIP-6.4) for YouTube and the app page: `python3 tools/video/rough_cut.py 16x9-long`. Upload the 49 s cut where the form asks for a one-minute walkthrough, and put the long cut's YouTube link in the story.
+The kit holds two 16:9 cuts. The Devpost video field gets the 52 s short cut (SHIP-6.6, `python3 tools/video/rough_cut.py 16x9-short --final`), because the rule is under one minute and the find lands at about 25 s. The long cut (about 1:50, SHIP-6.4, `16x9-long`) goes on YouTube as "the full tour", and its link goes in the story and on the app page. The 9:16 49 s cut stays for social posts.
 
 Rules for the video: under one minute (judges may stop at 60 s), showing the game running on the device it was built for (the Reddit app on a phone), public on YouTube or Vimeo. Record in r/IsleOfMaybe on 7–8 Dec with tester charts on the island, so Pick shows real players' maps. Skip the miss shot if time is tight; the find and the Dispatch matter more.
 
