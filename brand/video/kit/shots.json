@@ -24,7 +24,9 @@
     "chart-way": "Draw the way from memory.",
     "graded": "Graded on the spot.",
     "tomorrow-yours": "Tomorrow: did strangers find yours?",
-    "share": "Share it in the day’s thread."
+    "share": "Share it in the day’s thread.",
+    "ghosts": "Other hunters glow past as ghosts.",
+    "tomorrow-island": "Tomorrow, a new island."
   },
   "audio": {
     "bed": { "file": "video-sea-bed-loop-16s.wav", "gain": 0.55 },
@@ -86,6 +88,33 @@
       { "clip": "p11-ink-check", "in": 0.8, "out": 5.8, "caption": "ink", "sfx": [{ "at": 3.4, "sound": "game-dig" }] },
       { "clip": "p12-result", "in": 0.0, "out": 3.6, "caption": "tomorrow" },
       { "card": "end", "dur": 4.0, "sting": 0.15 }
+    ],
+    "16x9-long": [
+      { "clip": "p10-chart", "in": 9.9, "out": 11.0, "caption": "hook", "sfx": [{ "at": 10.17, "sound": "game-quill" }] },
+      { "clip": "p08-reveal-so-close", "in": 0.3, "out": 1.5, "caption": "maybe" },
+      { "card": "title", "dur": 2.4 },
+      { "clip": "d01-desktop-feed", "in": 2.0, "out": 7.0, "caption": "feed-desktop", "blurTop": 58 },
+      { "clip": "f01-feed-days-1-4", "in": 0.0, "out": 10.4, "speed": 2.1, "caption": "days", "blurTop": 150 },
+      { "clip": "d02-desktop-modal", "in": 0.0, "out": 15.4, "speed": 2.4, "caption": "pick", "blurTop": 58 },
+      { "clip": "p02-pick", "in": 1.0, "out": 8.6, "speed": 1.9, "caption": "pick-map" },
+      { "clip": "p04-walk", "in": 0.6, "out": 9.6, "speed": 1.3, "caption": "follow", "sfx": [{ "at": 8.94, "sound": "game-dig" }] },
+      { "clip": "g03-tide-16x9", "in": 0.0, "out": 6.0, "caption": "tide", "label": "game" },
+      { "clip": "p05-dig-just-sand", "in": 0.0, "out": 3.2, "caption": "dig" },
+      { "clip": "p06-walk-dig-smug", "in": 2.0, "out": 7.6, "speed": 1.2, "caption": "honest", "sfx": [{ "at": 2.83, "sound": "game-dig" }] },
+      { "clip": "g05-ghosts-16x9", "in": 1.0, "out": 6.0, "caption": "ghosts", "label": "game" },
+      { "clip": "p08-reveal-so-close", "in": 0.3, "out": 5.6, "caption": "rate" },
+      { "clip": "g02-find-16x9", "in": 0.0, "out": 8.6, "caption": "found", "label": "game",
+        "sfx": [{ "at": 4.5, "sound": "game-dig" }, { "at": 5.0, "sound": "game-coin" }] },
+      { "clip": "p09-bury", "in": 0.2, "out": 4.2, "caption": "bury-yours", "sfx": [{ "at": 3.6, "sound": "game-dig" }] },
+      { "clip": "p10-chart", "in": 3.4, "out": 11.4, "speed": 1.35, "caption": "chart-way",
+        "sfx": [{ "at": 5.1, "sound": "game-quill" }, { "at": 6.57, "sound": "game-quill" }, { "at": 7.3, "sound": "game-quill" },
+                { "at": 8.03, "sound": "game-quill" }, { "at": 10.17, "sound": "game-quill" }] },
+      { "clip": "p11-ink-check", "in": 0.8, "out": 5.8, "caption": "graded", "sfx": [{ "at": 3.4, "sound": "game-dig" }] },
+      { "clip": "p12-result", "in": 0.0, "out": 3.6, "caption": "tomorrow-yours" },
+      { "clip": "p13-share-sheet", "in": 0.6, "out": 3.2, "caption": "share" },
+      { "clip": "g04-islands-9x16", "in": 0.0, "out": 8.0, "speed": 1.6, "caption": "tomorrow-island", "label": "game" },
+      { "clip": "c01-proof.mp4", "in": 0.0, "out": 14.6, "label": "none", "fade": true },
+      { "card": "end", "dur": 4.5, "sting": 0.15 }
     ]
   }
 }

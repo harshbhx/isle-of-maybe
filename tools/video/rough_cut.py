@@ -1,6 +1,9 @@
 """Assemble the rough cuts from brand/video/kit (clips, cards, captions, audio), following shots.json.
 
-    python3 tools/video/rough_cut.py [9x16] [16x9] [--srt-only | --audio-only]
+    python3 tools/video/rough_cut.py [9x16] [9x16-v2] [16x9] [16x9-long] [--srt-only | --audio-only | --final]
+
+A shot is a raw clip, a card, or a chapter ("clip": "c01-proof.mp4", "label": "none", "fade": true): a finished film
+from chapters/ that cross-fades with its neighbours and keeps no sound of its own, so only the kit's own sounds play.
 
 Writes brand/video/kit/rough-cut/isle-of-maybe-rough-<layout>.webm (VP9, silent), .wav (the mix, lined
 up with the picture) and .srt (the captions). If the ffmpeg on PATH has libx264 and aac, it also writes an .mp4 with the
@@ -18,6 +21,9 @@ SR = 48000
 MIX_RATE = 24000  # the reference mix is halved to stay small in the repo; set 48000 for a final mix
 XF = 0.25  # cross-fade into and out of the cards
 SIZES = {"9x16": (1080, 1920), "16x9": (1920, 1080)}
+FINAL = "--final" in sys.argv  # python3 tools/video/rough_cut.py 16x9-long --final: H.264 crf 16 and a 48 kHz mix
+if FINAL:
+    MIX_RATE = 48000
 
 
 def ffmpeg():
@@ -69,7 +75,9 @@ class Clip:
     """Reads a clip forward and hands back the frame showing at a given source time."""
 
     def __init__(self, name):
-        self.cap = cv2.VideoCapture(str(KIT / "clips" / f"{name}.webm"))
+        # A chapter is a finished film made elsewhere (chapters/*.mp4); everything else is a raw clip.
+        path = KIT / "chapters" / name if name.endswith(".mp4") else KIT / "clips" / f"{name}.webm"
+        self.cap = cv2.VideoCapture(str(path))
         self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 30
         self.i, self.frame = -1, None
 
@@ -83,23 +91,23 @@ class Clip:
         return self.frame
 
 
-def layout(lay, phone):
+def layout(lay, phone, aspect=1080 / 2400):
     """Where footage goes: (x, y, w, h) of the box, caption anchor, label anchor."""
     W, H = SIZES[lay]
     if lay == "9x16":
         h = 1580
-        w = round(h * 1080 / 2400)
+        w = round(h * aspect)
         return dict(box=((W - w) // 2, 262, w, h), cap=("center", 150), label=("center", 262 + h + 22), radius=34)
     if phone:
         h = 960
-        w = round(h * 1080 / 2400)
+        w = round(h * aspect)
         return dict(box=(230, 60, w, h), cap=("left", 790, H // 2), label=("left", 790, H - 70), radius=26)
     return dict(box=(0, 0, W, H), cap=("bottom", 60, H - 60), label=("right", W - 40, H - 46), radius=0)
 
 
 def size_of(cut):
     """A cut list's frame: "9x16", "16x9", or a named version such as "9x16-v2"."""
-    return cut.split("-v")[0]
+    return cut.split("-")[0]
 
 
 def render(cut, shots, ff):
@@ -120,29 +128,30 @@ def render(cut, shots, ff):
         if "card" in c:
             return cards[c["card"]]
         if i not in cache:
-            phone = c["clip"][0] in "pf"  # phone takes (p..) and the phone feed (f..) go in the phone frame
-            label, label_a = labels[c.get("label", "reddit")]
-            L = layout(lay, phone)
+            # Phone takes (p..) and the phone feed (f..) go in the phone frame; so do 9:16 game captures on a 16:9 canvas.
+            phone = c["clip"][0] in "pf" or (lay == "16x9" and c["clip"].endswith("-9x16"))
+            label, label_a = labels.get(c.get("label", "reddit")) or (None, None)
+            L = layout(lay, phone, 1080 / 1920 if c["clip"].endswith("-9x16") else 1080 / 2400)
             x, y, w, h = L["box"]
             base = bg.copy()
             if L["radius"]:
                 sh = cv2.GaussianBlur(rounded(w, h, L["radius"])[:, :, 0], (0, 0), 14)[:, :, None]
                 paste(base, np.zeros((h, w, 3), np.float32), sh, x + 6, min(H - h, y + 14), 0.45)
-            lh, lw = label.shape[:2]
-            a = L["label"]
-            lx = (W - lw) // 2 if a[0] == "center" else (a[1] if a[0] == "left" else a[1] - lw)
-            ly = a[1] if a[0] == "center" else a[2]
-            if not phone:  # full-frame footage: the label sits on the picture
-                base_label = (lx, min(H - lh, ly))
-            else:
-                paste(base, label, label_a, lx, min(H - lh, ly))
-                base_label = None
+            base_label = None
+            if label is not None:
+                lh, lw = label.shape[:2]
+                a = L["label"]
+                lx = (W - lw) // 2 if a[0] == "center" else (a[1] if a[0] == "left" else a[1] - lw)
+                ly = a[1] if a[0] == "center" else a[2]
+                if not phone:  # full-frame footage: the label sits on the picture
+                    base_label = (lx, min(H - lh, ly))
+                else:
+                    paste(base, label, label_a, lx, min(H - lh, ly))
             cap = png(KIT / "cards" / "captions" / f"{c['caption']}-{lay}.png") if c.get("caption") else None
             cache.clear()
             cache[i] = (Clip(c["clip"]), base, L, rounded(w, h, L["radius"]) if L["radius"] else None, cap,
                         base_label)
         clip, base, L, mask, cap, base_label = cache[i]
-        label, label_a = labels[c.get("label", "reddit")]
         x, y, w, h = L["box"]
         src = clip.at(c["in"] + local * c.get("speed", 1.0))
         frame = base.copy()
@@ -158,6 +167,7 @@ def render(cut, shots, ff):
             else:
                 paste(frame, f, mask, x, y)
         if base_label is not None:  # full-frame footage: the label goes over the picture
+            label, label_a = labels[c.get("label", "reddit")]
             paste(frame, label, label_a, *base_label)
         if cap is not None:
             ci, ca = cap
@@ -173,10 +183,14 @@ def render(cut, shots, ff):
         return frame
 
     OUT.mkdir(parents=True, exist_ok=True)
-    webm = OUT / f"isle-of-maybe-rough-{cut}.webm"
+    if FINAL:  # straight to H.264, no VP9 step in between: this is the file to upload
+        webm = OUT / f"isle-of-maybe-{cut}-silent.mp4"
+        enc = ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
+    else:
+        webm = OUT / f"isle-of-maybe-rough-{cut}.webm"
+        enc = ["-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4"]
     p = subprocess.Popen([ff, "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg",
-                          "-i", "pipe:0", "-vf", "format=yuv420p", "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0",
-                          "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-g", str(fps * 2), "-an",
+                          "-i", "pipe:0", "-vf", "format=yuv420p", *enc, "-g", str(fps * 2), "-an",
                           str(webm)], stdin=subprocess.PIPE)
     caches = [dict() for _ in cuts]
     for k in range(n):
@@ -195,7 +209,7 @@ def render(cut, shots, ff):
     p.stdin.close()
     p.wait()
 
-    wav = OUT / f"isle-of-maybe-rough-{cut}.wav"
+    wav = OUT / (f"isle-of-maybe-{cut}-final.wav" if FINAL else f"isle-of-maybe-rough-{cut}.wav")
     mix(shots, cuts, starts, total, wav)
     print(f"{cut}: {total:.1f} s, {n} frames -> {webm.name} ({webm.stat().st_size / 1e6:.1f} MB), {wav.name}")
     return webm, wav, total
@@ -205,7 +219,8 @@ def timeline(cuts):
     """Each shot's start and length; cards overlap their neighbours by XF."""
     starts, lens, t = [], [], 0.0
     for i, c in enumerate(cuts):
-        if i > 0 and ("card" in c or "card" in cuts[i - 1]):
+        soft = lambda x: "card" in x or x.get("fade")  # cards and chapters cross-fade with their neighbours
+        if i > 0 and (soft(c) or soft(cuts[i - 1])):
             t -= XF
         ln = c["dur"] if "card" in c else (c["out"] - c["in"]) / c.get("speed", 1.0)
         starts.append(t)
@@ -295,6 +310,13 @@ def main():
             print(f"{lay}: isle-of-maybe-rough-{lay}.wav ({total:.1f} s)")
             continue
         webm, wav, _ = render(lay, shots, ff)
+        if FINAL:
+            mp4 = OUT / f"isle-of-maybe-{lay}.mp4"
+            subprocess.run([ff, "-v", "error", "-y", "-i", str(webm), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
+                            "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
+            webm.unlink()
+            print(f"{lay}: {mp4.name} ({mp4.stat().st_size / 1e6:.1f} MB) with sound")
+            continue
         if on_path and full_ffmpeg(ff):
             mp4 = OUT / f"isle-of-maybe-rough-{lay}.mp4"
             subprocess.run([ff, "-v", "error", "-y", "-i", str(webm), "-i", str(wav), "-c:v", "libx264", "-crf", "18",
