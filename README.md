@@ -1,8 +1,10 @@
 ![Isle of Maybe: a parchment chart drawn from memory lies over the real 3D island, with a dashed arrow from the chart's X to the sand and the words 'X marks the spot. Maybe.'](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/hero.jpg)
 
-**[Play today's island](https://www.reddit.com/r/IsleOfMaybe/)** · [Website](https://isle-of-maybe.dualmindlab.tech) · [How it plays](#how-a-day-goes) · [How it's built](#the-server-decides) · [Press kit](https://github.com/harshbhx/isle-of-maybe/blob/main/brand/README.md)
+**[Play today's island](https://www.reddit.com/r/IsleOfMaybe/)** · [Watch the film](https://youtu.be/sLRKAzt3_8g) · [Website](https://isle-of-maybe.dualmindlab.tech) · [How it plays](#how-a-day-goes) · [How it's built](#the-server-decides) · [Press kit](https://github.com/harshbhx/isle-of-maybe/blob/main/brand/README.md)
 
 [![CI status](https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg)](https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml) ![Licence: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-0A6468?labelColor=2B1D12) ![Devvit Web 0.15](https://img.shields.io/badge/Devvit%20Web-0.15-FF4500?labelColor=2B1D12)
+
+[![Watch the Isle of Maybe film on YouTube: the chest bursts out of the sand in gold, with the words X marks the spot. Maybe.](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/brand/video/kit/thumbnail-1280x720.png)](https://youtu.be/sLRKAzt3_8g)
 
 A treasure map is only as good as the memory of whoever drew it. **Isle of Maybe** is a daily game built on that gap. Every day, every player gets the same new 3D island. You follow a map a stranger drew from memory, walk the real island before the tide comes in, and dig for their chest. Then you bury your own chest and draw the way to it. Tomorrow, you find out how many sailors your map led to gold.
 
