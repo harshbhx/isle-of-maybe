@@ -8,6 +8,7 @@ Scope: everything needed to submit, be judged and be featurable. Source: Devpost
 - **SHIP-1.2** THE submission SHALL include a text description, the app listing link and a demo post link before Wed 9 Dec 07:30 IST (target 05:30).
 - **SHIP-1.3** THE demo subreddit SHALL be public with fewer than 200 members, and the demo post SHALL play logged out on phone and desktop.
 - **SHIP-1.4** THE game SHALL remain free, installed and posting daily until Thu 17 Dec 07:30 IST.
+- **SHIP-1.5** (P1) THE README SHALL show, besides its prose: an architecture diagram that matches the code layout (the inline splash, the expanded game, the shared rules, the server and its services, Redis with TTLs, the scheduler, realtime for ghosts, and the website Worker); three explainer GIFs of the tide, the ghosts and the Ink check, each under 2 MB and captioned; and a strip of real screenshots taken on Reddit, carrying the line "Filmed on Reddit’s mobile website · private test community". Once the launch film is public on YouTube, the README SHALL link to it with its thumbnail. The pictures SHALL NOT show Reddit logos, Snoo or real usernames.
 
 ## SHIP-2 Playtest community
 
