@@ -70,6 +70,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | hunt.shovels | {n} shovels left |
 | hunt.steps | {n} steps |
 | hunt.miss1 | Just sand. |
+| hunt.lean | Damp sand. The chest lies {way}. (the miss that leaves one shovel, HUNT-4.10) |
+| hunt.way | up the map / up and to the right / to the right / down and to the right / down the map / down and to the left / to the left / up and to the left |
 | hunt.miss2 | More sand. The map looks smug. |
 | hunt.dugHere | You already dug here. Try another spot. (HUNT-4.8: no shovel used) |
 | hunt.resynced | Lost your footing. Back on the last firm sand. (HUNT-3.5: the server refused a step) |

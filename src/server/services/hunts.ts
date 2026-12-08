@@ -23,6 +23,7 @@ import { chartX } from '../../shared/chart.ts';
 import { revealRadius, utcDay } from '../../shared/day.ts';
 import {
   digFinds,
+  leanTo,
   euclid,
   isAdjacent4,
   revealAround,
@@ -509,7 +510,13 @@ export const dig = async (
   );
   const found = digFinds(at, chart.chest);
   if (!found && shovelsLeft > 0)
-    return { found: false, shovelsLeft, done: false };
+    return {
+      found: false,
+      shovelsLeft,
+      done: false,
+      // The last shovel gets a direction, never a distance or a position (HUNT-4.10, HUNT-4.3).
+      ...(shovelsLeft === 1 ? { lean: leanTo(at, chart.chest) } : {}),
+    };
   return {
     found,
     shovelsLeft,

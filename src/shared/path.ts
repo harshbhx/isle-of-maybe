@@ -130,6 +130,18 @@ export const revealAround = (t: Tile, r: number): number[] => {
 };
 
 /** A dig at `dig` finds a chest at `chest` when Chebyshev distance ≤ 1 (ENG-3.4). */
+/** One of 8 map directions; up is up the map, which the camera keeps up the screen. */
+export type Lean = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw';
+const LEANS: readonly Lean[] = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
+
+/** The direction from a missed hole to the chest, for the last shovel's hint (HUNT-4.10). */
+export const leanTo = (from: Tile, to: Tile): Lean => {
+  const sector = Math.round(
+    Math.atan2(to.y - from.y, to.x - from.x) / (Math.PI / 4)
+  );
+  return LEANS[((sector % 8) + 8) % 8] ?? 'n';
+};
+
 export const digFinds = (dig: Tile, chest: Tile): boolean =>
   chebyshev(dig, chest) <= 1;
 
