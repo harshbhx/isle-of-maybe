@@ -29,3 +29,4 @@
 - [x] T148 (#352) Render edit plan v2 as a rough cut — SHIP-6.3
 - [x] T149 (#354) README in plain Markdown with absolute links, so the app page renders it — SHIP-1.1
 - [x] T150 (#356) A long launch cut (1:30 to 2:00), the proof chapter from a restyled getdesign template, the proof poster and the thumbnail — SHIP-6.4, SHIP-6.5
+- [ ] T151 (#359) README architecture diagram, explainer GIFs and real-game screenshots — SHIP-1.5
