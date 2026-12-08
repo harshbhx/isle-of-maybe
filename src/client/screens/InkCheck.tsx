@@ -51,6 +51,10 @@ export const InkCheck = ({
   );
   const grade = result.ink.grade;
   const d = Math.round(result.ink.xError);
+  const errs = result.ink.stampErrors;
+  const stampMiss = Math.round(
+    errs.length === 0 ? 0 : errs.reduce((a, b) => a + b, 0) / errs.length
+  );
   return (
     <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 p-3">
       <SrTitle>{copy.chart.title}</SrTitle>
@@ -83,7 +87,12 @@ export const InkCheck = ({
       {graded && (
         <Card className="anim-rise flex flex-col gap-3">
           <p>
-            {grade === 'sharp' ? copy.ink.lineSharp : fmt(copy.ink.line, { d })}
+            {grade === 'sharp'
+              ? copy.ink.lineSharp
+              : d <= 1
+                ? // The X was right; the stamps cost the grade, so say that (CHART-3.6).
+                  fmt(copy.ink.lineX, { s: stampMiss })
+                : fmt(copy.ink.line, { d })}
           </p>
           <Button
             kind="gold"

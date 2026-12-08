@@ -9,7 +9,8 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | splash.day | Day {n} · {island} |
 | splash.pitch | Follow a stranger's map to buried gold. Then bury yours. |
 | splash.how | Follow a stranger's map / Dig for their chest / Bury yours, chart it |
-| splash.counts | {buried} chests buried · {found} found |
+| splash.counts | {buried} chests buried · {found} finds (one chest can be found by many sailors, so finds can pass buried) |
+| splash.countsNone | {buried} chests buried · no finds yet (before the day's first find, DAY-3.8) |
 | splash.yourChart | Your chart from Day {n}: {finds} found |
 | splash.first | Be the first to bury a chest today. |
 | splash.cta | Set sail |
@@ -115,6 +116,7 @@ Voice: short, salty, kind. Tease the map, never the player. Every string lives i
 | ink.cursed | Cursed |
 | ink.line | Your X is {d} paces off. Tomorrow you'll see how real sailors did. |
 | ink.lineSharp | Right on the money. Tomorrow you'll see how real sailors did. |
+| ink.lineX | Your X is spot on. Your landmarks wandered about {s} paces. Tomorrow you'll see how real sailors did. (not Sharp but the X within 1 pace, CHART-3.6) |
 
 ## Result
 | Key | Text |

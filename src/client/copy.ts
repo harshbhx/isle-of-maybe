@@ -21,7 +21,9 @@ export const copy = {
       'Bury yours, chart it',
     ],
     day: 'Day {n} · {island}',
-    counts: '{buried} {buried:chest|chests} buried · {found} found',
+    counts:
+      '{buried} {buried:chest|chests} buried · {found} {found:find|finds}',
+    countsNone: '{buried} {buried:chest|chests} buried · no finds yet',
     yourChart: 'Your chart from Day {n}: {finds} found',
     first: 'Be the first to bury a chest today.',
     cta: 'Set sail',
@@ -198,6 +200,8 @@ export const copy = {
     cursed: 'Cursed',
     line: 'Your X is {d} {d:pace|paces} off. Tomorrow you’ll see how real sailors did.',
     lineSharp: 'Right on the money. Tomorrow you’ll see how real sailors did.',
+    lineX:
+      'Your X is spot on. Your landmarks wandered about {s} {s:pace|paces}. Tomorrow you’ll see how real sailors did.',
     continue: 'Continue',
   } satisfies Record<Grade, string> & Record<string, string>,
   result: {

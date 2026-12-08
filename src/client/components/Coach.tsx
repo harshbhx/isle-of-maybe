@@ -33,7 +33,7 @@ export const Coach = ({
       <button
         type="button"
         onClick={onSkip}
-        className="ml-auto min-h-8 px-1 normal-case tracking-normal text-ink-soft underline"
+        className="ml-auto min-h-8 px-1 normal-case tracking-normal text-ink-soft underline relative before:absolute before:-inset-2 before:content-['']"
       >
         {copy.coach.skip}
       </button>

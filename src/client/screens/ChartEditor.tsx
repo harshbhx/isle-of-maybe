@@ -258,7 +258,7 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
             <button
               type="button"
               onClick={coachHint.done}
-              className="min-h-8 text-ink-soft underline"
+              className="min-h-8 text-ink-soft underline relative before:absolute before:-inset-2 before:content-['']"
             >
               {copy.chart.coachDone}
             </button>

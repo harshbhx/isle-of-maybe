@@ -129,10 +129,13 @@ export const Result = () => {
           <span className="inline-flex items-center gap-1">
             <FlameIcon /> {fmt(copy.result.streak, { n: u.streak })}
           </span>
-          <span className="inline-flex items-center gap-1 tabular">
-            <CoinIcon />{' '}
-            {fmt(copy.result.total, { n: u.gold.toLocaleString() })}
-          </span>
+          {/* Hidden until there is gold to show (DAY-3.8). */}
+          {u.gold > 0 && (
+            <span className="inline-flex items-center gap-1 tabular">
+              <CoinIcon />{' '}
+              {fmt(copy.result.total, { n: u.gold.toLocaleString() })}
+            </span>
+          )}
         </p>
         {chest !== null && chest.attempts > 0 && (
           <p className="font-bold">
@@ -140,7 +143,10 @@ export const Result = () => {
           </p>
         )}
         <p className="tabular text-sm text-ink-soft" aria-live="polite">
-          {fmt(copy.splash.counts, counts)}
+          {fmt(
+            counts.found > 0 ? copy.splash.counts : copy.splash.countsNone,
+            counts
+          )}
         </p>
         <CrewGoal found={counts.found} target={init.goal} />
         <Teaser seed={init.tomorrow.seed} modifier={init.tomorrow.modifier} />
