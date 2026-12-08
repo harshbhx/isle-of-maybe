@@ -7,7 +7,7 @@ Scope: burying your chest and drawing a chart from memory. Source: PRD §5.5–5
 - **CHART-1.2** THE client SHALL show only the tiles in the player's seen-tiles mask for today; all others stay fogged.
 - **CHART-1.3** WHEN the player moves the chest preview, THE client SHALL show the live depth class and multiplier (ENG-4.1).
 - **CHART-1.4** WHEN the player confirms, THE server SHALL accept the tile only if it is in the seen mask, walkable, not the dock and not a landmark; and only once per player per UTC day.
-- **CHART-1.5** IF the post is not today's island, THEN THE server SHALL refuse burying with a reason and THE client SHALL link to today's post.
+- **CHART-1.5** IF the post is not today's island, THEN THE server SHALL refuse burying with a reason and THE client SHALL link to today's post: after a hunt on an older post, the reveal's next step SHALL be "Bury yours on today's island", which opens today's post, never a bury the server would refuse; IF a bury is still refused as not today, THE client SHALL say so instead of moving on silently. (Issue #343.)
 - **CHART-1.6** WHILE a player is logged out, THE client SHALL show the log-in prompt at the bury step and nothing else gated.
 - **CHART-1.7** IF the player hasn't finished a hunt today, THEN THE server SHALL refuse burying (the client gate in CHART-1.1 isn't enough on its own).
 
@@ -27,6 +27,7 @@ Scope: burying your chest and drawing a chart from memory. Source: PRD §5.5–5
 - **CHART-3.6** WHEN the Ink check grade is not Sharp but the X is within 1 pace of the chest, THE client SHALL say the X is spot on and how far the landmark stamps wandered on average, instead of "Your X is 0 paces off". (Issue #340.)
 - **CHART-3.4** THE client SHALL overlay the chart on the true island for 3 seconds, then show the grade and the line from `06-COPY.md` (`ink.*`).
 - **CHART-3.5** WHEN a player who buried a chest today but hasn't submitted its chart opens the game on today's post, THE client SHALL open the chart editor for that chest, so it never stays buried with no chart to follow. An unfinished hunt (HUNT-2.4, HUNT-2.5) still opens first, and a share link's chart (HUNT-1.4) is still offered first.
+- **CHART-3.7** WHEN a player buried a chest on a day's island and that UTC day ended before they sent its chart, THE server SHALL still accept that chart during the next UTC day, and THE client SHALL offer to finish it from that post. Burying itself stays today-only. (Issue #343.)
 
 ## CHART-4 Data hygiene
 - **CHART-4.1** THE server SHALL store charts with a 30-day expiry and never return chest coordinates for a chart except to its author or in a hunt reveal.
