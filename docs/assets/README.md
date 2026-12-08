@@ -55,3 +55,7 @@ Harsh: upload the icon, featuring and tile images in the app's catalog settings 
 - `readme/walk.gif`, `readme/find.gif`, `readme/chart.gif`: the README's three square loops, made by `tools/assets/readme/loops.sh`.
 
 The footage comes from the film harness in `tools/assets/film` (captured frame-exact from the current build).
+
+## README visuals (SHIP-1.5)
+
+Made by scripts so they can be redrawn: `python3 tools/assets/architecture.py` draws `readme/architecture.png` from the real code layout, and `python3 tools/assets/screens.py` builds `readme/reddit-screens.jpg` from six stills in `brand/video/kit/stills` (filmed on Reddit's mobile website in a private test community; the image says so). `readme/tide.gif`, `ghosts.gif` and `ink.gif` are cut with ffmpeg palettegen from kit clips `g03`, `g05` and `p11` (each under 2 MB; the ghost names are made-up test names). No Reddit logos, no Snoo, no real usernames.
