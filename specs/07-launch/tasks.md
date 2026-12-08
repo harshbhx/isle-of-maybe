@@ -16,6 +16,7 @@
 - [ ] T76 Developer satisfaction survey — SHIP-6.2
 - [x] T135 Video kit for the launch video: footage, stills, sounds, cards, captions, rough cut, brief — SHIP-6.3 (#329)
 - [x] T141 (#336) Pre-freeze tidy: README test counts, a lighter empty crew-goal bar on the splash, privacy retention sentences match the table — DAY-3.6
+- [x] T143 (#342) Video kit v2: a find captured from the game, Days 1 to 4 on Reddit, edit plan v2 — SHIP-6.3
 - [ ] T77 Daily checks through judging — SHIP-1.4
 - [x] T84 Devpost gallery from a real playthrough and the subreddit kit — SHIP-1.3, SHIP-5.2
 - [x] T87 New-identity banners, Devpost GIFs and gallery, judge re-score and hand-off (laptop prompt, Chrome runbook) — SHIP-1.3, SHIP-4.2, SHIP-5.1, SHIP-5.2
