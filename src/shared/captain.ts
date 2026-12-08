@@ -94,6 +94,20 @@ const jitter = (rng: Rng, t: Tile, min: number, max: number): Tile => {
   return { x: clamp(t.x + min), y: clamp(t.y) };
 };
 
+/** The captain's X: exactly 1 tile off, on land and off any landmark, so digging on it finds the
+ * chest (ENG-6.1). It is never on the chest itself. */
+const xNear = (island: Island, rng: Rng, chest: Tile): Tile => {
+  for (let i = 0; i < 24; i++) {
+    const x = chest.x + int(rng, -1, 1);
+    const y = chest.y + int(rng, -1, 1);
+    if ((x === chest.x && y === chest.y) || !inBounds(x, y)) continue;
+    if (!walkable(island.terrain, x, y)) continue;
+    if (island.landmarks.some((l) => l.at.x === x && l.at.y === y)) continue;
+    return { x, y };
+  }
+  return jitter(rng, chest, 1, 1);
+};
+
 /** An honest-ish chart to a chest, drawn the way a hurried captain would (ENG-6.1). */
 export const captainChart = (
   island: Island,
@@ -109,8 +123,8 @@ export const captainChart = (
     return { k: 'stamp', t: l.type, x: j.x, y: j.y };
   });
 
-  // The captain's X is 1–2 tiles off, and his path leads to the X, never onto the chest (ENG-6.3).
-  const x = jitter(rng, chest, 1, 2);
+  // The captain's X is 1 tile off, and his path leads to the X, never onto the chest (ENG-6.3).
+  const x = xNear(island, rng, chest);
   const route = aStar(island.terrain, island.dock, chest) ?? [
     island.dock,
     chest,

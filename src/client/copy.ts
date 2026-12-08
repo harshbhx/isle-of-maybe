@@ -2,6 +2,7 @@
 // `{name}` placeholders and `{n:one|many}` word choices are filled with fmt().
 import { fillTemplate } from '../shared/template.ts';
 import type { Grade } from '../shared/chart.ts';
+import type { Lean } from '../shared/path.ts';
 import type { Biome } from '../shared/biome.ts';
 import type { Modifier } from '../shared/day.ts';
 import { NOTES } from '../shared/notes.ts';
@@ -104,6 +105,17 @@ export const copy = {
     steps: '{n} {n:step|steps}',
     miss1: 'Just sand.',
     miss2: 'More sand. The map looks smug.',
+    lean: 'Damp sand. The chest lies {way}.',
+    way: {
+      n: 'up the map',
+      ne: 'up and to the right',
+      e: 'to the right',
+      se: 'down and to the right',
+      s: 'down the map',
+      sw: 'down and to the left',
+      w: 'to the left',
+      nw: 'up and to the left',
+    } satisfies Record<Lean, string>,
     chartOpen: 'Chart',
     chartClose: 'Hide chart',
     report: 'Report chart',

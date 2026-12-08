@@ -3,6 +3,7 @@ import type { Modifier } from './day.ts';
 import type { Grade, InkCheck } from './chart.ts';
 import type { NoteId } from './notes.ts';
 import type { Tier, TierProgress } from './scoring.ts';
+import type { Lean } from './path.ts';
 import type { ChartPiece, Depth, Tile } from './types.ts';
 
 export type ApiErrorBody = { error: string; message: string };
@@ -155,6 +156,8 @@ export type DigResponse = {
   found: boolean;
   shovelsLeft: number;
   done: boolean;
+  /** Only after a miss that leaves one shovel: which way the chest lies, never how far (HUNT-4.10). */
+  lean?: Lean;
   reveal?: Reveal;
 };
 export type GiveUpRequest = { huntId: string };

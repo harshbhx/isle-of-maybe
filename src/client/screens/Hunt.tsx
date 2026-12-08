@@ -487,7 +487,13 @@ export const Hunt = ({ start, chart }: Props) => {
       journeys.dug(3 - res.shovelsLeft);
       if (res.done && res.reveal !== undefined)
         return void end(res.reveal, nextHoles);
-      const line = holes.length === 0 ? copy.hunt.miss1 : copy.hunt.miss2;
+      // The last shovel's hint says which way the chest lies (HUNT-4.10).
+      const line =
+        res.lean !== undefined
+          ? fmt(copy.hunt.lean, { way: copy.hunt.way[res.lean] })
+          : holes.length === 0
+            ? copy.hunt.miss1
+            : copy.hunt.miss2;
       toast(line);
       app.announce(`${line} ${fmt(copy.hunt.shovels, { n: res.shovelsLeft })}`);
       digging.current = false;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { aStar, revealAround, walkable } from '../../shared/path.ts';
+import { aStar, leanTo, revealAround, walkable } from '../../shared/path.ts';
 import { HUNT_SECONDS, coastDistance } from '../../shared/tide.ts';
 import { idx, type Tile } from '../../shared/types.ts';
 import { rateLimit } from '../routes/http-limits.ts';
@@ -204,6 +204,44 @@ test('HUNT-4.2 three misses end the hunt with a reveal of the chart error', asyn
   assert.equal(last.reveal?.distance, 1);
   assert.equal(last.reveal?.gold, 0);
   await assert.rejects(dig(kv, alice, 'h', island.dock, NOW), ApiError);
+});
+
+test('HUNT-4.10 the miss that leaves one shovel says which way the chest lies, and nothing else does', async () => {
+  const { kv, chest } = await setup();
+  const { island } = await requireDay(kv, DAY);
+  await startHunt(kv, alice, DAY, 'bobs', 'h');
+  const first = await dig(kv, alice, 'h', island.dock, NOW);
+  assert.equal(first.shovelsLeft, 2);
+  assert.equal(first.lean, undefined);
+  let index = 0;
+  const results: Awaited<ReturnType<typeof dig>>[] = [];
+  const spots: Tile[] = [];
+  for (const { spot, path } of await twoMissSpots(kv, chest)) {
+    index = (await applySteps(kv, alice, 'h', index, path)).index;
+    results.push(await dig(kv, alice, 'h', spot, NOW));
+    spots.push(spot);
+  }
+  const [second, third] = results;
+  assert.ok(
+    second !== undefined && third !== undefined && spots[0] !== undefined
+  );
+  assert.equal(second.shovelsLeft, 1);
+  assert.equal(second.done, false);
+  assert.equal(second.lean, leanTo(spots[0], chest));
+  assert.equal(third.done, true);
+  assert.equal(third.lean, undefined);
+});
+
+test('HUNT-4.10 leanTo names the 8 map directions, up being up the map', () => {
+  const o = { x: 10, y: 10 };
+  assert.equal(leanTo(o, { x: 10, y: 4 }), 'n');
+  assert.equal(leanTo(o, { x: 15, y: 5 }), 'ne');
+  assert.equal(leanTo(o, { x: 16, y: 11 }), 'e');
+  assert.equal(leanTo(o, { x: 14, y: 14 }), 'se');
+  assert.equal(leanTo(o, { x: 10, y: 17 }), 's');
+  assert.equal(leanTo(o, { x: 6, y: 14 }), 'sw');
+  assert.equal(leanTo(o, { x: 3, y: 10 }), 'w');
+  assert.equal(leanTo(o, { x: 5, y: 5 }), 'nw');
 });
 
 test('HUNT-4.8 digging the same hole twice is refused and keeps the shovel', async () => {

@@ -19,7 +19,7 @@ test('ENG-6.2 three captain chests on walkable tiles, one per depth where possib
   }
 });
 
-test('ENG-6.1 captain charts are valid, 3–5 stamps, X within 1–2 tiles, deterministic', () => {
+test('ENG-6.1 captain charts are valid, 3–5 stamps, X exactly 1 tile off on land, deterministic', () => {
   for (let i = 0; i < 100; i++) {
     const isl = generateIsland(`cc${i}`, i % 2 === 0 ? 'clear' : 'twins');
     for (const c of captainChests(isl, rngFor(`cc${i}`))) {
@@ -29,8 +29,16 @@ test('ENG-6.1 captain charts are valid, 3–5 stamps, X within 1–2 tiles, dete
       assert.ok(stamps >= 3 && stamps <= 5);
       const x = chartX(pieces);
       assert.ok(x !== null);
-      const d = chebyshev(x, c.at);
-      assert.ok(d >= 1 && d <= 2, `X ${d} tiles off`);
+      assert.equal(
+        chebyshev(x, c.at),
+        1,
+        'X 1 tile off, so digging on it finds the chest'
+      );
+      assert.ok(walkable(isl.terrain, x.x, x.y), 'X on land');
+      assert.ok(
+        !isl.landmarks.some((l) => l.at.x === x.x && l.at.y === x.y),
+        'X off landmarks'
+      );
       assert.deepEqual(pieces, captainChart(isl, c.at, rngFor(`chart${i}`)));
     }
   }
