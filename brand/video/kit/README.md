@@ -113,7 +113,7 @@ For YouTube and the app page, where the one-minute walkthrough on the Devpost fo
 
 The proof chapter is a getdesign.md video template ("SaaS Tech Stack Launch", `website-kit-85`) restyled from `docs/03-DESIGN.md`: the game's colours and Fraunces, our own glyphs in place of logos, and our own words in the template's slots. Only the rendered film is in the repo (the template's source and score are licensed for the maker's own use, so they stay out). Its numbers were checked against the repo on 8 December: 58 attacks (`tools/qa/attack_api.py`), 272 requirements (`specs/`), 263 tests (`npm run test:unit`). To change them, edit the template's CONTENT block and render it again at 1080p (`npm run render`), then replace `chapters/c01-proof.mp4`.
 
-The cut stays under the same honesty rules: Reddit footage keeps its label, game captures say "Captured from the game", the ghost names in `g05` are made-up test names, and the music is only the kit's own. `thumbnail-1280x720.png` (made by `python3 tools/assets/proof.py` from a frame of `g02`) is the YouTube thumbnail.
+The cut stays under the same honesty rules: Reddit footage keeps its label, game captures say "Captured from the game", the ghost names in `g05` are made-up test names, and the music is only the kit's own. `thumbnail-1280x720.png` (made by `python3 tools/assets/thumbnails.py` from a frame of `g02`) is the YouTube thumbnail; the same script writes the 3:2 Devpost project thumbnail, `docs/assets/devpost/thumbnail-1500x1000.png`.
 
 ## YouTube text (paste as is)
 
