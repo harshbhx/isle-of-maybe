@@ -26,3 +26,4 @@
 - [x] T112 Atlas page, live today card and machine-readable site — SHIP-9.6 – SHIP-9.8
 - [x] T113 Showcase islands in 3D and on a map, repo metadata — SHIP-10.1, SHIP-10.2
 - [x] T147 (#348) Devpost story v2: a two-line hook, the find second, daily variety in one place, trivia cut — SHIP-1.2
+- [x] T148 (#352) Render edit plan v2 as a rough cut — SHIP-6.3

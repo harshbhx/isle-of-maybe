@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:01,100
+X marks the spot.
+
+2
+00:00:01,100 --> 00:00:02,300
+Maybe.
+
+3
+00:00:03,500 --> 00:00:08,700
+A new island lands every day. Same one for everyone.
+
+4
+00:00:08,700 --> 00:00:11,515
+Pick a map to follow.
+
+5
+00:00:11,515 --> 00:00:15,130
+150 seconds before the tide.
+
+6
+00:00:15,130 --> 00:00:18,297
+Three shovels.
+
+7
+00:00:18,297 --> 00:00:22,097
+So close. Rate it: true or cursed.
+
+8
+00:00:22,097 --> 00:00:28,712
+Find it, and it bursts out in gold.
+
+9
+00:00:28,712 --> 00:00:31,720
+Now bury yours. Deep pays ×3.
+
+10
+00:00:31,720 --> 00:00:36,510
+Draw the way from memory.
+
+11
+00:00:36,510 --> 00:00:39,310
+Graded on the spot.
+
+12
+00:00:39,310 --> 00:00:42,910
+Tomorrow: did strangers find yours?
+
+13
+00:00:42,910 --> 00:00:45,510
+Share it in the day’s thread.

@@ -8,7 +8,7 @@ Everything needed to cut the launch video without signing in to Reddit: real Red
 2. Make it better. Keep the beats, the order and the honesty rules. Change the timing, the zooms and the music as you like.
 3. Export to the specs below, upload with the `.srt` captions, and keep the files you exported.
 
-For the tighter 51-second cut that opens on the hook, shows Days 1 to 4 and puts a find in the middle, follow [Edit plan v2](#edit-plan-v2-51-s-916) instead. The rough cuts still follow the first story.
+For the tighter cut that opens on the hook, shows Days 1 to 4 and puts a find in the middle, follow [Edit plan v2](#edit-plan-v2-51-s-916) instead. **Start from its rendered rough cut:** `rough-cut/isle-of-maybe-rough-9x16-v2.webm`, with its `.wav` and `.srt` (49.3 s). The other rough cuts follow the first story.
 
 Mux a rough cut with any full ffmpeg:
 
@@ -53,7 +53,14 @@ Optional voice-over, one line per beat if you want a voice (about 120 words a mi
 
 ## Edit plan v2 (51 s, 9:16)
 
-Hook first, then proof that a new island lands every day (Days 1 to 4 in the real feed), then one hunt with the find in the middle. In and out points are in each clip's own clock; the caption ids are in `shots.json` (`captions`). `rough_cut.py` doesn't render this plan yet: the cut lists in `shots.json` are still the first story.
+Rendered as `rough-cut/isle-of-maybe-rough-9x16-v2.*` by `python3 tools/video/rough_cut.py 9x16-v2`, from the `9x16-v2` cut list in `shots.json` (49.3 s with cross-fades). Two differences from the list below:
+
+- Shot 1 is the real moment the X is stamped (`p10` 9.9 to 11.0 s, with the quill sound), not a push-in on the still.
+- The find (`g01`) plays at ×1.3, with its dig and coin sounds, under the "Captured from the game" label.
+
+Polish it from there.
+
+Hook first, then proof that a new island lands every day (Days 1 to 4 in the real feed), then one hunt with the find in the middle. In and out points are in each clip's own clock; the caption ids are in `shots.json` (`captions`). The `9x16-v2` cut list in `shots.json` renders it.
 
 **Reddit** below means the usual label, "Filmed on Reddit’s mobile website · private test community" (r/isle_of_maybe_dev). **Game** means "Captured from the game".
 
