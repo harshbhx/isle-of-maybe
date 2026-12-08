@@ -19,7 +19,8 @@ Paste-ready text for the Devpost project page (project 1323868). It is written a
 | 7     | `06-tomorrow.gif` | Entry VI: tomorrow's Dispatch says how many sailors your map led to gold.                                                                          |
 | 8     | `07-living.gif`   | Entry VII: other redditors hunt beside you as lantern-lit ghosts.                                                                                  |
 | 9     | `08-desktop.png`  | On a desktop the game becomes a chart room: the day's island framed beside your paper, over an engraved sea chart (preview build, sample sailors). |
-| 10    | `09-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                                                                      |
+| 10    | `10-proof.png`    | We tried to break it: 58 attacks on the server, 13 red-team passes, 263 tests, 272 requirements.                                                   |
+| 11    | `09-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                                                                      |
 
 **Tagline (200 characters max):** A new 3D island every day. Follow a map a stranger drew from memory to their buried chest, then bury yours and chart it. Tomorrow, see how many sailors your map led to gold.
 

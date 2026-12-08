@@ -74,6 +74,8 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 
 ### How it was tested
 
+![Four cards: 58 attacks on our own server, 13 red-team passes with 72 findings, 263 tests all passing, 272 requirements](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/proof.png)
+
 | Check                                                                                                                            | Result                                                                                      |
 | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Unit tests, each named by its requirement ID                                                                                     | 263 passing                                                                                 |
@@ -84,7 +86,7 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 | [`tools/qa/splash_contrast.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/qa/splash_contrast.py)                 | Every line of the feed splash at 4.5:1 or better over the island art                        |
 | [Judge red team](https://github.com/harshbhx/isle-of-maybe/blob/main/docs/17-JUDGE-REDTEAM.md)                                   | 13 passes, 72 findings, fixed with a spec, a test and a pull request (one kept on purpose)  |
 
-Everything is spec-driven: 272 numbered requirements in [`specs/`](https://github.com/harshbhx/isle-of-maybe/blob/main/specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
+Everything is spec-driven: 274 numbered requirements in [`specs/`](https://github.com/harshbhx/isle-of-maybe/blob/main/specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
 
 ## For moderators
 

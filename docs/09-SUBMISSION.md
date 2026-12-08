@@ -77,7 +77,7 @@ Before submitting, check that it still says what the game does today: the free-m
 
 1. Make sure today's island post exists and has activity (charts, finds) from testers: at least 5 player charts every day from 7 to 16 Dec, so Pick shows Trusted and Fresh charts, not only the Old Captain (`docs/17-JUDGE-REDTEAM.md` J6). Link judges to **today's** post.
 2. Set up r/IsleOfMaybe from `docs/18-SUBREDDIT-KIT.md` §3: description, banner and icon, rules, flair, welcome message and the pinned "How to play" post.
-3. Upload the Devpost images in the order in [`docs/devpost/STORY.md`](devpost/STORY.md) (00 to 09, with its captions). The older gallery list in `docs/18-SUBREDDIT-KIT.md` §4 is retired.
+3. Upload the Devpost images in the order in [`docs/devpost/STORY.md`](devpost/STORY.md) (00 to 10, with its captions). The older gallery list in `docs/18-SUBREDDIT-KIT.md` §4 is retired.
 4. Check member count < 200.
 
 ## 5. Optional video (≤ 60 s, phone screen recording)
@@ -94,6 +94,8 @@ Before submitting, check that it still says what the game does today: the free-m
 | 55–60 s | Title card                                                                                 | "Isle of Maybe. Bury it. Chart it. Trust a stranger's map." |
 
 Record on a phone (the intended device). Lowest resolution for drafts, full quality for the final.
+
+The kit also holds a long cut (about 1:50, SHIP-6.4) for YouTube and the app page: `python3 tools/video/rough_cut.py 16x9-long`. Upload the 49 s cut where the form asks for a one-minute walkthrough, and put the long cut's YouTube link in the story.
 
 Rules for the video: under one minute (judges may stop at 60 s), showing the game running on the device it was built for (the Reddit app on a phone), public on YouTube or Vimeo. Record in r/IsleOfMaybe on 7–8 Dec with tester charts on the island, so Pick shows real players' maps. Skip the miss shot if time is tight; the find and the Dispatch matter more.
 

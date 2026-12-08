@@ -10,3 +10,7 @@ package-lock.json
 
 # Wrangler local dev state
 .wrangler/
+
+# Video renders made by tools/video/rough_cut.py (the .webm, .wav and .srt rough cuts are kept)
+brand/video/kit/rough-cut/*.mp4
+brand/video/kit/rough-cut/*-final.wav

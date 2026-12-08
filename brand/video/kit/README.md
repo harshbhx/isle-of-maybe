@@ -102,6 +102,29 @@ Description:
 >
 > Filmed on Reddit's mobile website; shots marked "Captured from the game" come from the game build. Music and sounds made for this video, in code. An independent game, not made or endorsed by Reddit.
 
+## Long cut (about 1:50, 16:9)
+
+For YouTube and the app page, where the one-minute walkthrough on the Devpost form is not the limit (SHIP-6.4). Render it with `python3 tools/video/rough_cut.py 16x9-long`; the cut list is `16x9-long` in `shots.json`, with `isle-of-maybe-rough-16x9-long.webm`, `.wav`, `.srt` and `.mp4` written next to the other rough cuts.
+
+| Chapter | Shots | Caption |
+|---|---|---|
+| Hook | `p10` the X, `p08` "Maybe." | X marks the spot. Maybe. |
+| A new island a day | `d01` desktop feed, `f01` Days 1 to 4 | A new island lands on Reddit every day. |
+| Pick | `d02` desktop modal, `p02` the carousel | Pick a stranger’s map. |
+| The hunt | `p04` walk, `g03` the tide, `p05` and `p06` the digs, `g05` ghosts, `p08` the reveal | Follow it before the tide comes in. |
+| The find | `g02` the chest bursts out in gold, with the dig and coin sounds | Find it, and it bursts out in gold. |
+| Your turn | `p09` bury, `p10` chart, `p11` Ink check, `p12` result, `p13` share, `g04` tomorrow's island | Now bury yours. |
+| Proof | `chapters/c01-proof.mp4` | 58 attacks, 272 requirements, 263 tests |
+| End | the end card | Play today’s island |
+
+The proof chapter is a getdesign.md video template ("SaaS Tech Stack Launch", `website-kit-85`) restyled from `docs/03-DESIGN.md`: the game's colours and Fraunces, our own glyphs in place of logos, and our own words in the template's slots. Only the rendered film is in the repo (the template's source and score are licensed for the maker's own use, so they stay out). Its numbers were checked against the repo on 8 December: 58 attacks (`tools/qa/attack_api.py`), 272 requirements (`specs/`), 263 tests (`npm run test:unit`). To change them, edit the template's CONTENT block and render it again at 1080p (`npm run render`), then replace `chapters/c01-proof.mp4`.
+
+The cut stays under the same honesty rules: Reddit footage keeps its label, game captures say "Captured from the game", the ghost names in `g05` are made-up test names, and the music is only the kit's own. `thumbnail-1280x720.png` (made by `python3 tools/assets/proof.py` from a frame of `g02`) is the YouTube thumbnail.
+
+YouTube title:
+
+> Isle of Maybe: a daily treasure hunt on Reddit. X marks the spot. Maybe.
+
 ## Specs
 
 | | Main | Alternate |
