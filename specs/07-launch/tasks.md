@@ -27,3 +27,4 @@
 - [x] T113 Showcase islands in 3D and on a map, repo metadata — SHIP-10.1, SHIP-10.2
 - [x] T147 (#348) Devpost story v2: a two-line hook, the find second, daily variety in one place, trivia cut — SHIP-1.2
 - [x] T148 (#352) Render edit plan v2 as a rough cut — SHIP-6.3
+- [x] T149 (#354) README in plain Markdown with absolute links, so the app page renders it — SHIP-1.1

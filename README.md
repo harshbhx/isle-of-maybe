@@ -1,44 +1,29 @@
-<p align="center">
-  <img src="docs/assets/readme/hero.jpg" width="100%" alt="Isle of Maybe: a parchment chart drawn from memory lies over the real 3D island, with a dashed arrow from the chart's X to the sand and the words 'X marks the spot. Maybe.'">
-</p>
+![Isle of Maybe: a parchment chart drawn from memory lies over the real 3D island, with a dashed arrow from the chart's X to the sand and the words 'X marks the spot. Maybe.'](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/hero.jpg)
 
-<p align="center">
-  <a href="https://www.reddit.com/r/IsleOfMaybe/"><b>Play today's island</b></a> ·
-  <a href="https://isle-of-maybe.dualmindlab.tech">Website</a> ·
-  <a href="#how-a-day-goes">How it plays</a> ·
-  <a href="#the-server-decides">How it's built</a> ·
-  <a href="brand/README.md">Press kit</a>
-</p>
+**[Play today's island](https://www.reddit.com/r/IsleOfMaybe/)** · [Website](https://isle-of-maybe.dualmindlab.tech) · [How it plays](#how-a-day-goes) · [How it's built](#the-server-decides) · [Press kit](https://github.com/harshbhx/isle-of-maybe/blob/main/brand/README.md)
 
-<p align="center">
-  <a href="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml"><img src="https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/license-BSD--3--Clause-0A6468?labelColor=2B1D12" alt="Licence: BSD-3-Clause">
-  <img src="https://img.shields.io/badge/Devvit%20Web-0.15-FF4500?labelColor=2B1D12" alt="Devvit Web 0.15">
-</p>
+[![CI status](https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml/badge.svg)](https://github.com/harshbhx/isle-of-maybe/actions/workflows/ci.yaml) ![Licence: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-0A6468?labelColor=2B1D12) ![Devvit Web 0.15](https://img.shields.io/badge/Devvit%20Web-0.15-FF4500?labelColor=2B1D12)
 
 A treasure map is only as good as the memory of whoever drew it. **Isle of Maybe** is a daily game built on that gap. Every day, every player gets the same new 3D island. You follow a map a stranger drew from memory, walk the real island before the tide comes in, and dig for their chest. Then you bury your own chest and draw the way to it. Tomorrow, you find out how many sailors your map led to gold.
 
 It runs inside a Reddit post, and it was made for Reddit's Game of the Day Hackathon 2026.
 
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="docs/assets/readme/walk.gif" width="100%" alt="The explorer runs through grass and rocks while the mist lifts around them"><br><b>Walk the real island</b><br>The mist lifts where you go</td>
-    <td align="center" width="33%"><img src="docs/assets/readme/find.gif" width="100%" alt="A chest bursts out of the sand in a shaft of light and coins rain down"><br><b>Dig where the X means</b><br>Three shovels, one chest</td>
-    <td align="center" width="33%"><img src="docs/assets/readme/chart.gif" width="100%" alt="Landmark stamps, a dotted path from the dock and a red X are drawn on a parchment chart"><br><b>Draw yours from memory</b><br>Stamps, a path and one X</td>
-  </tr>
-</table>
+| Walk the real island                                                                                                                                                     | Dig where the X means                                                                                                                                                | Draw yours from memory                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The explorer runs through grass and rocks while the mist lifts around them](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/walk.gif) | ![A chest bursts out of the sand in a shaft of light and coins rain down](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/find.gif) | ![Landmark stamps, a dotted path from the dock and a red X are drawn on a parchment chart](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/chart.gif) |
+| The mist lifts where you go                                                                                                                                              | Three shovels, one chest                                                                                                                                             | Stamps, a path and one X                                                                                                                                                               |
 
 ## Today's island, live
 
-<p align="center"><a href="https://isle-of-maybe.dualmindlab.tech/atlas"><img src="https://isle-of-maybe.dualmindlab.tech/today.svg" width="100%" alt="Today's Isle of Maybe island: its coastline as an inked chart, with the day number and biome"></a></p>
+[![Today's Isle of Maybe island: its coastline as an inked chart, with the day number and biome](https://isle-of-maybe.dualmindlab.tech/today.svg)](https://isle-of-maybe.dualmindlab.tech/atlas)
 
 This card isn't a screenshot. The website's Worker draws it from the date with the game's own generator, so it changes by itself at 00:00 UTC. It shows the coastline only, never landmarks. Every island so far is in the [Atlas](https://isle-of-maybe.dualmindlab.tech/atlas), and the same facts are at [`/today.json`](https://isle-of-maybe.dualmindlab.tech/today.json).
 
-**Spin an island right here on GitHub.** The [`islands/`](islands/) folder holds six showcase islands, one per biome. Each is a 3D model you can rotate ([tropical](islands/tropical.stl), [volcanic](islands/volcanic.stl), [frost](islands/frost.stl)) and a map charted at Null Island ([autumn](islands/autumn.geojson), [coral](islands/coral.geojson), [mangrove](islands/mangrove.geojson)). Their seeds are never a real day's, so they can't help a hunt.
+**Spin an island right here on GitHub.** The [`islands/`](https://github.com/harshbhx/isle-of-maybe/tree/main/islands/) folder holds six showcase islands, one per biome. Each is a 3D model you can rotate ([tropical](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/tropical.stl), [volcanic](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/volcanic.stl), [frost](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/frost.stl)) and a map charted at Null Island ([autumn](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/autumn.geojson), [coral](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/coral.geojson), [mangrove](https://github.com/harshbhx/isle-of-maybe/blob/main/islands/mangrove.geojson)). Their seeds are never a real day's, so they can't help a hunt.
 
 ## How a day goes
 
-<p align="center"><img src="docs/assets/readme/day.png" width="100%" alt="A dotted treasure path through seven stops: a new island at 00:00 UTC, pick a map, hunt for 150 seconds with 3 shovels, the reveal, bury yours, chart it, and tomorrow's Dispatch"></p>
+![A dotted treasure path through seven stops: a new island at 00:00 UTC, pick a map, hunt for 150 seconds with 3 shovels, the reveal, bury yours, chart it, and tomorrow's Dispatch](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/day.png)
 
 1. **A new island.** At 00:00 UTC a post appears (the job re-checks hourly) with today's island: one seed, one of six biomes and a weekday twist, the same for everyone.
 2. **Pick a map.** Three charts: a **Trusted** one that other sailors rated well, a **Fresh** one nobody has tried, and the **Old Captain's**.
@@ -63,17 +48,17 @@ Most daily games are you against a puzzle. This one is you against a stranger's 
 | **The crew goal**      | When the community finds enough chests in a day, tomorrow becomes Lantern night.                                                        |
 | **The Hall of Charts** | The best maps of past days, kept.                                                                                                       |
 
-<p align="center"><img src="brand/biomes/isle-of-maybe-six-biomes.webp" width="100%" alt="The six biomes: tropical, volcanic, autumn, mangrove, frost and coral islands"></p>
+![The six biomes: tropical, volcanic, autumn, mangrove, frost and coral islands](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/brand/biomes/isle-of-maybe-six-biomes.webp)
 
 Every island is one of six biomes, and every weekday has its own weather: **Twins** on Tuesday (some landmarks have a double), **Low tide** on Wednesday (a bigger island), **Thick jungle** on Thursday, **Sea fog** on Friday and **Lantern night** on Saturday.
 
 ## The server decides
 
-<p align="center"><img src="docs/assets/readme/server.png" width="100%" alt="Three cards. Your phone: the explorer moves freely and every move becomes a four-way tile step. The wire: only steps and digs, never the chest. The server: it re-walks every step with its minimum time, checks the tide, and keeps the chest until the hunt ends."></p>
+![Three cards. Your phone: the explorer moves freely and every move becomes a four-way tile step. The wire: only steps and digs, never the chest. The server: it re-walks every step with its minimum time, checks the tide, and keeps the chest until the hunt ends.](https://raw.githubusercontent.com/harshbhx/isle-of-maybe/main/docs/assets/readme/server.png)
 
 A treasure game is only fun if nobody can read the answer off the network. So:
 
-- **One seed, two places.** The island comes from the day's seed through pure TypeScript in [`src/shared`](src/shared). The server and every phone build the same island, and a posted day is never regenerated.
+- **One seed, two places.** The island comes from the day's seed through pure TypeScript in [`src/shared`](https://github.com/harshbhx/isle-of-maybe/tree/main/src/shared). The server and every phone build the same island, and a posted day is never regenerated.
 - **Replayed, not trusted.** The client sends steps, in order, as four-way tiles. The server re-walks each one, enforces the time it takes (running, quicksand, thicket), and checks the tide at the earliest moment you could have been there.
 - **The chest stays home.** No response carries a chest's position or an author's id until your hunt ends. The attack battery in this repo scans every response for them.
 - **Nothing to type.** Charts are structured data (fixed stamps, a snapped path, one X), so they're safe to show strangers and the game can grade them. There's no free text or drawing anywhere. Even the share image is drawn on the server.
@@ -89,20 +74,19 @@ A treasure game is only fun if nobody can read the answer off the network. So:
 
 ### How it was tested
 
-| Check                                                                        | Result                                                                                      |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Unit tests, each named by its requirement ID                                 | 263 passing                                                                                 |
-| [`tools/preview/qa.py`](tools/preview/qa.py): the QA matrix in a browser     | 23 of 23 checks pass                                                                        |
-| [`tools/qa/attack_api.py`](tools/qa/attack_api.py): 58 attacks on the server | All refused: teleports, replays, races, parallel digs, oversized and malformed input, leaks |
-| [`tools/qa/walkthrough.py`](tools/qa/walkthrough.py): the whole loop         | Phone and desktop, no console errors                                                        |
-| [`tools/qa/a11y.py`](tools/qa/a11y.py): axe-core on every screen             | 0 violations; the whole loop plays by keyboard                                              |
-| [`tools/qa/splash_contrast.py`](tools/qa/splash_contrast.py)                 | Every line of the feed splash at 4.5:1 or better over the island art                        |
-| [Judge red team](docs/17-JUDGE-REDTEAM.md)                                   | 13 passes, 72 findings, fixed with a spec, a test and a pull request (one kept on purpose)  |
+| Check                                                                                                                            | Result                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Unit tests, each named by its requirement ID                                                                                     | 263 passing                                                                                 |
+| [`tools/preview/qa.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/preview/qa.py): the QA matrix in a browser     | 23 of 23 checks pass                                                                        |
+| [`tools/qa/attack_api.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/qa/attack_api.py): 58 attacks on the server | All refused: teleports, replays, races, parallel digs, oversized and malformed input, leaks |
+| [`tools/qa/walkthrough.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/qa/walkthrough.py): the whole loop         | Phone and desktop, no console errors                                                        |
+| [`tools/qa/a11y.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/qa/a11y.py): axe-core on every screen             | 0 violations; the whole loop plays by keyboard                                              |
+| [`tools/qa/splash_contrast.py`](https://github.com/harshbhx/isle-of-maybe/blob/main/tools/qa/splash_contrast.py)                 | Every line of the feed splash at 4.5:1 or better over the island art                        |
+| [Judge red team](https://github.com/harshbhx/isle-of-maybe/blob/main/docs/17-JUDGE-REDTEAM.md)                                   | 13 passes, 72 findings, fixed with a spec, a test and a pull request (one kept on purpose)  |
 
-Everything is spec-driven: 272 numbered requirements in [`specs/`](specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
+Everything is spec-driven: 272 numbered requirements in [`specs/`](https://github.com/harshbhx/isle-of-maybe/blob/main/specs/README.md). Every change is a spec, then an issue, then a pull request that names its requirement IDs.
 
-<details>
-<summary><b>For moderators</b></summary>
+## For moderators
 
 - Install the app in your subreddit. A new island post appears every day at 00:00 UTC (the job re-checks hourly), with a sticky comment for chart shares and island names. If you delete a day's post, the app doesn't post it again on its own; use **Post today's island**.
 - Mod menu: **Post today's island** (if a post is missing), **Review reported charts** (restore or delete), **Stats** (players, charts, find rate and return rates for the last 7 days), **Re-run daily job**, **Reset my progress** (on an island post: clears your own day there so you can play it again; a replay adds nothing to boards or totals).
@@ -111,21 +95,15 @@ Everything is spec-driven: 272 numbered requirements in [`specs/`](specs/README.
 - A chart with 3 reports is hidden until a moderator reviews it. Restoring it stops the same people hiding it again.
 - Island names from replies must be 3 to 24 letters, pass a banned-word list and must not have been removed. Remove a reply to stop it from winning.
 
-</details>
-
-<details>
-<summary><b>Safety and privacy</b></summary>
+## Safety and privacy
 
 - Charts are fixed stamps, a snapped path, one X and an optional phrase from a fixed list. Every chart shows its author.
 - Sharing a chart as a comment, challenging a friend and joining the crew are optional and always ask first. The game never posts as you on its own.
 - All player content expires after 30 days. You can delete your own chart at any time, from the result card or your Dispatch.
 - Ghosts show your username and tile to others on the same island while you hunt; tapping "Ghosts: on" turns them off both ways. Worn paths are counts only.
-- No ads, trackers or third-party analytics, and no outside requests. The game tells Reddit's own Games tab when a sitting starts and how it ends (no names or positions). Full details: [Privacy Policy](PRIVACY.md) · [Terms of Use](TERMS.md).
+- No ads, trackers or third-party analytics, and no outside requests. The game tells Reddit's own Games tab when a sitting starts and how it ends (no names or positions). Full details: [Privacy Policy](https://github.com/harshbhx/isle-of-maybe/blob/main/PRIVACY.md) · [Terms of Use](https://github.com/harshbhx/isle-of-maybe/blob/main/TERMS.md).
 
-</details>
-
-<details>
-<summary><b>Run it yourself</b></summary>
+## Run it yourself
 
 ```bash
 nvm use                                # Node 24 (see .nvmrc)
@@ -138,18 +116,16 @@ npm run dev                            # devvit playtest (needs a Devvit login a
 npm run deploy                         # type check + lint + upload
 ```
 
-| Folder   | What's there                                                                                                   |
-| -------- | -------------------------------------------------------------------------------------------------------------- |
-| `src/`   | `client/` (React and three.js), `server/` (Hono on Devvit), `shared/` (pure, deterministic rules used by both) |
-| `specs/` | Requirements, design and tasks for every feature                                                               |
-| `docs/`  | Product, design, architecture, QA, decisions and the [Devpost story](docs/devpost/STORY.md)                    |
-| `brand/` | Logos, icons, glyphs, banners, GIFs and clips ([guide](brand/README.md))                                       |
-| `site/`  | The website, plain files served by Cloudflare                                                                  |
-| `tools/` | The preview server, QA tools, and the generators for every asset in this README (`tools/assets/readme`)        |
+| Folder   | What's there                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`   | `client/` (React and three.js), `server/` (Hono on Devvit), `shared/` (pure, deterministic rules used by both)                                  |
+| `specs/` | Requirements, design and tasks for every feature                                                                                                |
+| `docs/`  | Product, design, architecture, QA, decisions and the [Devpost story](https://github.com/harshbhx/isle-of-maybe/blob/main/docs/devpost/STORY.md) |
+| `brand/` | Logos, icons, glyphs, banners, GIFs and clips ([guide](https://github.com/harshbhx/isle-of-maybe/blob/main/brand/README.md))                    |
+| `site/`  | The website, plain files served by Cloudflare                                                                                                   |
+| `tools/` | The preview server, QA tools, and the generators for every asset in this README (`tools/assets/readme`)                                         |
 
-How the work is done: [`AGENTS.md`](AGENTS.md) and [`specs/README.md`](specs/README.md).
-
-</details>
+How the work is done: [`AGENTS.md`](https://github.com/harshbhx/isle-of-maybe/blob/main/AGENTS.md) and [`specs/README.md`](https://github.com/harshbhx/isle-of-maybe/blob/main/specs/README.md).
 
 ## Support
 
