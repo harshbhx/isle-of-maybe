@@ -37,7 +37,7 @@ Scope: pure, deterministic game logic in `src/shared/`, used by both client and 
 - **ENG-5.2** THE engine SHALL compute an Ink check: per-stamp error to the nearest real landmark of the same type (10 if none), X error = Euclidean distance to the chest, and a grade: Sharp (X ≤ 1 and mean stamp error ≤ 1.5), Steady (X ≤ 3), Wobbly (X ≤ 6), else Cursed.
 
 ## ENG-6 Old Captain charts
-- **ENG-6.1** WHEN given an island, a chest and an RNG, THE engine SHALL produce a valid chart (ENG-5.1) with 3–5 stamps of real nearby landmarks jittered ≤ 1 tile, a path from the dock simplified to ≤ 8 segments with one waypoint nudged 1–2 tiles, and an X within 1–2 tiles of the chest.
+- **ENG-6.1** WHEN given an island, a chest and an RNG, THE engine SHALL produce a valid chart (ENG-5.1) with 3–5 stamps of real nearby landmarks jittered ≤ 1 tile, a path from the dock simplified to ≤ 8 segments with one waypoint nudged 1–2 tiles, and an X exactly 1 tile (Chebyshev) from the chest, on a walkable tile that isn't a landmark, so digging on the X finds the chest (issue #345).
 - **ENG-6.3** THE engine SHALL end an Old Captain chart's path at its X, and no path point SHALL be the chest tile.
 - **ENG-6.2** THE engine SHALL choose 3 Old Captain chest tiles per day, one per depth class, on walkable tiles.
 
