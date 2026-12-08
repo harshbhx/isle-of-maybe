@@ -97,12 +97,20 @@ def layout(lay, phone):
     return dict(box=(0, 0, W, H), cap=("bottom", 60, H - 60), label=("right", W - 40, H - 46), radius=0)
 
 
-def render(lay, shots, ff):
+def size_of(cut):
+    """A cut list's frame: "9x16", "16x9", or a named version such as "9x16-v2"."""
+    return cut.split("-v")[0]
+
+
+def render(cut, shots, ff):
+    lay = size_of(cut)
     W, H = SIZES[lay]
     fps = shots["fps"]
-    cuts = shots["cuts"][lay]
+    cuts = shots["cuts"][cut]
     bg, _ = png(KIT / "cards" / f"bg-{lay}.png")
-    label, label_a = png(KIT / "cards" / f"label-{lay}.png")
+    # Reddit footage carries the Reddit label; game-build footage ("label": "game") says so instead.
+    labels = {"reddit": png(KIT / "cards" / f"label-{lay}.png"),
+              "game": png(KIT / "cards" / f"label-game-{lay}.png")}
     cards = {n: png(KIT / "cards" / f"{n}-{lay}.png")[0] for n in ("title", "end")}
 
     starts, lens, total = timeline(cuts)
@@ -112,7 +120,8 @@ def render(lay, shots, ff):
         if "card" in c:
             return cards[c["card"]]
         if i not in cache:
-            phone = c["clip"].startswith("p")
+            phone = c["clip"][0] in "pf"  # phone takes (p..) and the phone feed (f..) go in the phone frame
+            label, label_a = labels[c.get("label", "reddit")]
             L = layout(lay, phone)
             x, y, w, h = L["box"]
             base = bg.copy()
@@ -123,7 +132,7 @@ def render(lay, shots, ff):
             a = L["label"]
             lx = (W - lw) // 2 if a[0] == "center" else (a[1] if a[0] == "left" else a[1] - lw)
             ly = a[1] if a[0] == "center" else a[2]
-            if not phone and lay == "16x9":
+            if not phone:  # full-frame footage: the label sits on the picture
                 base_label = (lx, min(H - lh, ly))
             else:
                 paste(base, label, label_a, lx, min(H - lh, ly))
@@ -133,6 +142,7 @@ def render(lay, shots, ff):
             cache[i] = (Clip(c["clip"]), base, L, rounded(w, h, L["radius"]) if L["radius"] else None, cap,
                         base_label)
         clip, base, L, mask, cap, base_label = cache[i]
+        label, label_a = labels[c.get("label", "reddit")]
         x, y, w, h = L["box"]
         src = clip.at(c["in"] + local * c.get("speed", 1.0))
         frame = base.copy()
@@ -163,7 +173,7 @@ def render(lay, shots, ff):
         return frame
 
     OUT.mkdir(parents=True, exist_ok=True)
-    webm = OUT / f"isle-of-maybe-rough-{lay}.webm"
+    webm = OUT / f"isle-of-maybe-rough-{cut}.webm"
     p = subprocess.Popen([ff, "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg",
                           "-i", "pipe:0", "-vf", "format=yuv420p", "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0",
                           "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-g", str(fps * 2), "-an",
@@ -185,9 +195,9 @@ def render(lay, shots, ff):
     p.stdin.close()
     p.wait()
 
-    wav = OUT / f"isle-of-maybe-rough-{lay}.wav"
+    wav = OUT / f"isle-of-maybe-rough-{cut}.wav"
     mix(shots, cuts, starts, total, wav)
-    print(f"{lay}: {total:.1f} s, {n} frames -> {webm.name} ({webm.stat().st_size / 1e6:.1f} MB), {wav.name}")
+    print(f"{cut}: {total:.1f} s, {n} frames -> {webm.name} ({webm.stat().st_size / 1e6:.1f} MB), {wav.name}")
     return webm, wav, total
 
 
@@ -205,7 +215,7 @@ def timeline(cuts):
 
 
 def write_srt(lay, shots):
-    """Captions for the cut as SubRip, timed from the same list as the picture."""
+    """Captions for the cut as SubRip, timed from the same list as the picture. `lay` is a cut name."""
     starts, lens, _ = timeline(shots["cuts"][lay])
     stamp = lambda t: f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int(round(t % 1 * 1000)) % 1000:03d}"
     rows, k = [], 0
@@ -273,7 +283,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     shots = json.loads((KIT / "shots.json").read_text(encoding="utf-8"))
     ff, on_path = ffmpeg()
-    lays = [a for a in sys.argv[1:] if a in SIZES] or list(SIZES)
+    lays = [a for a in sys.argv[1:] if a in shots["cuts"]] or list(SIZES)
     for lay in lays:
         write_srt(lay, shots)
         if "--srt-only" in sys.argv:
