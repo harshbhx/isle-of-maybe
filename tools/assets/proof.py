@@ -1,8 +1,8 @@
-"""Render the proof poster (README + Devpost) and the YouTube thumbnail with the brand fonts (Playwright).
+"""Render the proof poster (README + Devpost) with the brand fonts (Playwright).
 
     python3 tools/assets/proof.py
 
-Writes docs/assets/readme/proof.png, docs/assets/devpost/10-proof.png and brand/video/kit/thumbnail-1280x720.png.
+Writes docs/assets/readme/proof.png and docs/assets/devpost/10-proof.png. The thumbnails are made by tools/assets/thumbnails.py.
 Every number on the poster is checked against the repo by hand before a release: tests (npm run test:unit),
 requirements (specs/), attacks (tools/qa/attack_api.py), passes and findings (docs/17-JUDGE-REDTEAM.md).
 """
@@ -63,19 +63,8 @@ def main():
                 "<div style='display:grid;grid-template-columns:repeat(2,1fr);gap:26px;width:100%'>"
                 + "".join(card(k, n, t, d, 92) for k, n, t, d in CARDS) + "</div></div>")
         show(pg, page(body, 1500, 1000)); shot(pg, ROOT / "docs/assets/devpost/10-proof.png"); pg.close()
-        # YouTube thumbnail: the find, with the hook
-        pg = b.new_page(viewport={"width": 1280, "height": 720})
-        img = base64.b64encode(Path("/tmp/find-frame.jpg").read_bytes()).decode()
-        body = (f"<div style='position:absolute;inset:0;background:url(data:image/jpeg;base64,{img}) center/cover'></div>"
-                "<div style='position:absolute;inset:0;background:linear-gradient(90deg,#0A6468 0%,#0A6468 38%,rgba(10,100,104,.0) 70%)'></div>"
-                "<div style='position:absolute;left:56px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:18px'>"
-                "<h1 style='font-size:118px;line-height:.95'>X marks<br>the spot.</h1>"
-                "<div class='tag' style='font-size:76px;line-height:1'>Maybe.</div>"
-                "<div class='pitch' style='font-size:30px;margin-top:10px'>Isle of Maybe<br>A daily treasure hunt on Reddit</div></div>"
-                "<div style='position:absolute;right:30px;bottom:24px;font-weight:600;font-size:20px;color:#FFF7E8;opacity:.85'>Captured from the game</div>")
-        show(pg, page(body, 1280, 720).replace("align-items:center;justify-content:center", "")); shot(pg, ROOT / "brand/video/kit/thumbnail-1280x720.png"); pg.close()
         b.close()
-    for p in ("docs/assets/readme/proof.png", "docs/assets/devpost/10-proof.png", "brand/video/kit/thumbnail-1280x720.png"):
+    for p in ("docs/assets/readme/proof.png", "docs/assets/devpost/10-proof.png"):
         print(p, (ROOT / p).stat().st_size // 1024, "KB")
 
 

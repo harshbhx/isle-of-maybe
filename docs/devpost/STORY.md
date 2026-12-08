@@ -22,6 +22,8 @@ Paste-ready text for the Devpost project page (project 1323868). It is written a
 | 10    | `10-proof.png`    | We tried to break it: 58 attacks on the server, 13 red-team passes, 263 tests, 272 requirements.                                                   |
 | 11    | `09-outro.png`    | Trust a stranger's map. Play today's island on r/IsleOfMaybe.                                                                                      |
 
+**Project thumbnail (3:2):** [`docs/assets/devpost/thumbnail-1500x1000.png`](../assets/devpost/thumbnail-1500x1000.png), made by `python3 tools/assets/thumbnails.py`.
+
 **Tagline (200 characters max):** A new 3D island every day. Follow a map a stranger drew from memory to their buried chest, then bury yours and chart it. Tomorrow, see how many sailors your map led to gold.
 
 **Built with:** devvit, devvit-web, react, typescript, three.js, webgl, hono, redis, canvas, svg, vite, tailwindcss

@@ -32,3 +32,4 @@
 - [x] T151 (#359) README architecture diagram, explainer GIFs and real-game screenshots — SHIP-1.5
 - [x] T152 (#361) Devpost short cut, 16:9 under 60 s, with transitions — SHIP-6.6
 - [x] T153 (#365) Link the launch film and write the YouTube text — SHIP-1.5, SHIP-6.6
+- [x] T154 (#367) New YouTube and Devpost thumbnails — SHIP-6.4, SHIP-6.6
