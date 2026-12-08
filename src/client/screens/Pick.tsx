@@ -181,8 +181,11 @@ export const Pick = () => {
         <Title>{copy.pick.title}</Title>
       </div>
       <div className="flex flex-col gap-2 px-4">
+        {/* Short phones keep "Follow this chart" above the fold; the splash and hunt show the twist (UI-6.7). */}
         {IMPLEMENTED_MODIFIERS.has(app.init.island.modifier) && (
-          <Banner>{copy.mod[app.init.island.modifier]}</Banner>
+          <div className="[@media(max-height:700px)]:hidden">
+            <Banner>{copy.mod[app.init.island.modifier]}</Banner>
+          </div>
         )}
         {onlyCaptain && <Banner>{copy.pick.empty}</Banner>}
         <Hint k="pick" />

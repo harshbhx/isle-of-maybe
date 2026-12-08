@@ -266,8 +266,10 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
         </ol>
       )}
       {/* A focus stop for keyboard charting: Enter places, arrows move (CHART-2.4, UI-6.1). */}
+      {/* On wider screens the chart is capped by the viewport height, so the tools and Submit fit
+          below it (UI-6.7). Phones keep the full width for drawing. */}
       <div
-        className="parchment relative p-1.5"
+        className="parchment relative p-1.5 sm:mx-auto sm:w-full sm:max-w-[max(340px,calc(100dvh-420px))]"
         tabIndex={0}
         role="group"
         aria-label={copy.chart.mapLabel}
@@ -424,17 +426,23 @@ export const ChartEditor = ({ at, depth }: { at: Tile; depth: Depth }) => {
           ))}
         </div>
       </Sheet>
-      <Button
-        kind="gold"
-        className={`w-full ${coachOn && coachStep === 3 ? 'coach-target' : ''}`}
-        disabled={!c.hasX || busy}
-        onClick={() => void submit()}
+      {/* Once there is an X, Submit sticks to the bottom of the scroll area, so it is never below the
+          fold; before that it stays in place and covers nothing (UI-6.7). */}
+      <div
+        className={`flex flex-col gap-1 ${c.hasX ? 'sticky bottom-0 z-10 -mx-3 bg-lagoon px-3 pt-2 pb-3 shadow-[0_-8px_16px_rgba(0,0,0,0.18)]' : ''}`}
       >
-        {copy.chart.submit}
-      </Button>
-      {!c.hasX && (
-        <p className="text-center text-sm text-seafoam">{copy.chart.needX}</p>
-      )}
+        <Button
+          kind="gold"
+          className={`w-full ${coachOn && coachStep === 3 ? 'coach-target' : ''}`}
+          disabled={!c.hasX || busy}
+          onClick={() => void submit()}
+        >
+          {copy.chart.submit}
+        </Button>
+        {!c.hasX && (
+          <p className="text-center text-sm text-seafoam">{copy.chart.needX}</p>
+        )}
+      </div>
       {err !== null && <Banner>{err}</Banner>}
     </div>
   );
